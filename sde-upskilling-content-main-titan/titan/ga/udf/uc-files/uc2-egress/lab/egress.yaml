@@ -1,0 +1,19 @@
+---
+apiVersion: k8s.f5net.com/v3
+kind: F5SPKEgress
+metadata:
+  name: pink-egress
+spec:
+  dualStackEnabled: true
+  snatType: SRC_TRANS_SNATPOOL
+  egressSnatpool: pink-snat
+  pseudoCNIConfig:
+    namespaces:
+      - pink
+    # Routing default pod interface eth0.
+    # Assumes pod does not have additional interfaces configured.
+    appPodInterface: eth0
+    vxlan:
+      create: true
+      tmmInterfaceName: inside
+      key: 100

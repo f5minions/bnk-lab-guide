@@ -1,0 +1,43 @@
+
+Current f5-tmm image:
+image: repo.f5.com/images/tmm-img:v10.14.0-0.1.9
+
+
+Setting needed to get network-attachment vlans to show up on f5-tmm contianer:
+-----------------------------------------------------------------------------
+kubectl set env deployment/f5-tmm --containers=f5-tmm TMM_MAPRES_ADDL_VETHS_ON_DP="true"
+
+
+Configure Calico CNI to allow VXLAN from BNK:
+---------------------------------------------
+From: https://f5devcentral.github.io/f5-bnk-nvidia-bf3-installations/configure-bnk/
+Example from doc:
+----------------
+kubectl patch felixconfiguration default --type='merge' -p='{"spec": {"externalNodesList": ["192.168.20.201", "192.168.20.202", "192.168.20.203"]}}'
+
+Used in UDF lab:
+---------------
+kubectl patch felixconfiguration default --type='merge' -p='{"spec": {"externalNodesList": ["10.1.20.201"]}}'
+
+
+
+Upgrade kernel required on worker2, the KVM kernel does not work correctly:
+---------------------------------------------------------------------------
+On worker-2 if running kvm kernel:
+
+apt install -y linux-image-6.8.0-51-generic
+
+Setup modify web client1 server(10.1.10.8):
+------------------------------------------
+Edit /etc/nginx/sites-available on client1 host
+
+location / {
+    return 200 'Client1 App Inc. Red App is our biggest customer and they push us around!';
+    default_type text/plain;
+}
+
+
+To setup uc1 from fresh UDF deploy:
+```
+/home/ubuntu/udf/uc-files/uc2-egress/setup-uc1.sh
+```
