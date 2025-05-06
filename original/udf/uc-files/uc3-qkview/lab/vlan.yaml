@@ -1,0 +1,37 @@
+---
+apiVersion: "k8s.f5net.com/v1"
+kind: F5SPKVlan
+metadata:
+  name: outside
+  namespace: default
+spec:
+  name: outside
+  interfaces:
+    - "1.1"
+  tag: 0
+  selfip_v4s:
+    - 10.1.10.201
+  prefixlen_v4: 24
+  selfip_v6s:
+    - 2001::10:1:10:201
+  prefixlen_v6: 112
+  auto_lasthop: "AUTO_LASTHOP_ENABLED"
+---
+apiVersion: "k8s.f5net.com/v1"
+kind: F5SPKVlan
+metadata:
+  name: inside
+  namespace: default
+spec:
+  name: inside
+  interfaces:
+    - "1.2"
+  tag: 0
+  selfip_v4s:
+    - 10.1.20.201
+  prefixlen_v4: 24
+  selfip_v6s:
+    - 2001::10:1:20:201
+  prefixlen_v6: 112
+  auto_lasthop: "AUTO_LASTHOP_ENABLED"
+  internal: true

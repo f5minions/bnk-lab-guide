@@ -1,0 +1,36 @@
+orchestrator:
+  enabled: true
+global:
+  certmgr:
+    external: true
+conversion:
+  namespace: f5-utils
+
+global:
+  imagePullSecrets:
+    - name: far-secret
+  certmgr:
+    clusterIssuer: bnk-ca-cluster-issuer
+
+image:
+  repository: repo.f5.com/images
+  name: f5-lifecycle-operator
+  pullPolicy: Always
+
+namespace: "default"
+
+fluentbit_sidecar:
+  enabled: true
+  image:
+    name: f5-fluentbit
+
+f5-ipam-operator:
+  image:
+    repository: repo.f5.com/images
+    pullPolicy: IfNotPresent
+  namespace: "default"
+  nameOverride: "f5-ipam-operator"
+  fullnameOverride: "f5-ipam-operator"
+
+license:
+  jwt: eyJhbGciOiJSUzUxMiIsInR5cCI6IkpXVCIsImtpZCI6InYxIiwiamt1IjoiaHR0cHM6Ly9wcm9kdWN0LXRzdC5hcGlzLmY1bmV0d29ya3MubmV0L2VlL3YxL2tleXMvandrcyJ9.eyJzdWIiOiJUU1QtNjc5ZWFhY2YtNzE0NS00M2MzLThjZTAtN2RkNDg0MThjODBiIiwiaWF0IjoxNzQ0NDk1MzU1LCJpc3MiOiJGNSBJbmMuIiwiYXVkIjoidXJuOmY1OnRlZW0iLCJqdGkiOiJkNzQyOTg1MS0xN2U5LTExZjAtOGVhNi05M2Y1YzA4N2VlOTQiLCJmNV9vcmRlcl90eXBlIjoicGFpZCIsImY1X3NhdCI6MTc0NzAwODAwMH0.NazbshkdoaT9g3bF02YMzVhfR-gbR6OIEAbmIzwcKIo7W1NhMPlyOBkiBG9tw_vRUWjFjajv-DsoYBiLJ237J4hsXY9tbe3wMHy4O-sypO8oLcP0fs8CBX8bNBk9JdBJvsZFcU7IBl4rEXYUDCFG6lGzTlSlMiBhD_19Ng3jeSskrRCUBNeSNd9Qk19nMEO2mGNZcwe_1V52_UWViPG5rLFjeq2cvuSZ4ij5tJf-JUCd9cQAkLK2jNKoRZOhk5Wp2mIytIfVXT9cok4wCD7lJVTJa26Yf_XqFB_S7BW6TALzYUdFrFapUiBB3UAmduA9vvCv0fMiBvIgLyLQlCBM4O39UAxLpq4s3DSQ5r7wuXjoO9DRbjfm6nIPb4l113NFIjyXGIU9ki9MFimg-gKBH3Zl6uRhivFltIh7tclz12dqlJvmLVhgDxZRmre9p4siHOvnrtV2PwiEcBq4OeJiTlQoxIz4qI0ddKYqK6lom5bP9QWln65syh9aEE1VcIa2LQbY8o8zgyeKe-KDbsxf5ZEfuEbpVj7kG9L6Wjv5S20MLhwqwYYiF1bk1jXm1FZL_KQoeYrFn5yLIwDbw-MkJUGL7PeN2A3S2pDZpZti3Thx5mP6ITbAmYwG95QPJcHOURfZhyUpR_xsPJBYBHS_kKsilWrjD8GNsLDtec8ebuA

@@ -1,0 +1,10 @@
+---
+apiVersion: "k8s.f5net.com/v1"
+kind: F5SPKSnatpool
+metadata:
+  name: "pink-snat"
+spec:
+  name: "pink-snat"
+  addressList:
+    - - 192.168.10.221
+      - 2001::192:168:10:221

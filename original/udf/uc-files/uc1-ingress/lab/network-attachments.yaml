@@ -1,0 +1,33 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: outside
+  namespace: default
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "type": "macvlan",
+      "master": "ens6",
+      "mode": "bridge",
+      "ipam": {},
+      "logLevel": "debug",
+      "logFile": "/var/log/net-attach-oustside.log"
+    }
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: inside
+  namespace: default
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "type": "macvlan",
+      "master": "ens7",
+      "mode": "bridge",
+      "ipam": {},
+      "logLevel": "debug",
+      "logFile": "/var/log/net-attach-internal.log"
+    }
