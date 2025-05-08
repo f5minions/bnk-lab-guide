@@ -3,8 +3,8 @@
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
-2. Kubernetes configuration<br>
-3. DPU configuration<br>
+2. Kubernetes https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration<br>
+3. DPU https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration<br>
 4. BNK deployment<br>
 5. L4 Ingress<br>
 6. HTTP Ingress<br>
@@ -17,12 +17,12 @@
 
 ## Configure Egress
 
-In this demo, we will demonstrate an F5SPKEgress configuration that will allow a host inside the
+In this demo, we will demonstrate an F5SPKEgress https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration that will allow a host inside the
 Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
 
 ![BNK Egress High-Level](images/egress_from_red_namespace_demo_overview.png)
 
-This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
+This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
 
 ![Egress UDP VxLAN packet"](images/VXLAN-demo-UDF-packet.png)
 
@@ -72,10 +72,10 @@ workaround for this bug.
 kubectl create -f csrc.yaml
 ```
 
-#### Main egress lab configuration Objects
+#### Main egress lab https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration Objects
 
 
-1. [**Application**](config/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
+1. [**Application**](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
 1. [**F5SPKSnatpool**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-snatpool-crd.html): Pool of SNAT IPs for translating source IPs of outgoing traffic.
 1. [**F5SPKEgress**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html?highlight=f5spkegress#vxlan-with-f5spkegress-cr): Configuration for VXLAN and enabling outbound traffic routing through the VXLAN tunnel and f5-tmm pod.
 1. **Test**: Use `curl` from the Nginx pod to verify traffic flow through the VXLAN tunnel and SNAT a host `10.1.10.8:80` outside of the cluster.
@@ -85,7 +85,7 @@ kubectl create -f csrc.yaml
 &nbsp; 
 
 #### <span style="color:red">WORK-IN-PROGRESS</span>
-> Egress VXLAN does not appear to be configured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
+> Egress VXLAN does not appear to be https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
 
 > Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
 
@@ -141,9 +141,9 @@ spec:
 ### 2.2 Deploy Egress
 Now we will create an [F5SPKEgress](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html). 
 The F5SPKEgress Custom Resource (CR) enables egress connectivity for internal Pods requiring access
-to external networks. The VXLAN information is also configured in this CR. The F5SPKEgress
+to external networks. The VXLAN information is also https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured in this CR. The F5SPKEgress
 definition will use Source Network Address Translation (SNAT) referencing the pool, named
-`red-snat`, which was configured in the previous step.
+`red-snat`, which was https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured in the previous step.
 
 **ACTION:**
 Use the `egress.yaml` file to create the **F5SPKEgress** object:
@@ -169,7 +169,7 @@ spec:
     namespaces:
       - red
     # Routing default pod interface eth0.
-    # Assumes pod does not have additional interfaces configured.
+    # Assumes pod does not have additional interfaces https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured.
     appPodInterface: eth0
     vxlan:
       create: true
@@ -190,7 +190,7 @@ spec:
 | `snatType`             | Specifies the SNAT type being used.                                                                | `SRC_TRANS_SNATPOOL`   |
 | `egressSnatpool`       | Name of the SNAT pool used for egress traffic.                                                     | `red-snat`             |
 | `pseudoCNIConfig`      | Configuration for pseudo-CNI (Container Network Interface).                                         | N/A                    |
-| `pseudoCNIConfig.namespaces` | List of namespaces part of this configuration.                                       | `red`                  |
+| `pseudoCNIConfig.namespaces` | List of namespaces part of this https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration.                                       | `red`                  |
 | `pseudoCNIConfig.appPodInterface` | The default pod interface used for routing (assumed to be eth0 unless additional interfaces exist). | `eth0`                 |
 | `pseudoCNIConfig.vxlan.create`     | Determines if a VXLAN tunnel be created.                                                 | `true`                  |
 | `pseudoCNIConfig.vxlan.tmmInterfaceName`     | Specifies the TMM VLAN interface on which the VXLAN is to be created.          | `internal`              |
@@ -202,7 +202,7 @@ spec:
 This definition is designed to:
 1. Enable egress traffic.  
 2. Facilitate communication between Kubernetes worker and DPU nodes using an overlay network decided by BNK if not defined.  
-3. Associate specific tmm interface (`internal`) with the VXLAN configuration.  
+3. Associate specific tmm interface (`internal`) with the VXLAN https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration.  
 4. Provide overlay connectivity for both IPv4 and IPv6 via self-IPs and peer endpoints.  
 5. Maintain segmentation consistency with VNI `100`.
 
@@ -212,7 +212,7 @@ Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in
 ![BNK Egress UDP VxLAN packet](images/VXLAN-demo-UDF-packet.png)
 
 <details markdown=1>
-<summary>Expand: TMM network config before vxlan is configured</summary>  
+<summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ before vxlan is configured</summary>  
 
 ```bash
 ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -228,7 +228,7 @@ internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:
 </details>  
 
 <details markdown=1>
-<summary>Expand: TMM network config after vxlan is configured </summary>
+<summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ after vxlan is configured </summary>
 
 ```bash
 ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -246,7 +246,7 @@ vxlan100         UNKNOWN        10.0.0.1/17 fd00::1/113 fe80::2cf5:aff:fe00:1/64
 
 
 <details markdown=1>
-<summary>Expand: The k8s-worker2 node network before vxlan is configured</summary>   
+<summary>Expand: The k8s-worker2 node network before vxlan is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>   
 
 ```bash
 root@k8s-worker2:/etc/netplan# ip -br a
@@ -302,7 +302,7 @@ vxlan100         UNKNOWN        10.0.64.0/32 fd00::4000/128 fe80::2f5:aff:fe00:4
 
 
 <details markdown=1>
-<summary>Expand: TMM Virtual Servers after **F5SPKEgress** configured</summary>  
+<summary>Expand: TMM Virtual Servers after **F5SPKEgress** https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>  
 
 Now, there are two listeners. One for IPv4 and one for IPv6
 ```bash
@@ -317,7 +317,7 @@ default-red-egress-egress-ipv6
 </details>
 
 ### 2.3 Deploy application to the `red` namespace
-Now that we have egress configured, when we spin up the red application pod, new `ip rules` will be set on the application node (k8s-worker2) for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
+Now that we have egress https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured, when we spin up the red application pod, new `ip rules` will be set on the application node (k8s-worker2) for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
 
 Let's have a look at the `ip rule` on the application worker node before we create the application:
 
@@ -342,7 +342,7 @@ root@k8s-worker2:/# ip rule show
 32767:  from all lookup default
 ```  
 Let's take a look at the four `32254` rules. The rules defined here are ignored from being
-processed by **f5-tmm**. Entries 1 and 2 entries are configured from **BNKGatewayClass** in
+processed by **f5-tmm**. Entries 1 and 2 entries are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured from **BNKGatewayClass** in
 the `pseudoCNI` section via the `EXCLUDE_CIDR` environment variable. The fourth one is for the
 default CNI network. So these are okay because we expect them here.
 
@@ -529,10 +529,10 @@ traceroute to 192.168.10.8 (192.168.10.8), 30 hops max, 46 byte packets
 
 ### Appendix:
 #### Appendix A: File reference:
-- [egress.yaml](config/egress.yaml)
-- [red-app.yaml](config/red-app.yaml)
-- [snatpool.yaml](config/snatpool.yaml)
-- [csrc.yaml](config/csrc.yaml)
+- [egress.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/egress.yaml)
+- [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
+- [snatpool.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/snatpool.yaml)
+- [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml)
 
 
 #

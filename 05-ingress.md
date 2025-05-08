@@ -3,8 +3,8 @@
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
-2. Kubernetes configuration<br>
-3. DPU configuration<br>
+2. Kubernetes https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration<br>
+3. DPU https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration<br>
 4. BNK deployment<br>
 5. L4 Ingress<br>
 6. HTTP Ingress<br>
@@ -18,7 +18,7 @@
 ## Deployment
 
 ### 3.6 Create vlans
-*The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface for direct connections to the phycical interfaces. In addtion it handles the settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. This overview discusses the F5SPKVLAN CR. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-configure-network.html).*
+*The F5SPKVLAN Custom Resource (CR) https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures the Traffic Management Microkernel (TMM) network interface for direct connections to the phycical interfaces. In addtion it handles the settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. This overview discusses the F5SPKVLAN CR. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-configure-network.html).*
 
 ```yaml
 apiVersion: "k8s.f5net.com/v1"
@@ -42,7 +42,7 @@ spec:
 
 
 
-The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
+The F5SPKVLAN Custom Resource (CR) https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
 
 Here’s a breakdown of each section of the YAML:
 
@@ -51,7 +51,7 @@ Here’s a breakdown of each section of the YAML:
 | **Field**         | **Details**                                                                                                                                                                                                                                                           |
 |--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`apiVersion`**   | Specifies the API group and version for the custom resource.<br> Indicates that the resource is managed by the F5SPK system and conforms to version `v1` of `k8s.f5net.com`.                                                                                           |
-| **`kind`**         | Specifies the type of resource being defined.<br> In this case, it is `F5SPKVlan`, representing a VLAN configuration for an F5 BIG-IP system.                                                                                                                          |
+| **`kind`**         | Specifies the type of resource being defined.<br> In this case, it is `F5SPKVlan`, representing a VLAN https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration for an F5 BIG-IP system.                                                                                                                          |
 | **`metadata`**     | Contains metadata about the resource:<br>   - **name**: The name assigned to the VLAN resource (`external`).<br>   - **namespace**: The Kubernetes namespace where the resource resides (`default`).                                                                     |
 | **`spec`**         | Specifies the desired state and settings for the VLAN, including:                                                                                                                                                                                                    |
 | **`name`**         | Specifies the name of the VLAN (`external`).                                                                                                                                                                                                                         |
@@ -66,7 +66,7 @@ Here’s a breakdown of each section of the YAML:
 ---
 
 ### Purpose of the **SPKVLAN** YAML
-This YAML file in this example is configuring a VLAN named `external`, associating it with interface `1.1`, and configuring both IPv4 and IPv6 self-IP addresses with their respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged. The F5 BIG-IP acts as a load balancer in a Kubernetes environment and requires proper VLAN and networking configuration to route traffic correctly.
+This YAML file in this example is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauring a VLAN named `external`, associating it with interface `1.1`, and configuring both IPv4 and IPv6 self-IP addresses with their respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged. The F5 BIG-IP acts as a load balancer in a Kubernetes environment and requires proper VLAN and networking configuration to route traffic correctly.
 
 
 #### 3.6.1 **ACTION:** Instantiate SPKVLAN
@@ -91,7 +91,7 @@ kubectl create -f vlan.yaml
 
 ### At this point you should see the "internal" and "external" interface on the tmm pod
 
-You should see two additional interfaces associated to the IPs configured in `vlan.yaml`.
+You should see two additional interfaces associated to the IPs https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaured in `vlan.yaml`.
 
 | IP          | interface name |
 | ----------  | -------------- |
@@ -99,7 +99,7 @@ You should see two additional interfaces associated to the IPs configured in `vl
 | 10.1.20.201 | internal       |
 
 <details markdown=1>
-<summary>Expand: f5-tmm container network config <b>before</b> vlans installed</summary>
+<summary>Expand: f5-tmm container network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga <b>before</b> vlans installed</summary>
 
 ```bash
 ubuntu@jumphost:/$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -114,7 +114,7 @@ eth0             UNKNOWN        10.233.92.169/32 fe80::8c89:38ff:fe4b:fa8e/64 fe
 
 
 <details markdown=1>
-<summary>Expand: f5-tmm container network config <b>after</b> vlans installed</summary>
+<summary>Expand: f5-tmm container network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga <b>after</b> vlans installed</summary>
 
 ```bash
 ubuntu@jumphost:$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -140,7 +140,7 @@ Here is what we did for the UDF. We only are IPv4:
 ```
 kubectl annotate node k8s-worker2 k8s.ovn.org/node-primary-ifaddr='{"ipv4":"10.1.20.7/24"}
 ```
-See: [Annotate Internal-facing interfaces](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-configure-network.html#:~:text=the%20network%20successfully%3A-,Annotate%20Internal%2Dfacing%20interfaces,-%C2%B6)
+See: [Annotate Internal-facing interfaces](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaure-network.html#:~:text=the%20network%20successfully%3A-,Annotate%20Internal%2Dfacing%20interfaces,-%C2%B6)
 
 </details>
 
@@ -151,7 +151,7 @@ See: [Annotate Internal-facing interfaces](https://clouddocs.f5.com/bigip-next-f
 
 ## Setup and test ingress
 We are going to deploy and application to the red app NS and expose it outside the K8s cluster.
-We will configure a **GatewayClass**, **Gateway**, and **L4Route** to enable ingress from a client outside the cluster. A tmm listener will be automatically created to listen for connections on the "external" interface based on the Gateway and L4Route configuration.
+We will https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaure a **GatewayClass**, **Gateway**, and **L4Route** to enable ingress from a client outside the cluster. A tmm listener will be automatically created to listen for connections on the "external" interface based on the Gateway and L4Route configuration.
 
 The red app Deployment create pods that will have an nginx container and a [netshoot](https://github.com/nicolaka/netshoot) container with tools.
 
@@ -207,7 +207,7 @@ spec:
         - containerPort: 80
         imagePullPolicy: IfNotPresent
         volumeMounts:
-        - name: html-config-volume
+        - name: html-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga-volume
           mountPath: /usr/share/nginx/html/index.html
           subPath: index.html
       - name: netshoot
@@ -216,9 +216,9 @@ spec:
         imagePullPolicy: IfNotPresent
         # Optional: Add resources or limits if needed
       volumes:
-      - name: html-config-volume
-        configMap:
-          name: red-app-config
+      - name: html-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga-volume
+        https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaMap:
+          name: red-app-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga
 ---
 apiVersion: v1
 kind: Service
@@ -235,7 +235,7 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: red-app-config
+  name: red-app-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga
   namespace: red
 data:
   index.html: |
@@ -270,7 +270,7 @@ Use the `red-app.yaml` to deploy the application into the **red** namespace.
 kubectl create -f red-app.yaml
 ```
 
-Now we have our application deployed, we still do not have Virtual Servers configured on TMM. Why?
+Now we have our application deployed, we still do not have Virtual Servers https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaured on TMM. Why?
 
 <details markdown=1>
 <summary>Expand: TMM Virtual Servers AFTER deploying the red application</summary>
@@ -285,9 +285,9 @@ name
 
 ### 4.2 Create Gateway to listen for 10.1.10.100:80
 
-Creating a **Gateway** and **L4Route** in the red namespace will trigger the creation of a Listener in the tmm configuration.
+Creating a **Gateway** and **L4Route** in the red namespace will trigger the creation of a Listener in the tmm https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration.
 
-From Jumphost we can look to see that **f5-tmm** has no configured Listeners (Virtual Servers):
+From Jumphost we can look to see that **f5-tmm** has no https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaured Listeners (Virtual Servers):
 
 ```bash
 ubuntu@jumphost:~$ kubectl exec daemonset/f5-tmm -c debug  -- tmctl -d blade virtual_server_stat -s name
@@ -444,7 +444,7 @@ spec:
 ---
 
 ### Summary
-This YAML defines a complete configuration for routing external TCP traffic to an internal Kubernetes service (`nginx-app-svc`) using the F5 BIG-IP as the gateway. The setup includes a `GatewayClass` for the F5 controller, a specific `Gateway` bound to an external IP and configured for TCP traffic on port 80, and a `L4Route` to match rules for forwarding traffic to the backend service. The resources are all scoped within the `red` namespace.
+This YAML defines a complete https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration for routing external TCP traffic to an internal Kubernetes service (`nginx-app-svc`) using the F5 BIG-IP as the gateway. The setup includes a `GatewayClass` for the F5 controller, a specific `Gateway` bound to an external IP and configured for TCP traffic on port 80, and a `L4Route` to match rules for forwarding traffic to the backend service. The resources are all scoped within the `red` namespace.
 </details>
 
 
@@ -455,7 +455,7 @@ This YAML defines a complete configuration for routing external TCP traffic to a
 kubectl create -f red-app-gateway.yaml
 ```
 
-See that there is now a Virtual Server in the tmm config:
+See that there is now a Virtual Server in the tmm https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga:
 ```
 ubuntu@jumphost:~$ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
 name
@@ -634,11 +634,11 @@ kubectl delete ns red
 ## Appendix:
 ### a. Reference to YAML files used in use-case1
 
-- [network-attachments.yaml](config/network-attachments.yaml)
-- [red-app-gateway.yaml](config/red-app-gateway.yaml)
-- [red-app.yaml](config/red-app.yaml)
-- [bnk-gatewayclass.yaml](config/bnk-gatewayclass.yaml)
-- [vlan.yaml](config/vlan.yaml)
+- [network-attachments.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/network-attachments.yaml)
+- [red-app-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-gateway.yaml)
+- [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
+- [bnk-gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/bnk-gatewayclass.yaml)
+- [vlan.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/vlan.yaml)
 
 ---
 
@@ -700,7 +700,7 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 1. [Introduction](#1-introduction)  
 
-2. [Main Configuration Kubernetes Objects](#2-main-configuration-kubernetes-objects)  
+2. [Main Configuration Kubernetes Objects](#2-main-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration-kubernetes-objects)  
 
 3. [Lab Steps](#3-lab-steps)  
  
@@ -719,14 +719,14 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 ## 1. Introduction
 
-In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress traffic, just like in the previous demo. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within a namespace in the Kubernetes cluster.
+In this interactive lab, you https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress traffic, just like in the previous demo. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within a namespace in the Kubernetes cluster.
 
 ![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
 
 ## 2. Main Configuration Kubernetes Objects
 
 ### 2.1 What We Will Do
-The following components will be configured:
+The following components will be https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaured:
 1. **NetworkAttachmentDefinition**: Attach **outside** and **inside** networks to the **t5-tmm** pods.
 1. **BNKGatewayClass**: Deploy BNK 2.0 through the F5 Lifecycle Operator (FLO).
 4. **Application**: Deploy an app in the "promo" namespace.
@@ -775,7 +775,7 @@ cd
 
 #### To clean up from the use-case1 demo
 <details markdown=1>
-<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
+<summary>Expand: On Jumphost, run commands to clean up the previous https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration.</summary>
 
 ```bash
 kubectl delete -f bnk-gatewayclass.yaml
@@ -792,11 +792,11 @@ kubectl delete ns red
 
 #### To clean up from this lab or start over
 <details markdown=1>
-<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
+<summary>Expand: On Jumphost, run commands to clean up the previous https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration.</summary>
 
 ```bash
 # Clean up after interactive lab use-case1
-kubectl delete -f red-configmap.yaml
+kubectl delete -f red-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gamap.yaml
 kubectl delete -f bnk-gatewayclass.yaml
 kubectl delete -f network-attachments.yaml
 kubectl delete -f red-app-gateway.yaml
@@ -810,7 +810,7 @@ kubectl delete ns promo
 ### 3.2 Create network-attachments
 
 #### Add networkAttachmentDefinitions
-In Kubernetes, NetworkAttachmentDefinition is a Custom Resource Definition (CRD) that is used primarily in the Multus CNI (Container Network Interface) plugin framework to define and manage additional network configurations for pods. It allows containers to have multiple network interfaces, beyond the default network interface provided by Kubernetes.
+In Kubernetes, NetworkAttachmentDefinition is a Custom Resource Definition (CRD) that is used primarily in the Multus CNI (Container Network Interface) plugin framework to define and manage additional network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaurations for pods. It allows containers to have multiple network interfaces, beyond the default network interface provided by Kubernetes.
 
 In this lab, we will attach interfaces named `outside` and `inside`.
 
@@ -825,7 +825,7 @@ kubectl create -f network-attachments.yaml
 <details markdown=1>
 <summary>Expand: network-attachments.yaml file contents</summary>
 
-Here is the configuration for `outside` and `inside`:
+Here is the https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration for `outside` and `inside`:
 
 ```yaml
 apiVersion: k8s.cni.cncf.io/v1
@@ -834,7 +834,7 @@ metadata:
   name: outside
   namespace: default
 spec:
-  config: |
+  https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga: |
     {
       "cniVersion": "0.3.1",
       "type": "macvlan",
@@ -851,7 +851,7 @@ metadata:
   name: inside
   namespace: default
 spec:
-  config: |
+  https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga: |
     {
       "cniVersion": "0.3.1",
       "type": "macvlan",
@@ -870,7 +870,7 @@ spec:
 
 ##### Spec
 
-The `spec` field contains the network configuration in JSON format.
+The `spec` field contains the network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration in JSON format.
 
 | **Field**              | **Details**                                                                                     |
 |------------------------|-----------------------------------------------------------------------------------------------------|
@@ -878,13 +878,13 @@ The `spec` field contains the network configuration in JSON format.
 | `kind`                | Defines the type of resource. Here, it is `NetworkAttachmentDefinition`.                             |
 | `metadata.name`       | The name of the network attachment definition. Here, it is `external`.                               |
 | `metadata.namespace`  | The namespace where the resource is deployed. This is set to `default`.                              |
-| `spec.config`         | The network configuration specified in JSON format.                                                 |
-| **`config` Object**   | **Description of Configuration Fields:**                                                            |
+| `spec.https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga`         | The network configuration specified in JSON format.                                                 |
+| **`https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga` Object**   | **Description of Configuration Fields:**                                                            |
 | `cniVersion`          | Specifies the container network interface (CNI) plugin version being used (`0.3.1`).                 |
 | `type`                | Specifies the CNI plugin type. Here, it is `macvlan`, which allows creating virtual interfaces.       |
 | `master`              | Defines the underlying network interface to used as the master. Here, it is `ens6`.                  |
 | `mode`                | Specifies how the macvlan interfaces operate. It is set to `bridge`.                                 |
-| `ipam`                | An empty object for IP address management (IPAM), meaning no IPAM configuration is specified.        |
+| `ipam`                | An empty object for IP address management (IPAM), meaning no IPAM https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration is specified.        |
 | `logLevel`            | Specifies the logging level for the plugin. It is set to `debug`.                                    |
 | `logFile`             | Indicates the location of the log file for the plugin. It is `/var/log/net-attach-external.log`.     |
 
@@ -1032,7 +1032,7 @@ spec:
 | **`firewallACL.enabled`**                | Enable/Disable ACL firewall features  |
 | **`advanced.DemoMode.enabled`**          | If enabled, f5-tmm will use minimal resources, which is single thread without HugePages and SR-IOV resources  |
 | **`advanced.MaintenanceMode.enabled`**   | If disabled, allows modifying BNK resources such as Deployments, DaemonSet, Pods, etc. Otherwise you will not be able to change them.  |
-| **`advanced.pseudoCNI.env`**             | You can add additional environment variables to CSRC. Setting `EXCLUDE_CIDR` with your k8s cluster's Pod and Service CIDR is recommended if you are using generic k8s<br> If you do not know your cluster CIDR, try finding it from `kubectl get cm kubeadm-config -n kube-system -o yaml`  |
+| **`advanced.pseudoCNI.env`**             | You can add additional environment variables to CSRC. Setting `EXCLUDE_CIDR` with your k8s cluster's Pod and Service CIDR is recommended if you are using generic k8s<br> If you do not know your cluster CIDR, try finding it from `kubectl get cm kubeadm-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga -n kube-system -o yaml`  |
 | **`advanced.tmm.env`**                   | You can add additional environment variables to f5-tmm.  |
 
 **NOTE:** We are adding the `TMM_MAPRES_ADDL_VETHS_ON_DP` variable to **f5-tmm** because this is a
@@ -1091,10 +1091,10 @@ related to **dssm** so it is okay for now in this lab.
 
 
 ### 3.5 Create vlan
-The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
+The F5SPKVLAN Custom Resource (CR) https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
 
 
-Let's first look at the tmm network interface configuration before the SPKVLAN is instantiated.
+Let's first look at the tmm network interface https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration before the SPKVLAN is instantiated.
 You can run the following command below to view interface details.  
 
 **Try it:**  
@@ -1194,13 +1194,13 @@ spec:
 
 <details markdown=1>
 <summary>Details about the F5SPKVLAN definition</summary>
-The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
+The F5SPKVLAN Custom Resource (CR) https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
 Here’s a breakdown of each section of the YAML:
 
 | **Field**         | **Details**                                                                                                                                                                                                                                                           |
 |--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`apiVersion`**   | Specifies the API group and version for the custom resource.<br> Indicates that the resource is managed by the F5SPK system and conforms to version `v1` of `k8s.f5net.com`.                                                                                           |
-| **`kind`**         | Specifies the type of resource being defined.<br> In this case, it is `F5SPKVlan`, representing a VLAN configuration for an F5 BIG-IP system.                                                                                                                          |
+| **`kind`**         | Specifies the type of resource being defined.<br> In this case, it is `F5SPKVlan`, representing a VLAN https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration for an F5 BIG-IP system.                                                                                                                          |
 | **`metadata`**     | Contains metadata about the resource:<br>   - **name**: The name assigned to the VLAN resource (`outside`, `inside`).<br>   - **namespace**: The Kubernetes namespace where the resource resides (`default`).                                                             |
 | **`spec`**         | Specifies the desired state and settings for the VLAN, including:                                                                                                                                                                                                    |
 | **`name`**         | Specifies the name of the VLAN (`outside`, `inside`).                                                                                                                                                                                                                |
@@ -1215,9 +1215,9 @@ Here’s a breakdown of each section of the YAML:
 
 
 ### Purpose of the **SPKVLAN** YAML
-This YAML file configures two VLANs named `outside` and `inside`, associating it with interfaces
-`1.1` and `1.2`, respectively. It also configures the IPv4 and IPv6 self-IP addresses with their
-respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged.
+This YAML file https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures two VLANs named `outside` and `inside`, associating it with interfaces
+`1.1` and `1.2`, respectively. It also https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaures the IPv4 and IPv6 self-IP addresses with their
+respective subnet prefixes. The `tag: 0` https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration allows traffic to remain untagged.
 
 </details>
 
@@ -1258,14 +1258,14 @@ A license created for this session expires on **5/14/2025**. So if your vlans ar
 and we are past this date, contact someone from SDE to get a renewed license.
 
 Here is an example output where license was successful from the **f5-spk-cwc** pod. This takes
-about 3-4 minutes. So if **f5-tmm** configuration isn't showing up past 5 minutes, there might be
+about 3-4 minutes. So if **f5-tmm** https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration isn't showing up past 5 minutes, there might be
 an issue with licensing.
 
 
 ```bash
 ubuntu@jumphost:~$ kubectl -n f5-utils logs -f deployments/f5-spk-cwc
 . . .
-"ts"="2025-04-16 16:16:24.658"|"l"="info"|"m"="Mode is configured"|"lt"="A"|"id"="18030-000088"|"mode"="connected"|"ct"="spkcwc"|"v"="1.0"
+"ts"="2025-04-16 16:16:24.658"|"l"="info"|"m"="Mode is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaured"|"lt"="A"|"id"="18030-000088"|"mode"="connected"|"ct"="spkcwc"|"v"="1.0"
 "ts"="2025-04-16 16:16:24.658"|"l"="info"|"m"="Signature verification successful"|"lt"="A"|"id"="18030-000106"|"status"=""|"payload"="{\"reportType\":\"initialize\",\"reportName\":\"BNK-6e59333c-1199-4119-bd39-c0245c11ad7d\",\"observationStartTime\":\"2025-04-16T16:15:32Z\",\"observationEndTime\":\"2025-04-16T16:15:32Z\",\"telemetryRecords\":[{\"metricName\":\"cluster_kru\",\"timestamp\":\"2025-04-16T16:15:33Z\",\"modeValue\":16},{\"metricName\":\"crd_cluster\",\"timestamp\":\"2025-04-16T16:15:41Z\",\"crdUsageRecords\":[]},{\"metricName\":\"crd_ns\",\"timestamp\":\"2025-04-16T16:16:01Z\",\"crdUsageRecords\":[{\"crdPerNS\":[],\"namespace\":\"default\",\"tmm\":[{\"maxValue\":1,\"metricName\":\"tmm_replicas\"},{\"maxValue\":1,\"metricName\":\"tmm_cpus\"}]}]}],\"entitledFeature\":[{\"featureFlag\":\"spk_cluster_kru\",\"featureValueType\":\"integral\",\"featureUnlimited\":false,\"featurePermitted\":1000,\"featureUsed\":480,\"featureRemain\":520,\"uomTerm\":\"\",\"uomTermStart\":0,\"entitledFeatureId\":\"8facf8cc-c9cc-4747-85a4-3fc780e25ac8\"}],\"operatingEnvironment\":\"{\\\"clusterName\\\":\\\"My Cluster\\\",\\\"clusterWideControllerVersion\\\":\\\"\\\",\\\"containerRuntime\\\":\\\"containerd://1.7.24\\\",\\\"kubernetesVersion\\\":\\\"v1.32.0\\\",\\\"productVersion\\\":\\\"\\\"}\",\"signedAck\":\"eyJhbGciOiJSUzUxMiIsImtpZCI6InYxIiwiamt1IjoiaHR0cHM6Ly9wcm9kdWN0LXRzdC5hcGlzLmY1bmV0d29ya3MubmV0L2VlL3YxL2tleXMvandrcyJ9.eyJkb2N1bWVudFR5cGUiOiJDbG91ZC1OYXRpdmUgVGVsZW1ldHJ5IiwiZG9jdW1lbnRWZXJzaW9uIjoiMSIsInJlcG9ydE5hbWUiOiJCTkstNmU1OTMzM2MtMTE5OS00MTE5LWJkMzktYzAyNDVjMTFhZDdkIiwicmVwb3J0VHlwZSI6ImluaXRpYWxpemUiLCJkaWdpdGFsQXNzZXRJZCI6Ijk5NjcwMDhhLWU4YzItNDUxNy1hNDQ3LWJmYWQzNmU2YzViOCIsImRpZ2l0YWxBc3NldE5hbWUiOiJDTkUiLCJkaWdpdGFsQXNzZXRWZXJzaW9uIjoiMS4yLjAiLCJjdXN0b21lclByb3ZpZGVkSWQiOiJNeSBDbHVzdGVyIiwiZXBvY2hUaW1lIjoxNzQ0ODIwMTMyLCJvYnNlcnZhdGlvblN0YXJ0VGltZSI6IjIwMjUtMDQtMTZUMTY6MTU6MzJaIiwib2JzZXJ2YXRpb25FbmRUaW1lIjoiMjAyNS0wNC0xNlQxNjoxNTozMloiLCJ0ZWxlbWV0cnlSZWNvcmRzIjpbeyJtZXRyaWNOYW1lIjoiY2x1c3Rlcl9rcnUiLCJ0aW1lc3RhbXAiOiIyMDI1LTA0LTE2VDE2OjE1OjMzWiIsIm1vZGVWYWx1ZSI6MTZ9LHsibWV0cmljTmFtZSI6ImNyZF9jbHVzdGVyIiwidGltZXN0YW1wIjoiMjAyNS0wNC0xNlQxNjoxNTo0MVoiLCJjcmRVc2FnZVJlY29yZHMiOltdfSx7Im1ldHJpY05hbWUiOiJjcmRfbnMiLCJ0aW1lc3RhbXAiOiIyMDI1LTA0LTE2VDE2OjE2OjAxWiIsImNyZFVzYWdlUmVjb3JkcyI6W3sibmFtZXNwYWNlIjoiZGVmYXVsdCIsInRtbSI6W3sibWV0cmljTmFtZSI6InRtbV9yZXBsaWNhcyIsIm1heFZhbHVlIjoxfSx7Im1ldHJpY05hbWUiOiJ0bW1fY3B1cyIsIm1heFZhbHVlIjoxfV0sImNyZFBlck5TIjpbXX1dfV0sImVuYWJsZWRGZWF0dXJlcyI6bnVsbCwib3BlcmF0aW5nRW52aXJvbm1lbnQiOnsiY2x1c3Rlck5hbWUiOiJNeSBDbHVzdGVyIiwia3ViZXJuZXRlc1ZlcnNpb24iOiJ2MS4zMi4wIiwiY29udGFpbmVyUnVudGltZSI6ImNvbnRhaW5lcmQ6Ly8xLjcuMjQiLCJjbHVzdGVyV2lkZUNvbnRyb2xsZXJWZXJzaW9uIjoiIiwicHJvZHVjdFZlcnNpb24iOiIifSwiandrcyI6eyJrZXlzIjpbeyJraWQiOiJ2MSIsImFsZyI6IlJTNTEyIiwia3R5IjoiUlNBIiwibiI6IjI2RmNBMTI2OVJDNldOZ1JnaElCN1g3NzJ6VFR0czAyTnNxcU4tX2tlU3o1RlZxMUVrZzE1MU5GdV81M1RnejFGR3NVaVg0T1VqLWZPbXVoSzl1emtRdjB6WVpnWFk2em1Sb185UC1RZ2l5Y3VGbzdEV3F1RHdFeDRyWmlNeFh3bEE5RVI1NnM4UERkYlh5ZmkzY2VNVi1hVVFaRnFNaVU2Z09UbDVkN3VNZnNrb2NQRjRqYThaUnJMbFhBenpSSVI2MlZnYlFhLTNzVDBfU1o0dzFNRTRlTHpPMXliLUV4OXZhNEpud1RvVkxTS2ZzWnA2allzOW52QUdqWjhhTjJfbHpCeDh1aVoxSFFvekdxY2YwQUVqVS1GRVk3M1Vtdm15dnpkNHdvUUxRbGJ2eXJSdEw5X0lrTDJ5U2RROVpuaDJsWEJkc21BOWNMejRaQVlQZG12Y2pzeUJhWm1oMTVFT2tjenBWVmFuMV9WVkQ0bzI4dUxEcHpRVkRrX0dOVVlvWklSc3VPenVLdnppaDBna3YtU3RIMjl1bUhiZEtYclVobE1XTTF6eWF4ejhna0hhdG4tZzV1aDcwV3dWd3FQdGZIYU5yUTBmRmlXb3lHVk9BXy1YcXNKV0E5TkxKb3Jld3A5SE9WbHlGOHF6dTVzOWNGTzRVR1FhczBmRjJRUjlRdmhnQ3ltSzdpV2JFRkYzUFhxVVFUTGZGc0lUZ2l4M21tZVhWWUMzT0RzUEt2Y0ZoTkJxUXhtZVhNMDROMlhNTGx1ejJxcDU4MU5VSnlnV0FBZnE3bGEweWxESjFNdGVmeUVTRDhTQnMxYXQyYThrU0VCSkNkQ3RBdU5YMnEzM0pqeFFQM0FpR3ZIY0tFQWpkMXVhTmVTZ2RIQzkzQnpUM3UwZ2JoMk9rIiwiZSI6IkFRQUIiLCJ4NWMiOlsiTUlJRnFEQ0NCSkNnQXdJQkFnSVJBSytMYnJTMmdrYUpTZW9VUXBNSzBMc3dEUVlKS29aSWh2Y05BUUVMQlFBd2dhY3hDekFKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJREFwWFlYTm9hVzVuZEc5dU1Sb3dHQVlEVlFRS0RCRkdOU0JPWlhSM2IzSnJjeXdnU1c1akxqRWVNQndHQTFVRUN3d1ZRMlZ5ZEdsbWFXTmhkR1VnUVhWMGFHOXlhWFI1TVRVd013WURWUVFEREN4R05TQlRWRWNnU1hOemRXbHVaeUJEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhrZ1ZFVkZUU0JXTVRFUU1BNEdBMVVFQnd3SFUyVmhkSFJzWlRBZUZ3MHlNVEV3TVRFeU16STBOVEZhRncweU5qRXdNVEV3TURJME5URmFNSUdCTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNBd0tWMkZ6YUdsdVozUnZiakVRTUE0R0ExVUVCd3dIVTJWaGRIUnNaVEVhTUJnR0ExVUVDZ3dSUmpVZ1RtVjBkMjl5YTNNc0lFbHVZeTR4RFRBTEJnTlZCQXNNQkZSRlJVMHhJREFlQmdOVkJBTU1GMFkxSUZOVVJ5QlVSVVZOSUVwWFZDQkJkWFJvSUhZeE1JSUNJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBZzhBTUlJQ0NnS0NBZ0VBMjZGY0ExMjY5UkM2V05nUmdoSUI3WDc3MnpUVHRzMDJOc3FxTisva2VTejVGVnExRWtnMTUxTkZ1LzUzVGd6MUZHc1VpWDRPVWorZk9tdWhLOXV6a1F2MHpZWmdYWTZ6bVJvLzlQK1FnaXljdUZvN0RXcXVEd0V4NHJaaU14WHdsQTlFUjU2czhQRGRiWHlmaTNjZU1WK2FVUVpGcU1pVTZnT1RsNWQ3dU1mc2tvY1BGNGphOFpSckxsWEF6elJJUjYyVmdiUWErM3NUMC9TWjR3MU1FNGVMek8xeWIrRXg5dmE0Sm53VG9WTFNLZnNacDZqWXM5bnZBR2paOGFOMi9sekJ4OHVpWjFIUW96R3FjZjBBRWpVK0ZFWTczVW12bXl2emQ0d29RTFFsYnZ5clJ0TDkvSWtMMnlTZFE5Wm5oMmxYQmRzbUE5Y0x6NFpBWVBkbXZjanN5QmFabWgxNUVPa2N6cFZWYW4xL1ZWRDRvMjh1TERwelFWRGsvR05VWW9aSVJzdU96dUt2emloMGdrditTdEgyOXVtSGJkS1hyVWhsTVdNMXp5YXh6OGdrSGF0bitnNXVoNzBXd1Z3cVB0ZkhhTnJRMGZGaVdveUdWT0EvK1hxc0pXQTlOTEpvcmV3cDlIT1ZseUY4cXp1NXM5Y0ZPNFVHUWFzMGZGMlFSOVF2aGdDeW1LN2lXYkVGRjNQWHFVUVRMZkZzSVRnaXgzbW1lWFZZQzNPRHNQS3ZjRmhOQnFReG1lWE0wNE4yWE1MbHV6MnFwNTgxTlVKeWdXQUFmcTdsYTB5bERKMU10ZWZ5RVNEOFNCczFhdDJhOGtTRUJKQ2RDdEF1TlgycTMzSmp4UVAzQWlHdkhjS0VBamQxdWFOZVNnZEhDOTNCelQzdTBnYmgyT2tDQXdFQUFhT0I4akNCN3pBSkJnTlZIUk1FQWpBQU1COEdBMVVkSXdRWU1CYUFGTERkSzMzUUQ5RmRMbnJWRncrWkFrUVVheXhDTUIwR0ExVWREZ1FXQkJRdy9oTmdmMkFvSkFGMDg2TlY3SkdRaitCMk56QU9CZ05WSFE4QkFmOEVCQU1DQmFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNSE1HQTFVZEh3UnNNR293YUtCbW9HU0dZbWgwZEhBNkx5OWpjbXd0ZEdWbGJTMXpkR2N0YjNKbExXWTFMbk16TG5WekxYZGxjM1F0TWk1aGJXRjZiMjVoZDNNdVkyOXRMMk55YkM4NVpHRm1OR1ZsTnkxaU9HTmtMVFJpT0RFdE9XRTBNQzAwWWpVM01HWTBOMlZoWVdVdVkzSnNNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUFwemtTbnNmdU5TTUh4Vm1MNzhwT1ErUnhrejF1WVNWVDBrMVc0NWl1ZlZtUDBpeGQ4aEZQY2ZiOHUxUm9IWi81OEdsNTJKUEN1ZEFCMnNjNGsvbEhOVDljS0w0dzVGOEx5YkI4dU5KWGlrQXF6dTRIRm9iUllNaVB0VlE3TThjRno1U2d2R2NseHpCQWJaeks1dTV4WnVHU2tJNnRHOWwrRDVKaFcyTGVzUnVRU0JRbmlCZ1JobXRBSkI3U1h1WjJzTktzcTA0aDdEV2NwZGpDU2ZlcnltZUNPTFFjZ3k1RjNyYWdLTUw4enl1TmVLcXR2Wm5VekpFbEtvVThHK09vN01RWE83UDVuNkhYME5MZnFxaXN2OENmU0pVWlRhMUlSY2ZGVURKcmNIdENnemluZ2FsekxMS3p5ZWxxUitZZVkrajIxandWZG5EVlpJa0ZpZDJIZSIsIk1JSUZEakNDQXZhZ0F3SUJBZ0lCQlRBTkJna3Foa2lHOXcwQkFRc0ZBRENCaERFTE1Ba0dBMVVFQmhNQ1ZWTXhDekFKQmdOVkJBZ1RBbGRCTVJnd0ZnWURWUVFLRXc5R05TQk9aWFIzYjNKcmN5QkpibU14SGpBY0JnTlZCQXNURlVObGNuUnBabWxqWVhSbElFRjFkR2h2Y21sMGVURXVNQ3dHQTFVRUF4TWxSalVnU1c1MFpYSnRaV1JwWVhSbElFTmxjblJwWm1sallYUmxJRUYxZEdodmNtbDBlVEFlRncweE9ERXlNVE14T1RVM05EbGFGdzB5T0RFeU1UQXhPVFUzTkRsYU1JR25NUXN3Q1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0F3S1YyRnphR2x1WjNSdmJqRWFNQmdHQTFVRUNnd1JSalVnVG1WMGQyOXlhM01zSUVsdVl5NHhIakFjQmdOVkJBc01GVU5sY25ScFptbGpZWFJsSUVGMWRHaHZjbWwwZVRFMU1ETUdBMVVFQXd3c1JqVWdVMVJISUVsemMzVnBibWNnUTJWeWRHbG1hV05oZEdVZ1FYVjBhRzl5YVhSNUlGUkZSVTBnVmpFeEVEQU9CZ05WQkFjTUIxTmxZWFIwYkdVd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUMxelFWekZBa3pKZERNaytibGNtUTUwNitHaFdaT29lMzJyU1dwa3p0ZEg3bllIdEU2SVR4NDRuSEVyUkxPWFhjWXNmOG5RWnlWMlJpRTVHeXh3dmRnM0NsQzlYcWZUNzAyRnhGV0xQcEQvSTUzY1JaYXNZSDNkRmZkdkR6dEVPbFRzVXJNZm83QnpmaDdaTWFNa0JjekhubzBEZFA2MWxwNnBmenNRUkxTZmRhV3hMS2tDeGMzUDJ4RFV5eDlGN3VYM2xYc1QwNDJPdWlacG9Dck11bU81M2htdnc2WnRQNm1IN2Q2ZE03bmhZaFRJR3hSTVlyekVBSEtsK0pNMEpuYWFid3h3NFVCTWt4b3p4UCtrTHZEWHJ3TEFEak1zbEV1VmVxMXI3V3dOYTMzeThhWGZCVVpwRENnSktmWXZ2UFFJVUQ1ZDZ1aTB2N3Z3QVFSZ1gvZkFnTUJBQUdqWmpCa01CMEdBMVVkRGdRV0JCU3czU3Q5MEEvUlhTNTYxUmNQbVFKRUZHc3NRakFmQmdOVkhTTUVHREFXZ0JSejF1VkZ2UU1OMFNXWjh6akdmUUxaK3ZydDZUQVNCZ05WSFJNQkFmOEVDREFHQVFIL0FnRUJNQTRHQTFVZER3RUIvd1FFQXdJQmhqQU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FnRUFCQjh5Z3NmdnBJZDJPUE1oM2puVHRFcGZjSnk4MHl1N3ZGVlNNRFEvNHhLVEJTUjBpRmNDTm1NSjhpNFBMMEU4UnFGemNzVWFHOVJxMnV5aVc3MVkvK1FpQzAveE44cFhUdWE5ekgxYVlQTEtUYTYySUI1RG5mYXgrUWNjTkNlaENBb0ovVzR5VmVZOS9uSGJTbFl0OCtlT01TZFVKZi9oY2FQdUhiTHM2ckpJOUdIbzlDTmVCdFdIMHErWHczclJBWFNyTlhNZytDUkU1NUpPVmFEZHpSVU9FZGY5NjJQZC9NUk43K1N5cHlqMmRSOXJDSi9TS3hmMEhRcjZOT0dTQWMzUWJMdW4wYnpldy8wTmx3dzhVcENYVi9BQmlCRlVCRHZJaGFwTVFxb0VyTXVQbTBDdnFCZFZDV2FmT2E4cXlsSEhPQ2tFVXhUbHh0azNXVHdFSTRSY3JIbkhWTzRlSWtzdExlOCs0SHZLdkN3WHdvRGxjbXM0NGxJelFwb1B2VmNsa1lZS0gwZDlHalkxZERTWHhZZUltN2FQZUE2VnV0UW9UZDhvektxWkZqdWVFU0pCN0pBVEMxcTVQU2lPaE5JVXIxZDlZN0NiVHBMV0FsN2t0SnQ1eVpsY0pCZDMrNXd6dHVDdHdmUW5jakVSUmw4U2V5M1V1Q2pEODM2RTdkNFpQbGRLVWFKcERLcGR6WElpaXdEV0NUTDNHMWlQQnorTzFZeVBBb1F6Nk5GVXNpSERudUlhR01mWUxvdWYwbHR1SFRCd3pjUWJrRnRIN1BlWTVRd3RzNjE3QVFCeTVsQ0ozSExkSjlIZzNDd1RYbEJxRlIrVC84dkYwbjYrQXVFMFpGam1iSllKczBtNEVPYmswSU9jZXg0ZnQzM2ZQREVGV1JKcEhJcz0iLCJNSUlHRnpDQ0EvK2dBd0lCQWdJQkFqQU5CZ2txaGtpRzl3MEJBUXNGQURDQnNERVlNQllHQTFVRUNoTVBSalVnVG1WMGQyOXlhM01nU1c1ak1TRXdId1lEVlFRTEV4aEdOU0JEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhreEhUQWJCZ2txaGtpRzl3MEJDUUVXRG5KdmIzUkFiRzlqWVd4b2IzTjBNUkF3RGdZRFZRUUhFd2RUWldGMGRHeGxNUXN3Q1FZRFZRUUlFd0pYUVRFTE1Ba0dBMVVFQmhNQ1ZWTXhKakFrQmdOVkJBTVRIVVkxSUZKdmIzUWdRMlZ5ZEdsbWFXTmhkR1VnUVhWMGFHOXlhWFI1TUI0WERUSXlNRGN5TVRJeE1UUXhPVm9YRFRNeU1EY3hPREl4TVRReE9Wb3dnWVF4Q3pBSkJnTlZCQVlUQWxWVE1Rc3dDUVlEVlFRSUV3SlhRVEVZTUJZR0ExVUVDaE1QUmpVZ1RtVjBkMjl5YTNNZ1NXNWpNUjR3SEFZRFZRUUxFeFZEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhreExqQXNCZ05WQkFNVEpVWTFJRWx1ZEdWeWJXVmthV0YwWlNCRFpYSjBhV1pwWTJGMFpTQkJkWFJvYjNKcGRIa3dnZ0lpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElDRHdBd2dnSUtBb0lDQVFDZy91TGl1NkJieklmWm5laG9hQmVwTFZWUUllRWdDVVB4ZzZpSE5BTnZsUkMzRlRFbHJpTElETEozekFrdGRkM0IxQ1N0dEc4c1M0ejNUS21OMStDMUdYSlJVWjJUbFBSU2FQQkloUHMzeEdGUmd3QlRKcFRrblkyb1pJVHBmb0RlZ0FJdVpjdmZGNXJ3YmN2bmRvMlNpQ2JOSEZ5dEQvdElqV09KKzJhOGs0VCs4dEJqYUJ4UnlnUFNReWNSNmRjaUZvMUFSSktmZVdRVjdKa2MwbnpPZDBUNkpZaDJGamt5engyRUpjYTF6eDg4ZXRJaGZSZzdYTW8zU1dMRjZYSkVvTUJHb1RlQUFuRTNvbys3S2JCbWNNWWZjV0drd2EvYk9yQkw0R0NFL3UzT1M5ejB3SW9aOC9FeGRJdnd2WGZZQ3JITzdRN21XL1RMOVZiblhRanFRaVV1NktVYXc3U25QMlZucU9tV3haeWVLR01QbnAxQ0ROemxqbzk3TlVxK1lCWFdOVU1yZEcvYWhlbWNLb0xRajZYOVZOWHJ2NXBFMnU0SGRzVEhzWExFK2JmNGd2aFdTUE9vSlIwNmQ3N0MwZXBwTUdtc2VZVElwaHZyRlliT2t5VXFKM1FQZWgwYWx5UkVSUHdabzdLV1hiaVd3d1RzMllhMElQNG5kVnhmblBKQ0FkeUxzNWRaY0NQd2FTWmNxS1MrcnVHcS9OQ2RwdjljNHFRbG9nNGNnUEphTGpkdnloZ3R0SHhLRmI4Z0x3ZW5zRTJSNWoyRUtrL2VEVlNNWkg3RE14QU1WQ093QVhDN3lVLy9qenhiTTc5b0xYSkt0R1VPcUk1THFvMTRvQlE5R045ak1hZEg3UUlmOThXVUt4b0k5akcyYjdSVlRhVkk2M3hVdVFJREFRQUJvMll3WkRBZEJnTlZIUTRFRmdRVWM5YmxSYjBERGRFbG1mTTR4bjBDMmZyNjdla3dId1lEVlIwakJCZ3dGb0FVdnQzLzc2cE5aMUlxa3VqeTFhV1lFbVpzNGJvd0VnWURWUjBUQVFIL0JBZ3dCZ0VCL3dJQkFUQU9CZ05WSFE4QkFmOEVCQU1DQVlZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dJQkFGOEVtRXIwNkxlZ2ppMDQxZGkyTmJHNDJvUTBKZ2FhNGR1L1Y5amxvVXAvTjRRbzV0MXVwRHJTUWNFR2RrTENndkdCRFVLSGFaV2RKU1J0b1c0T3hsTlVmT2VVMEhFa3QyNFRqd3JXMDhlWERqbW1EbnFZamhQaGVlVkpOTVAyZTArS2o1bDNuY1RXUEQvYVM4SHRaVWRnZ3BVOEw5WTh2ZzZUbDE0M2RaYWVQUUVqK0ZIZ2htUmVJa1JvSjJHVC9oWEZwMTdwMGxUVGxjamRSdi96VS9ZdnRwN0YwSkw4dGprTXF5MUFsNXhaWURXWnpuYW1LZE1VVDcxaWtNRlZIT1ZSZ0s0TCttZkxHakEzckhUL2hUV1E2RWVudFFtV3d2MSt3RzhmdlNoQkw0OFl3SUZDVzAyVnhEL3FkSmpnY0xHSjNLQjl4eE8ySUJHbzk5YlQyRDF4TFhnbnU1b2RMV01JQjNyVVIyaEtKV1JKSStoYU9EWGdFOHgrdnpIak1wUWprdjBVZDBUZEwxL1VMbkxrVzBySWlrc1JRdnRXTlhmSmUzM01uTXgrUCtjUTh3dnBDYnRjTFpWVmxucHFSbWZpTitZSzlzdHZaUzBSS09pMTBXZFIydEpwWU9VaS90SjRkUS91N2VyWVVybXUvb25WYmUwTThQOHc0Q3VEeGh5RUMzczFHazR3cHBlOVNxWmdNMk9wNEZhUkJ6dm03b3hNZzI3Um5nWjZCZEs1SkJsRFk0U1ZYbTVZeEdrS011cFRqWE1vOThwU240bXhscjVvNE1VMFlLc3JVV0VOQk0rTVBVS2IyclJScTB5eXkweHNudnIzM2hyOU9JbFJqWVlyMDZNaUdITTVZTEt4c0ptNzNZaXZPaFpLQXdoV0VIU0E2dVo3ZEN2QSIsIk1JSUdGekNDQS8rZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBRENCc0RFWU1CWUdBMVVFQ2hNUFJqVWdUbVYwZDI5eWEzTWdTVzVqTVNFd0h3WURWUVFMRXhoR05TQkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnBkSGt4SFRBYkJna3Foa2lHOXcwQkNRRVdEbkp2YjNSQWJHOWpZV3hvYjNOME1SQXdEZ1lEVlFRSEV3ZFRaV0YwZEd4bE1Rc3dDUVlEVlFRSUV3SlhRVEVMTUFrR0ExVUVCaE1DVlZNeEpqQWtCZ05WQkFNVEhVWTFJRkp2YjNRZ1EyVnlkR2xtYVdOaGRHVWdRWFYwYUc5eWFYUjVNQjRYRFRFM01UQXpNVEl5TVRRMU9Wb1hEVEkzTVRBeU9USXlNVFExT1Zvd2dZUXhDekFKQmdOVkJBWVRBbFZUTVFzd0NRWURWUVFJRXdKWFFURVlNQllHQTFVRUNoTVBSalVnVG1WMGQyOXlhM01nU1c1ak1SNHdIQVlEVlFRTEV4VkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnBkSGt4TGpBc0JnTlZCQU1USlVZMUlFbHVkR1Z5YldWa2FXRjBaU0JEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhrd2dnSWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUNEd0F3Z2dJS0FvSUNBUUNnL3VMaXU2QmJ6SWZabmVob2FCZXBMVlZRSWVFZ0NVUHhnNmlITkFOdmxSQzNGVEVscmlMSURMSjN6QWt0ZGQzQjFDU3R0RzhzUzR6M1RLbU4xK0MxR1hKUlVaMlRsUFJTYVBCSWhQczN4R0ZSZ3dCVEpwVGtuWTJvWklUcGZvRGVnQUl1WmN2ZkY1cndiY3ZuZG8yU2lDYk5IRnl0RC90SWpXT0orMmE4azRUKzh0QmphQnhSeWdQU1F5Y1I2ZGNpRm8xQVJKS2ZlV1FWN0prYzBuek9kMFQ2SlloMkZqa3l6eDJFSmNhMXp4ODhldEloZlJnN1hNbzNTV0xGNlhKRW9NQkdvVGVBQW5FM29vKzdLYkJtY01ZZmNXR2t3YS9iT3JCTDRHQ0UvdTNPUzl6MHdJb1o4L0V4ZEl2d3ZYZllDckhPN1E3bVcvVEw5VmJuWFFqcVFpVXU2S1VhdzdTblAyVm5xT21XeFp5ZUtHTVBucDFDRE56bGpvOTdOVXErWUJYV05VTXJkRy9haGVtY0tvTFFqNlg5Vk5YcnY1cEUydTRIZHNUSHNYTEUrYmY0Z3ZoV1NQT29KUjA2ZDc3QzBlcHBNR21zZVlUSXBodnJGWWJPa3lVcUozUVBlaDBhbHlSRVJQd1pvN0tXWGJpV3d3VHMyWWEwSVA0bmRWeGZuUEpDQWR5THM1ZFpjQ1B3YVNaY3FLUytydUdxL05DZHB2OWM0cVFsb2c0Y2dQSmFMamR2eWhndHRIeEtGYjhnTHdlbnNFMlI1ajJFS2svZURWU01aSDdETXhBTVZDT3dBWEM3eVUvL2p6eGJNNzlvTFhKS3RHVU9xSTVMcW8xNG9CUTlHTjlqTWFkSDdRSWY5OFdVS3hvSTlqRzJiN1JWVGFWSTYzeFV1UUlEQVFBQm8yWXdaREFkQmdOVkhRNEVGZ1FVYzlibFJiMEREZEVsbWZNNHhuMEMyZnI2N2Vrd0h3WURWUjBqQkJnd0ZvQVV2dDMvNzZwTloxSXFrdWp5MWFXWUVtWnM0Ym93RWdZRFZSMFRBUUgvQkFnd0JnRUIvd0lCQVRBT0JnTlZIUThCQWY4RUJBTUNBWVl3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCQUdnWGhkRmFMdnFZeXpCVHNjMmpyZkpXdm53d1F6dHdraysrUjJ2UjVTa3doeTFrZTUrZnljbWFpd0VSdE91cXFqcTBwSnBGSmlPNjFUMHdsbS92RjJIcXNNTWlidk5nclNDdkd1ckd5Q2RWVEthaFlOS3FIV3NldmhobnFqb0dXU2xtN2hnVno1d3RHUW95SW1KTWEzK3FGdk10T1pTRnBIelNsdGVpbkx1Y1ByQTRFRXVUTmgxUmpSTm1xN0owb0FsMytQRzViSzVEcHlTT2g0algxMTlHN1A5VmhYK2FMVmFuZ1lpOVprQkpnbXg0dG1zZzdDYXFnN1JGMHRJc25UZGFkOXVJK1dLdHkvdnNYRG50Yjh6em9uVGc1OUJoVzN6TWNUMXA2WHV0ejRXeUMwQkhlY3VscSs4THRMTzBHMkR4eHplaWsvVjlaMDNtT1c4YnNjamtQaDVHY1h0d1RkU1ppeWgxZXdHdHlSMEpjajZ2WXFCTGtYUXRmWDVKRVJ1Q3VGY2IxNU5FMU1yM1Y5MWtkSnMxV1BQWTdmY3dnUFZFZEJDYTRZby9Gcnd6b0t1WXFRSUU4am5MRVgrWU9BY1M4VlMxZXVyUFJsN3Y1WlpTTVUyUm5hY3ZYTDlUSi9XazMyS2dVQ09MankyTzNNbWFQWkxuYXNnRFZRR1hPZFA0UTJwcDdUUndqdlIzR0p2TENGUXR2S0JPWk8zNUVodkYwQXdBeGk1UG1Ud1NMM2szemRZbFlBREl5eW8xWU1oaVMvRlF1ZW8wNmR0eVNoc29TUHRtbzdKdGh1czl4S3hveVFWaWgxMVVkRGllUjlaZGlrTlJYODA1dzFqYzVPMERXRmtxOUFLRHhMWUtVa0UvTXh1dlh6WGxzOVJGSFN3S012emZ4YTByIl0sInVzZSI6InNpZyJ9XX0sImVudGl0bGVtZW50Ijp7ImNvbXBsaWFuY2UiOnsiZGlnaXRhbEFzc2V0Q29tcGxpYW5jZVN0YXR1cyI6InZhbGlkIiwiZGlnaXRhbEFzc2V0RXhwaXJpbmdTb29uIjpmYWxzZSwiZGlnaXRhbEFzc2V0T3V0T2ZDb21wbGlhbmNlRGF0ZSI6IiIsImRpZ2l0YWxBc3NldERheXNSZW1haW5pbmdJblN0YXRlIjpudWxsLCJlbnRpdGxlbWVudEV4cGlyeVN0YXR1cyI6InZhbGlkIiwiZW50aXRsZW1lbnRDaGVja1N0YXR1cyI6InZhbGlkIiwidGVsZW1ldHJ5U3RhdHVzIjoidmFsaWQiLCJ1c2FnZUV4Y2VlZGVkU3RhdHVzIjoidmFsaWQifSwiZW50aXRsZWRGZWF0dXJlcyI6W3siZmVhdHVyZVJlbWFpbiI6NTIwLCJmZWF0dXJlVXNlZCI6NDgwLCJlbnRpdGxlZEZlYXR1cmVJZCI6IjhmYWNmOGNjLWM5Y2MtNDc0Ny04NWE0LTNmYzc4MGUyNWFjOCIsImZlYXR1cmVGbGFnIjoic3BrX2NsdXN0ZXJfa3J1IiwiZmVhdHVyZVBlcm1pdHRlZCI6MTAwMCwiZmVhdHVyZVZhbHVlVHlwZSI6ImludGVncmFsIiwiZmVhdHVyZVVubGltaXRlZCI6ZmFsc2V9XSwiZW50aXRsZW1lbnRNZXRhZGF0YSI6eyJlbnRpdGxlbWVudEV4cGlyeURhdGUiOiIyMDI1LTA1LTEyVDAwOjAwOjAwLjAwMFoiLCJlbmZvcmNlbWVudEJlaGF2aW9yIjoidmlzaWJpbGl0eSIsIm9yZGVyVHlwZSI6InBhaWQiLCJlbnRpdGxlbWVudE1vZGVsIjoiYWdncmVnYXRlZCIsImV4cGlyaW5nU29vbk5vdGlmaWNhdGlvbkRheXMiOjUsIm5vbkNvbnRhY3RQZXJpb2RIb3VycyI6MC4xLCJncmFjZVBlcmlvZERheXMiOjAuMDAxLCJlbmZvcmNlbWVudFBlcmlvZERheXMiOjAuMDAxLCJub25GdW5jdGlvbmFsUGVyaW9kRGF5cyI6MC4wMDEsInRlbGVtZXRyeUZyZXF1ZW5jeSI6MSwiY29tcGxpYW5jZUVuZm9yY2VtZW50cyI6WyJlbnRpdGxlbWVudCJdLCJjb21wbGlhbmNlU3RhdGVzIjp7ImRldmljZS10d2luIjpbImluLWdyYWNlLXBlcmlvZCIsImluLWVuZm9yY2VtZW50LXBlcmlvZCIsIm5vbi1mdW5jdGlvbmFsIl0sImVudGl0bGVtZW50IjpbImluLWdyYWNlLXBlcmlvZCIsImluLWVuZm9yY2VtZW50LXBlcmlvZCIsIm5vbi1mdW5jdGlvbmFsIl0sInRlbGVtZXRyeSI6WyJpbi1ncmFjZS1wZXJpb2QiLCJpbi1lbmZvcmNlbWVudC1wZXJpb2QiLCJub24tZnVuY3Rpb25hbCJdLCJ1c2FnZSI6WyJpbi1ncmFjZS1wZXJpb2QiLCJpbi1lbmZvcmNlbWVudC1wZXJpb2QiXX19LCJzdWJzY3JpcHRpb25NZXRhZGF0YSI6eyJwcm9ncmFtTmFtZSI6ImxpbWl0LWVuZm9yY2UiLCJwcm9ncmFtVHlwZURlc2NyaXB0aW9uIjoibGltaXQtZW5mb3JjZSIsInN1YnNjcmlwdGlvbklkIjoiU1VCLTcyZGEyZjJlLWM1ZGUtNDJiZC05MTZlLTQ2ZDg1YjI3N2FmYyIsInN1YnNjcmlwdGlvbkV4cGlyeURhdGUiOiIyMDI1LTA1LTEyVDAwOjAwOjAwLjAwMFoiLCJzdWJzY3JpcHRpb25Ob3RpZnlEYXlzIjoiMzAifSwidGVuYW50TWV0YWRhdGEiOnsiZW50aXRsZW1lbnRJZCI6IjU4YTdmMTg1LTZjYzItNGVlNC1iOWM3LTBlZTVjZGY4MWZkNSJ9fX0.NsauuG6K-ERh40lZEkUuDnP6lGJbCWVhzBxBRwAmiVDmmBPdsT_WrtVZFQsbB9Tx1QgRbu8N1Ojtc7qAel82QWqXQODk4CRVmuqQ_isoSboZ5e1wOgr-Koj6UFpNeLJ5ee4wkdumVBGqIZkrHmLCzZqPey2c7eM_xTMGC2I7GhaPBoOYVaypYfSWcPB4amekrhvso6VMAa3nc6dp3lWNrHQbK6U1RA4MKBXMmUuWfCuSc36do_7wVJIUQAEMsdlwiLV1XbEtVy9b2uLInioaMNMTjTCzsoHdlwm0oIO6gkurK6Qh_rzXUM1c3e23lboM_be6LgpcncS_4BTJ7FmrtdxbaOMDFNHA0GZgldmOScFAczhDf6gwI-5CMTAGxCN-xnhrx9SmfZNRIVYubDBDUjj1Kh2NuhF4oEQjTsUnNDDYwHBBn_mUu8xsJmOf48opqW9DF_J4qlg0jMbyZXOsCWmoD_7HQTOnnt01PDCQ42vjVsYFN2H9h0cWfjGHXF0J_jPbrIvjsnOSgVUy8qX6ZgM-E9T5feZTMoyc11LSPfWLx5LbbCluAQTXaSI1EigVEGFfKkReVuVWkXB1yQ_gm2cPnq35c9IxecG4I49euWkp2-49JqS45BMUvdH-sPnIDuwETUj1FS6JNTzQfv4bfYYB_vTTwhstLkxJcSH1Hlo\",\"digitalAssetId\":\"9967008a-e8c2-4517-a447-bfad36e6c5b8\"}"|"ct"="spkcwc"|"v"="1.0"
 "ts"="2025-04-16 16:16:26.054"|"l"="info"|"m"="Storing license status to secret"|"lt"="A"|"id"="18030-000132"|"licenseStatusSecret"="{\"Name\":\"\",\"State\":3,\"ErrCode\":0,\"ErrString\":\"\",\"OperatorAction\":\"\",\"DigitalAssetId\":\"9967008a-e8c2-4517-a447-bfad36e6c5b8\",\"LicenseExpiryDate\":\"2025-05-12T00:00:00Z\",\"EntitlementType\":\"paid\",\"IsActive\":true}"|"ct"="spkcwc"|"v"="1.0"
 "ts"="2025-04-16 16:16:26.455"|"l"="info"|"m"="Status copied to ContextNone"|"lt"="A"|"id"="18030-000160"|"status"="&{context:0 Name: DigitalAssetID: EntitlementType: LicenseExpiryDate: state:{st:1 stString: ch:0xc000c3a120} err:{errCode:0 errString: operatorAction:} isActive:false}"|"context"="Initial Registration"|"ct"="spkcwc"|"v"="1.0"
@@ -1293,7 +1293,7 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 
 ## 3.6 Setup and test ingress
 We will deploy and apply it to the promo app namespace and expose it to external connections outside the K8s cluster.
-We will configure a GatewayClass, Gateway, and L4Route to enable ingress from a client external to the cluster. A tmm listener will be automatically created to listen for connections on the `outside` interface based on the Gateway and L4Route configuration.
+We will https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaure a GatewayClass, Gateway, and L4Route to enable ingress from a client external to the cluster. A tmm listener will be automatically created to listen for connections on the `outside` interface based on the Gateway and L4Route configuration.
 
 The promo app Deployment creates pods with an nginx container providing a website.
 
@@ -1349,13 +1349,13 @@ spec:
         - containerPort: 80
         imagePullPolicy: IfNotPresent
         volumeMounts:
-        - name: html-config-volume
+        - name: html-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga-volume
           mountPath: /usr/share/nginx/html/index.html
           subPath: index.html
       volumes:
-      - name: html-config-volume
-        configMap:
-          name: red-app-config
+      - name: html-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga-volume
+        https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gaMap:
+          name: red-app-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga
 ---
 apiVersion: v1
 kind: Service
@@ -1378,7 +1378,7 @@ spec:
 
 ### 3.8 Create Gateway to listen for 10.1.10.101:80
 
-Creating a Gateway and L4Route in the promo namespace will trigger the creation of a Listener in the tmm configuration.
+Creating a Gateway and L4Route in the promo namespace will trigger the creation of a Listener in the tmm https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration.
 
 
 See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:  
@@ -1550,7 +1550,7 @@ spec:
 
 
 ### Summary
-This YAML defines a complete configuration for routing external TCP traffic to an internal Kubernetes service (`nginx-app-svc`) using the F5BNK as the gateway. The setup includes a `GatewayClass` for the F5 controller, a specific `Gateway` bound to an external IP and configured for TCP traffic on port 80, and a `L4Route` to match rules for forwarding traffic to the backend service. The resources are all scoped within the `promo` namespace.
+This YAML defines a complete https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gauration for routing external TCP traffic to an internal Kubernetes service (`nginx-app-svc`) using the F5BNK as the gateway. The setup includes a `GatewayClass` for the F5 controller, a specific `Gateway` bound to an external IP and configured for TCP traffic on port 80, and a `L4Route` to match rules for forwarding traffic to the backend service. The resources are all scoped within the `promo` namespace.
 </details>
 
 </details>
@@ -1830,7 +1830,7 @@ Now to cleanup this environment. Run the following commands to cleanup objects t
 ```bash
 kubectl delete -f red-app-gateway.yaml
 kubectl delete -f red-app.yaml
-kubectl delete -f red-configmap.yaml
+kubectl delete -f red-https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-gamap.yaml
 kubectl delete -f vlan.yaml
 kubectl delete -f bnk-gatewayclass.yaml
 kubectl wait pods -l app=f5-tmm --for=delete --timeout=2m # Wait for f5-tmm to become Ready
@@ -1841,11 +1841,11 @@ kubectl delete ns promo
 ## Appendix:
 ### a. Reference to YAML files used in use-case1
 
-- [network-attachments..yaml](config/network-attachments.yaml)
-- [bnk-gatewayclass..yaml](config/bnk-gatewayclass.yaml)
-- [vlan..yaml](config/vlan.yaml)
-- [red-app-gateway..yaml](config/red-app-gateway.yaml)
-- [red-app.yaml](config/red-app.yaml)
+- [network-attachments..yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/network-attachments.yaml)
+- [bnk-gatewayclass..yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/bnk-gatewayclass.yaml)
+- [vlan..yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/vlan.yaml)
+- [red-app-gateway..yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-gateway.yaml)
+- [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
 
 ### b. [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
   - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
