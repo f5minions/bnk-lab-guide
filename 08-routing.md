@@ -17,6 +17,9 @@
 
 ## Configure Dynamic Routing
 
+#### <span style="color:red">WORK-IN-PROGRESS</span>
+> BGP connected using untagged VLAN on 10.1.20.x. Need to work out how to advertise 172.16.x.x to use the correct VLAN for Next-hop
+
 ```bash
 kubectl apply -f external-vlan.yaml 
 kubectl apply -f zebos-conf.yaml 

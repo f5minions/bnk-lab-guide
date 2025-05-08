@@ -20,9 +20,7 @@
 In this demo, we will demonstrate an F5SPKEgress configuration that will allow a host inside the
 Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
 
-
 ![BNK Egress High-Level](images/egress_from_red_namespace_demo_overview.png)
-
 
 This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
 
@@ -30,11 +28,9 @@ This egress service is achieved by setting up a VXLAN tunnel between the Kuberne
 
 ## Flow of an Egress packet through TMM
 
-
 ![VXLAN view from TMM](images/egress-DEMO-Egress VXLAN view tmm.png)
 
 Here is an example of the first two parts of a TCP Three-way handshake traversing TMM via the VXLAN tunnel. Notice the TCP SYN packet that originated from a host inside the cluster is encapsulated in a UDP packet by the worker node. The UDP packet is sent to the TMM self-IP 10.1.20.201. TMM strips off the outer UDP and sends the TCP packet contained within to its destination address. Then, we see the reverse as the external web server responds with a SYN, ACK. The TCP packet arrives at the external interface of TMM. TMM encapsulates the TCP SYN/ACK into the payload of a UDP packet and sends the UDP packet to the ens7 interface of the worker node. The worker node unwraps the UDP-encapsulated TCP packet and processes it. 
-
 
 The following BNK components need to be in place to support the egress demo:  
 
@@ -79,7 +75,7 @@ kubectl create -f csrc.yaml
 #### Main egress lab configuration Objects
 
 
-1. [**Application**](../../uc-files/uc2-egress/demo/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
+1. [**Application**](config/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
 1. [**F5SPKSnatpool**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-snatpool-crd.html): Pool of SNAT IPs for translating source IPs of outgoing traffic.
 1. [**F5SPKEgress**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html?highlight=f5spkegress#vxlan-with-f5spkegress-cr): Configuration for VXLAN and enabling outbound traffic routing through the VXLAN tunnel and f5-tmm pod.
 1. **Test**: Use `curl` from the Nginx pod to verify traffic flow through the VXLAN tunnel and SNAT a host `10.1.10.8:80` outside of the cluster.
@@ -88,7 +84,10 @@ kubectl create -f csrc.yaml
 &nbsp;
 &nbsp; 
 
+#### <span style="color:red">WORK-IN-PROGRESS</span>
+> Egress VXLAN does not appear to be configured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
 
+> Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
 
 ### 2. Demo Steps
 Note: YAML files for this are located on Jumphost at `/home/ubuntu/my-bnk`

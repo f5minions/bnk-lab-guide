@@ -35,6 +35,8 @@ ssh client curl http://blue.demo.net/flag
 ssh client curl http://blue2.demo.net/flag
 ```
 
+#### <span style="color:red">WORK-IN-PROGRESS</span>
+> This may fail if TMM does not have VLANs working correctly. Try deleting the TMM pod.
 
 #### Configure HTTPS Ingress
 
