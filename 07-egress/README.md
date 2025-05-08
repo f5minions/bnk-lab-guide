@@ -1,63 +1,46 @@
-# BNK Egress Demo
+# 7. Configure Egress
+[Home page](../README.md)
+<details>
+<summary>Table of Contents</summary>
+1. Introduction<br>  
+2. Kubernetes configuration<br>
+3. DPU configuration<br>
+4. BNK deployment<br>
+5. L4 Ingress<br>
+6. HTTP Ingress<br>
+7. Egress<br>
+8. BGP Routing<br>
+9. Troubleshooting<br>
+10. Analytics
+</details>
 
-## Table of Contents
- 
-- [Introduction](#introduction)
-- [1. BNK Base Lab Config](#1-bnk-base-lab-config)
-- [2. Demo Steps](#2-demo-steps)
-  - [2.1 Create SNAT Pool](#21-create-snatpool)
-  - [2.2 Deploy Egress](#22-deploy-egress)
-  - [2.3 Deploy Application to Red Namespace](#23-deploy-application-to-the-red-namespace)
-  - [2.4 Test Egress From the Red Application Container](#24-test-egress-from-the-red-application-container)
-- [Appendix](#appenix)
-  - [File Reference](#appendix-a-file-reference)
-  - [Navigation Links](#site-navigation)
-    - [Next: Use-case2-Egress Lab](../lab/README.md)
-    - [Back to the Start: Egress Introduction/Overview](../README.md)
 
-BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
-    - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
+## Configure Egress
 
----
-
-## Introduction
 In this demo, we will demonstrate an F5SPKEgress configuration that will allow a host inside the
 Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
 
 
-![BNK Egress High-Level](../../images/uc2/egress_from_red_namespace_demo_overview.png)
+![BNK Egress High-Level](../images/egress_from_red_namespace_demo_overview.png)
 
 
 This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
 
-![itan Egress UDP VxLAN packet"](../../images/uc2/VXLAN-demo-UDF-packet.png)
+![Egress UDP VxLAN packet"](../images/VXLAN-demo-UDF-packet.png)
 
 ## Flow of an Egress packet through TMM
 
 
-![VXLAN view from TMM](../../images/uc2/egress-DEMO-Egress VXLAN view tmm.png)
+![VXLAN view from TMM](../images/egress-DEMO-Egress VXLAN view tmm.png)
 
 Here is an example of the first two parts of a TCP Three-way handshake traversing TMM via the VXLAN tunnel. Notice the TCP SYN packet that originated from a host inside the cluster is encapsulated in a UDP packet by the worker node. The UDP packet is sent to the TMM self-IP 10.1.20.201. TMM strips off the outer UDP and sends the TCP packet contained within to its destination address. Then, we see the reverse as the external web server responds with a SYN, ACK. The TCP packet arrives at the external interface of TMM. TMM encapsulates the TCP SYN/ACK into the payload of a UDP packet and sends the UDP packet to the ens7 interface of the worker node. The worker node unwraps the UDP-encapsulated TCP packet and processes it. 
 
-  
-
-### 1. BNK base lab config
-Note: If you completed previous labs, run the cleanup script below:  
-
-```bash
-bash /home/ubuntu/udf/uc-files/snippets/big-clean.sh
-```
 
 The following BNK components need to be in place to support the egress demo:  
 
 1. [**NetworkAttachmentDefinition:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/sriov-plugin.html?highlight=multus#multus-network-attachment-definition): Attach external and internal networks to pods.  
 2. [**BNKGatewayClass:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html) Deploys BNK.  
 4. [**SPKVlan:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-vlan-crd.html) Configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP, MTU, bonding, and packet hashing algorithms.
-#### Run the following on Super Jumphost to prepare for the egress configuration:
-
-```bash
-bash /home/ubuntu/udf/uc-files/uc2-egress/demo/prep/pre-setup.sh
-```
 
 Confirm the **external** and **internal** vlans exist on **f5-tmm**.
 
@@ -108,7 +91,7 @@ kubectl create -f /home/ubuntu/udf/uc-files/uc2-egress/demo/csrc.yaml
 
 
 ### 2. Demo Steps
-Note: YAML files for this are located on Super Jumphost at `/home/ubuntu/udf/uc-files/uc2-egress/demo/`
+Note: YAML files for this are located on Jumphost at `/home/ubuntu/my-bnk`
 
 
 ### 2.1 Create snatpool
@@ -119,7 +102,7 @@ SNAT addresses for each **f5-tmm** pod.
 
 **ACTION:**
 ```bash
-kubectl create -f ~/udf/uc-files/uc2-egress/demo/snatpool.yaml
+kubectl create -f ~/my-bnk/snatpool.yaml
 ```
 
 
@@ -545,39 +528,18 @@ traceroute to 192.168.10.8 (192.168.10.8), 30 hops max, 46 byte packets
  - 10.0.0.1 is **vxlan100** interface on **f5-tmm** container
  - 192.168.10.8 is the web server outside of the cluster
 
-
-#### End of BNK Egress Demo
-
-### Cleanup
-
-Now to cleanup this environment. Run the following commands to cleanup objects that were created.
-
-```bash
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/red-app.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/egress.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/snatpool.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/prep/vlan.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/prep/bnk-gatewayclass.yaml
-kubectl wait pods -l app=f5-tmm --for=delete --timeout=2m # Wait for f5-tmm to become Ready
-kubectl delete -f /home/ubuntu/udf/uc-files/uc2-egress/demo/prep/network-attachments.yaml
-kubectl delete ns red
-```
-
-### Appenix:
+### Appendix:
 #### Appendix A: File reference:
-- [egress.yaml](../../uc-files/uc2-egress/demo/egress.yaml)
-- [red-app.yaml](../../uc-files/uc2-egress/demo/red-app.yaml)
-- [snatpool.yaml](../../uc-files/uc2-egress/demo/snatpool.yaml)
-- [csrc.yaml](../../uc-files/uc2-egress/demo/csrc.yaml)
+- [egress.yaml](../config/egress.yaml)
+- [red-app.yaml](../config/red-app.yaml)
+- [snatpool.yaml](../config/snatpool.yaml)
+- [csrc.yaml](../config/csrc.yaml)
 
 
-#### Site Navigation. 
-Next: [Use-case2-lab](../lab/README.md)  
-Previous: [Egress Overview](../README.md)  
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../../README.md)  
-
-
-
+#
+#### Navigation
+Next: 8. [BGP Routing](08-routing/README.md)  
+Lab Guide [Table of Contents](../README.md)
 
 
 

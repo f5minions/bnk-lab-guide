@@ -349,10 +349,7 @@ view the logs.
 [Clouddocs: BNK QKView](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-qkview-ihealth.html)  
 [QKView API](https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html)  
 
----  
-End of Qkview lab  
-
-Next: [Logs](../logs/README.md)  
-Previous: [Use case3 landing](../README.md)   
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../../README.md)    
+#### Navigation
+Up: 9. [Troubleshooting](../09-troubleshooting/README.md)  
+Lab Guide [Table of Contents](../README.md)
 

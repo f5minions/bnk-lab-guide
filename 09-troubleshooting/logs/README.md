@@ -149,10 +149,7 @@ The order of the networks configured for TMM matters, it should be **external** 
 kubectl edit daemonset/f5-tmm
 ```  
 
----  
-End
-
-
-Previous: [QKView](../qkview/README.md)   
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../../README.md)  
+#### Navigation
+Up: 9. [Troubleshooting](../09-troubleshooting/README.md)  
+Lab Guide [Table of Contents](../README.md)
 

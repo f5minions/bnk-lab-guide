@@ -1,31 +1,24 @@
-# BNK UDF Lab landing page
+# BIG-IP Next for Kubernetes (BNK)
+## EMEA UDF Lab Guide
+ 
+1. [Introduction](01-intro/README.md)  
+1. [Kubernetes configuration](02-kubernetes/README.md)
+1. [DPU configuration](03-dpu/README.md)
+1. [BNK deployment](04-bnk/README.md)
+1. [L4 Ingress](05-ingress/README.md)
+1. [HTTP Ingress](06-http-ingress/README.md)
+1. [Egress](07-egress/README.md)
+1. [BGP Routing](08-routing/README.md)
+1. [Troubleshooting](09-troubleshooting/README.md)
+1. [Analytics](10-analytics/README.md)
 
-1. [Introduction / Overview](README.md)  
-   [Prerequisites](#prerequisites-for-labs)  
-   [UDF Lab Details](#udf-environment)  
-
-2. [Use Case 1: Ingress](use-case1-ingress/README.md)  
-   [Demo](use-case1-ingress/demo/README.md)  
-   [Lab](use-case1-ingress/lab/README.md)  
-
-3. [Use Case 2: Egress](use-case2-egress/README.md)  
-   [Demo](use-case2-egress/demo/README.md)  
-   [Lab](use-case2-egress/lab/README.md)  
-
-4. [Use Case 3: Qkview & Logs](use-case3-qkview/README.md)  
-   [qkview](./use-case3-qkview/qkview/README.md)      
-   [Logs](use-case3-qkview/./logs/README.md)    
-
-
-* Slide Deck on SharePoint: [BNK UDF Lab Deck](https://f5.sharepoint.com/:p:/r/sites/gscoesde/Shared%20Documents/00%20-%20SDE%20Engineering%20Delivery%20Documents/SDE-NPI%20NPI%20Delivery/BNK%20-%20SPK%20BNK/General%20Availability%20(GA)/udf/sde-titan-udf-lab-upskilling.pptx?d=we3cdb4f3a22e42b9bcfdc7ab319640b1&csf=1&web=1&e=Zgl21C)  
-
+## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
-    - **Great docs!** This is the best place to get official details about the BNK flavor of BNK.
-
+    - **Great docs!** This is the best place to get official details about BNK.
 
 ## BIG-IP Next for Kubernetes, v2.0 
 
-BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code bases: SPK, CNF, and BNK. They plan to merge into one common codebase called BIG-IP Next for Kubernetes, v2.0, or BNK. BNK refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
+BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code bases: SPK, CNF, and BNK. They plan to merge into one common codebase called BIG-IP Next for Kubernetes, v2.0, or BNK. The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
 
 The Control Plane function runs on other nodes, not the DPU node. This arrangement, offloading networking tasks to the DPU, conserves CPU resources in the cluster for applications and GPU-related workloads.
 
@@ -86,19 +79,13 @@ The Big-IP Next for Kubernetes manifest file, Helm charts, Docker images, and ot
 
 ---  
 
-
-All of the above is pre-set up in the UDF lab.
-
-At this point, the system is prepared to launch a pod that runs TMM.
-
 #### [BIG-IP Next for Kubernetes](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-install-bnk.html)  
 
 >The BIG-IP Next for Kubernetes is deployed through the application of the BnkGatewayClass CR, which allows users to specify the desired state of the BIG-IP Next for Kubernetes cluster. The F5 Lifecycle Operator (FLO) utilizes this BnkGatewayClass CR as an input file to instantiate the BIG-IP Next for Kubernetes component CRs, which deploy the necessary BIG-IP Next for Kubernetes pods with predefined configurations. At the same time, the IPAM Operator utilizes the IPAM Controller CR, created by FLO, as an input file to deploy the IPAM Controller. For information on the bnkgatewayclass spec parameters featured in this example, or for a comprehensive list of available parameters that a user can use to define the desired state of BIG-IP Next for Kubernetes, see [bnkgatewayclass CRD parameters](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html).   
 
 ---
 
-
-### How does this <s>doos</s> does what it does?  
+### How does this do what it does?  
 
 A simplified version of how BNK works is that when you instantiate the BnkGatewayClass custom resource (CR), among other objects, it will spin up F5-TMM pods that are part of a daemon set, and an F5-CNE-Controller pod. In the example of an Ingress setup, the f5-cne-controller (pod) will recognize the GatewayClass.  Creating a new Gateway object will prompt the f5-cne-controller to update the TMM configuration to process the traffic the configured gateway accepts, routing it to the application pod. In other words, you create a gateway in a namespace. The f5-cne-controller will register the change and configure TMM to handle the connection.   
 
@@ -112,14 +99,14 @@ We will cover both ingress and egress in the labs.
 ## Prerequisites for labs
 
 ### Start the UDF
-UDF SDE BNK base-lab BP:
+BNK K8s lab blueprint :
 [EMEA UDF BNK lab](https://udf.f5.com/b/3f0450b2-509d-4844-820b-72222208ea35)
 
 Follow the link above, deploy, and then start this Blueprint. Starting the lab can take approximately 10 minutes.
 
 
 ## UDF Environment
-![green nodes](images/intro-overview/nodes_green.png)
+![lab diagram](images/01-intro/lab-diagram.png)
 
 <details markdown="1">
 <summary>Expand: How to access VMs in UDF via SSH from your local computer</summary>
@@ -220,11 +207,8 @@ The UDF has most of the pre-configured environment ready to start deploying conf
     - [Calico](https://docs.tigera.io/calico/latest/about) and [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) are installed
 </details>
 
-<img src="images/intro-overview/udf-landing.png" alt="Alt text" width="1000" height="800">
 
+#### Navigation
+Next: 1. [Introduction](01-intro/README.md)  
+Lab Guide [Table of Contents](../README.md)
 
-## On to the demo:
-
-Next: [Use-case1-Ingress](use-case1-ingress/README.md)
-
-SDE BNK GA home (Hardware and UDF): [SDE Upskilling BNK GA](../README.md)

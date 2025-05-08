@@ -1,11 +1,29 @@
-Explore BIG-IP Next telemetry through Grafana¶
+# 3. Analytics
+[Home page](../README.md)
+<details>
+<summary>Table of Contents</summary>
+1. Introduction<br>  
+2. Kubernetes configuration<br>
+3. DPU configuration<br>
+4. BNK deployment<br>
+5. L4 Ingress<br>
+6. HTTP Ingress<br>
+7. Egress<br>
+8. BGP Routing<br>
+9. Troubleshooting<br>
+10. Analytics
+</details>
+
+## Explore BIG-IP Next telemetry through Grafana¶
 
 We will access the deployed Grafana web user interface through the link provided as part of the lab. Open a browser to your lab Grafana URL.
 
 ../../_images/GrafanaLogin.png
+
 The default credentials are:
 
-username: admin password: admin
+- username: admin  
+- password: admin
 
 You will be prompted to change the password. Go ahead and do that or Skip it.
 
@@ -13,9 +31,9 @@ Navigate to Dashboard and then load the F5 BNK Dashboard. You will see there are
 
 You’ve already seen the commands to generate traffic which ingresses and egress Red and Blue tenants.
 
-See if you can use docker exec to generate traffic from the infra-client-1 ingressing the cluster to your red (http://198.19.19.100/txt) or blue (http://198.20.20.100/txt) virtual servers. Observe their traffic visualizations.
+Generate traffic from the client ingressing the cluster to your red (http://red.demo.net) or blue (http://blue.demo.net) virtual servers. Observe their traffic visualizations.
 
-See if you can use kubectl exec to generate traffic from the ‘red’ and ‘blue’ pods to your egressing towards your infra-client-1 (http:/http://198.51.100.100/txt) web services. Observe their traffic visualizations.
+See if you can use kubectl exec to generate traffic from the ‘red’ and ‘blue’ pods to your egressing towards the client (http://10.2.30.101) web services. Observe their traffic visualizations.
 
 In our lab we demonstrated a few things:
 
@@ -25,3 +43,7 @@ How BIG-IP Next for Kubernetes is installed and works with the infrastructure an
 
 How Kubernetes workloads deployed in Kubernetes namespace tenants get BIG-IP Next for Kubernetes application delivery and security for both ingress and egress traffic.
 
+#
+#### Navigation 
+
+Lab Guide [Table of Contents](../README.md)
