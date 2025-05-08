@@ -17,8 +17,6 @@
    [Logs](use-case3-qkview/./logs/README.md)    
 
 
-* To get here: **https://go/sde-titan-udf**  
-
 * Slide Deck on SharePoint: [BNK UDF Lab Deck](https://f5.sharepoint.com/:p:/r/sites/gscoesde/Shared%20Documents/00%20-%20SDE%20Engineering%20Delivery%20Documents/SDE-NPI%20NPI%20Delivery/BNK%20-%20SPK%20BNK/General%20Availability%20(GA)/udf/sde-titan-udf-lab-upskilling.pptx?d=we3cdb4f3a22e42b9bcfdc7ab319640b1&csf=1&web=1&e=Zgl21C)  
 
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
