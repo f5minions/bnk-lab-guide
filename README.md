@@ -106,7 +106,7 @@ Follow the link above, deploy, and then start this Blueprint. Starting the lab c
 
 
 ## UDF Environment
-![lab diagram](images/01-intro/lab-diagram.png)
+![lab diagram](images/lab-diagram.png)
 
 <details markdown="1">
 <summary>Expand: How to access VMs in UDF via SSH from your local computer</summary>

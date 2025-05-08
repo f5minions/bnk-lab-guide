@@ -73,7 +73,7 @@ in this use case. Create a **CSRC** CR, which then will deploy the **f5-spk-csrc
 workaround for this bug.
 
 ```bash
-kubectl create -f /home/ubuntu/udf/uc-files/uc2-egress/demo/csrc.yaml
+kubectl create -f csrc.yaml
 ```
 
 #### Main egress lab configuration Objects
@@ -210,7 +210,7 @@ This definition is designed to:
 
 Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in it:
 
-![BNK Egress UDP VxLAN packet](../../images/uc2/VXLAN-demo-UDF-packet.png)
+![BNK Egress UDP VxLAN packet](../images/VXLAN-demo-UDF-packet.png)
 
 <details markdown=1>
 <summary>Expand: TMM network config before vxlan is configured</summary>  

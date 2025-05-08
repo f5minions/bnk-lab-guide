@@ -14,11 +14,11 @@
 10. Analytics
 </details>
 
-## Explore BIG-IP Next telemetry through Grafana¶
+## Explore BIG-IP Next telemetry through Grafana
 
 We will access the deployed Grafana web user interface through the link provided as part of the lab. Open a browser to your lab Grafana URL.
 
-../../_images/GrafanaLogin.png
+![Grafana Login](../images/Grafana-Login.png)
 
 The default credentials are:
 

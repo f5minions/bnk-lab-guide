@@ -721,7 +721,7 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress traffic, just like in the previous demo. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within a namespace in the Kubernetes cluster.
 
-![BNK Ingress Lab High-Level](../../images/uc1/ingress-interactive-hi-level.png)  
+![BNK Ingress Lab High-Level](../images/ingress-interactive-hi-level.png)  
 
 ## 2. Main Configuration Kubernetes Objects
 
