@@ -287,7 +287,7 @@ name
 
 Creating a **Gateway** and **L4Route** in the red namespace will trigger the creation of a Listener in the tmm configuration.
 
-From Super Jumphost we can look to see that **f5-tmm** has no configured Listeners (Virtual Servers):
+From Jumphost we can look to see that **f5-tmm** has no configured Listeners (Virtual Servers):
 
 ```bash
 ubuntu@jumphost:~$ kubectl exec daemonset/f5-tmm -c debug  -- tmctl -d blade virtual_server_stat -s name
@@ -735,7 +735,7 @@ The following components will be configured:
 
 ## 3. Lab Steps
 
-### 3.1 Log into UDF Host Super Jumphost
+### 3.1 Log into UDF Host Jumphost
 
 #### Setup Instructions
 1. Access the UDF Lab:
@@ -755,7 +755,7 @@ The following components will be configured:
       - Navigate to `Preferences > "+ CREATE SSH KEY"`.
 </details>
 
-2. SSH into the **Super Jumphost** using the UDF interface.
+2. SSH into the **Jumphost** using the UDF interface.
 
 
 ### **Important:**  If using WebShell, `su` into the "ubuntu" user:
@@ -764,7 +764,7 @@ su -l ubuntu
 ```
 
 #### Navigate to the lab YAML Files
-The YAML files for the interactive lab are located on Super Jumphost in the path below:
+The YAML files for the interactive lab are located on Jumphost in the path below:
 ```bash
 cd 
 ```
@@ -775,7 +775,7 @@ cd
 
 #### To clean up from the use-case1 demo
 <details markdown=1>
-<summary>Expand: On Super Jumphost, run commands to clean up the previous configuration.</summary>
+<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
 
 ```bash
 kubectl delete -f bnk-gatewayclass.yaml
@@ -792,11 +792,11 @@ kubectl delete ns red
 
 #### To clean up from this lab or start over
 <details markdown=1>
-<summary>Expand: On Super Jumphost, run commands to clean up the previous configuration.</summary>
+<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
 
 ```bash
 # Clean up after interactive lab use-case1
-kubectl delete -f promo-configmap.yaml
+kubectl delete -f red-configmap.yaml
 kubectl delete -f bnk-gatewayclass.yaml
 kubectl delete -f network-attachments.yaml
 kubectl delete -f red-app-gateway.yaml
@@ -908,7 +908,7 @@ The `spec` field contains the network configuration in JSON format.
 
 
 ### 3.3 Create namespace "promo" to be used by the application
-On Super Jumphost:
+On Jumphost:
 
 ```bash
 kubectl create ns promo
@@ -1570,7 +1570,7 @@ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s 
 ubuntu@jumphost:~/udf$ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
 name
 -------------------------------------------------
-promo-my-l4route-tcp-gateway-10.1.10.101-nginx-vs
+red-my-l4route-tcp-gateway-10.1.10.101-nginx-vs
 ```  
 
 </details>  
@@ -1709,7 +1709,7 @@ kubectl -n promo scale deployment nginx-deployment --replicas 1
 ---  
 
 ### 6. Watch f5-cne-controller logs during application scale
-In this section opem two sessions to **Super Jumphost**. One to follow the *f5-cne-controller** logs and the other to run kubectl commands in.  
+In this section opem two sessions to **Jumphost**. One to follow the *f5-cne-controller** logs and the other to run kubectl commands in.  
 
 In sessio one, watch the logs for the **f5-cne-controller** pod:
 
@@ -1736,7 +1736,7 @@ Now scale the delployment by set `--replicas 0` to terminate the one pod in the 
 kubectl -n promo scale deployment nginx-deployment --replicas 0 
 ```  
 
-Go back to the **Super Jumphost** session one, and observe what is logged relating to the IP address of the pod that got removed when scaling to zero.
+Go back to the **Jumphost** session one, and observe what is logged relating to the IP address of the pod that got removed when scaling to zero.
 
 <details markdown=1>
 <summary>Example removing 10.233.118.154</summary>  
@@ -1749,7 +1749,7 @@ The first message related to the IP of the removed pod is a error message:
 </details>  
 
 Scale up and see new logs:
-On **Super Jumphost** session Two:
+On **Jumphost** session Two:
 
 Keep the session one following the logs and in the other session scale the deployment to one:
 
@@ -1768,7 +1768,7 @@ kubectl -n promo get po -o wide
 ```  
 
 Look a new related log entries:
-On **Super Jumphost**:
+On **Jumphost**:
 
 Set variable and grep the f5-cne logs:  
 
@@ -1830,7 +1830,7 @@ Now to cleanup this environment. Run the following commands to cleanup objects t
 ```bash
 kubectl delete -f red-app-gateway.yaml
 kubectl delete -f red-app.yaml
-kubectl delete -f promo-configmap.yaml
+kubectl delete -f red-configmap.yaml
 kubectl delete -f vlan.yaml
 kubectl delete -f bnk-gatewayclass.yaml
 kubectl wait pods -l app=f5-tmm --for=delete --timeout=2m # Wait for f5-tmm to become Ready

@@ -149,14 +149,14 @@ No resources found in f5-utils namespace.
 </details>  
 
 ### 3.3.2 **ACTION** follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
-*Optional:* Open a new session on *Super Jumphost* and follow the FLO logs
+*Optional:* Open a new session on *Jumphost* and follow the FLO logs
 ```
 kubectl logs deployments/flo-f5-lifecycle-operator -f
 ```  
 
 &nbsp;
 
-### 3.3.1 **ACTION:** Instantiate the BNKGatewayClass CRD  
+### **ACTION:** Instantiate the BNKGatewayClass CRD  
 
 Use the `bnk-gatewayclass.yaml` file:  
 

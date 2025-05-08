@@ -44,7 +44,7 @@ The following BNK components need to be in place to support the egress demo:
 
 Confirm the **external** and **internal** vlans exist on **f5-tmm**.
 
-On Super Jumphost:
+On Jumphost:
 
 ```  
 kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -407,7 +407,7 @@ default via 10.0.0.1 dev vxlan100 metric 1234
 ### Testing egress
 Log in to the red application pod, nginx-tcp container:
 
-On Super Jumphost:
+On Jumphost:
 ```bash
 kubectl -n red exec -it deployments/nginx-deployment -c nginx-tcp -- bash
 ```
@@ -422,7 +422,7 @@ curl 192.168.10.8
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
 interface to see captures from all interfaces.
 
-On Super Jumphost go into the **debug** container:
+On Jumphost go into the **debug** container:
 ```bash
 kubectl exec -it daemonsets/f5-tmm -c debug -- bash
 ```

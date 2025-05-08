@@ -42,8 +42,8 @@ This wil result in two things:
 1. A **fluentbit** container running in each BNK pod
 1. A **toda-fluentd** pod running in the **f5-utils** namespace.
 
-Now, let's go ahead and bring up this BNK environment from the **Super Jumphost**. The remaining
-portions of this lab is completed on the the **Super Jumphost**.
+Now, let's go ahead and bring up this BNK environment from the **Jumphost**. The remaining
+portions of this lab is completed on the the **Jumphost**.
 
 ```bash
 cd /home/ubuntu/udf/uc-files/uc3-qkview/lab
@@ -71,7 +71,7 @@ The certificates required are:
     export ADMIN_TOKEN=$(kubectl get secret cwc-auth-token -n f5-utils -o jsonpath="{.data.token}" | base64 --decode)
     ```
 
-1. Now lets do a sanity check by running the following API call to CWC, On **Super Jumphost**.
+1. Now lets do a sanity check by running the following API call to CWC, On **Jumphost**.
 
     ```bash
     curl \

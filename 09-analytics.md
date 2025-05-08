@@ -18,7 +18,7 @@
 
 We will access the deployed Grafana web user interface through the link provided as part of the lab. Open a browser to your lab Grafana URL.
 
-![Grafana Login](images/Grafana-Login.png)
+![Grafana Login](images/grafana-login.png)
 
 The default credentials are:
 
