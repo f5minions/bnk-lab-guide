@@ -1,16 +1,16 @@
 # BIG-IP Next for Kubernetes (BNK)
 ## EMEA UDF Lab Guide
  
-1. [Introduction](01-intro/README.md)  
-1. [Kubernetes configuration](02-kubernetes/README.md)
-1. [DPU configuration](03-dpu/README.md)
-1. [BNK deployment](04-bnk/README.md)
-1. [L4 Ingress](05-ingress/README.md)
-1. [HTTP Ingress](06-http-ingress/README.md)
-1. [Egress](07-egress/README.md)
-1. [BGP Routing](08-routing/README.md)
-1. [Troubleshooting](09-troubleshooting/README.md)
-1. [Analytics](10-analytics/README.md)
+1. [Introduction](01-intro.md)  
+1. [Kubernetes configuration](02-kubernetes.md)
+1. [DPU configuration](03-dpu.md)
+1. [BNK deployment](04-bnk.md)
+1. [L4 Ingress](05-ingress.md)
+1. [HTTP Ingress](06-http-ingress.md)
+1. [Egress](07-egress.md)
+1. [BGP Routing](08-routing.md)
+1. [Troubleshooting](09-troubleshooting.md)
+1. [Analytics](10-analytics.md)
 
 ## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
@@ -148,7 +148,7 @@ The UDF has most of the pre-configured environment ready to start deploying conf
 #### Preinstalled/Pre-configured
 - Container Network Interface [CNI](https://www.cni.dev/) plugins
     - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
-- Container Network Interface (CNI)) - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master/README.md) installed to allow multiple interfaces to pods
+- Container Network Interface (CNI)) - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master.md) installed to allow multiple interfaces to pods
 
 - [Cert Manager](https://cert-manager.io/) - Enables zero-trust between services
 - [BIG-IP Next for Kubernetes CRDs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html) have been installed
@@ -209,6 +209,6 @@ The UDF has most of the pre-configured environment ready to start deploying conf
 
 
 #### Navigation
-Next: 1. [Introduction](01-intro/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 1. [Introduction](01-intro.md)  
+Lab Guide [Table of Contents](00-overview.md)
 

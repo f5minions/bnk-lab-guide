@@ -1,5 +1,5 @@
 # 6. Configure HTTP Ingress
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 
@@ -43,7 +43,7 @@ openssl x509 -in secure-demo.crt -noout -subject -enddate
 kubectl create secret tls tls-secret --cert=secure-demo.crt --key=secure-demo.key -n blue
 kubectl apply -f blue-app-https-gateway.yaml
 ```
-![CTF challenge](../images/ctf.png)
+![CTF challenge](images/ctf.png)
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
 
@@ -54,9 +54,9 @@ ssh client curl https://red.secure-demo.net
 ssh client curl https://blue.secure-demo.net/flag
 ssh client curl https://red.secure-demo.net/flag
 ```
-![CTF challenge](../images/ctf.png)
+![CTF challenge](images/ctf.png)
 
 #
 #### Navigation
-Next: 7. [Egress](07-egress/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 7. [Egress](07-egress.md)  
+Lab Guide [Table of Contents](00-overview.md)

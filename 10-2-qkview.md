@@ -11,7 +11,7 @@ implementation but it is still used to collect a snapshot of the target in quest
 The QKView API is on the **f4-spk-cwc** pod so we will be making API calls to this service when
 we are working with QKView.
 
-![QKView API](../images/qkview.png)
+![QKView API](images/qkview.png)
 
 * The API is exposed via a **NodePort**
 * The endpoint **f5-spk-cwc.f5-utils** is used.
@@ -350,6 +350,6 @@ view the logs.
 [QKView API](https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html)  
 
 #### Navigation
-Up: 9. [Troubleshooting](../09-troubleshooting/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Up: 9. [Troubleshooting](../09-troubleshooting.md)  
+Lab Guide [Table of Contents](00-overview.md)
 

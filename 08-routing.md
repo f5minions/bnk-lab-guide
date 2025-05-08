@@ -1,5 +1,5 @@
 # 3. Configure DPU Networking
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 
@@ -52,5 +52,5 @@ show bfd peers brief
 
 
 #### Navigation
-Next: 9. [Troubleshooting](09-troubleshooting/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 9. [Troubleshooting](09-troubleshooting.md)  
+Lab Guide [Table of Contents](00-overview.md)

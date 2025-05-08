@@ -1,5 +1,5 @@
 # 7. Configure Egress
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 
@@ -21,17 +21,17 @@ In this demo, we will demonstrate an F5SPKEgress configuration that will allow a
 Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
 
 
-![BNK Egress High-Level](../images/egress_from_red_namespace_demo_overview.png)
+![BNK Egress High-Level](images/egress_from_red_namespace_demo_overview.png)
 
 
 This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
 
-![Egress UDP VxLAN packet"](../images/VXLAN-demo-UDF-packet.png)
+![Egress UDP VxLAN packet"](images/VXLAN-demo-UDF-packet.png)
 
 ## Flow of an Egress packet through TMM
 
 
-![VXLAN view from TMM](../images/egress-DEMO-Egress VXLAN view tmm.png)
+![VXLAN view from TMM](images/egress-DEMO-Egress VXLAN view tmm.png)
 
 Here is an example of the first two parts of a TCP Three-way handshake traversing TMM via the VXLAN tunnel. Notice the TCP SYN packet that originated from a host inside the cluster is encapsulated in a UDP packet by the worker node. The UDP packet is sent to the TMM self-IP 10.1.20.201. TMM strips off the outer UDP and sends the TCP packet contained within to its destination address. Then, we see the reverse as the external web server responds with a SYN, ACK. The TCP packet arrives at the external interface of TMM. TMM encapsulates the TCP SYN/ACK into the payload of a UDP packet and sends the UDP packet to the ens7 interface of the worker node. The worker node unwraps the UDP-encapsulated TCP packet and processes it. 
 
@@ -149,7 +149,7 @@ definition will use Source Network Address Translation (SNAT) referencing the po
 **ACTION:**
 Use the `egress.yaml` file to create the **F5SPKEgress** object:
 ```
-kubectl create -f ~/udf/uc-files/uc2-egress/demo/egress.yaml
+kubectl create -f egress.yaml
 ```
 
 
@@ -210,7 +210,7 @@ This definition is designed to:
 
 Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in it:
 
-![BNK Egress UDP VxLAN packet](../images/VXLAN-demo-UDF-packet.png)
+![BNK Egress UDP VxLAN packet](images/VXLAN-demo-UDF-packet.png)
 
 <details markdown=1>
 <summary>Expand: TMM network config before vxlan is configured</summary>  
@@ -356,7 +356,7 @@ that is the reason why we had to use a completely different network.
 
 #### 2.3.1 Deploy the Nginx app  
 ```bash
-kubectl create -f ~/udf/uc-files/uc2-egress/demo/red-app.yaml
+kubectl create -f red-app.yaml
 ```
 
 Let's now explore the new IP rules and rule table on k8s-worker2 **after** the application and
@@ -530,16 +530,16 @@ traceroute to 192.168.10.8 (192.168.10.8), 30 hops max, 46 byte packets
 
 ### Appendix:
 #### Appendix A: File reference:
-- [egress.yaml](../config/egress.yaml)
-- [red-app.yaml](../config/red-app.yaml)
-- [snatpool.yaml](../config/snatpool.yaml)
-- [csrc.yaml](../config/csrc.yaml)
+- [egress.yaml](config/egress.yaml)
+- [red-app.yaml](config/red-app.yaml)
+- [snatpool.yaml](config/snatpool.yaml)
+- [csrc.yaml](config/csrc.yaml)
 
 
 #
 #### Navigation
-Next: 8. [BGP Routing](08-routing/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 8. [BGP Routing](08-routing.md)  
+Lab Guide [Table of Contents](00-overview.md)
 
 
 

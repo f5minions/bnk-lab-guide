@@ -1,5 +1,5 @@
 # 2.Kubernetes Configuration 
-[Main page](../README.md)
+[Main page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 ## Configure Kubernetes
@@ -26,7 +26,7 @@ Additionally, Multus has been enabled
 kubectl get nodes
 ``` 
 
-![CTF challenge](../images/ctf.png)
+![CTF challenge](images/ctf.png)
 
 #### Verify Multus configuration
 
@@ -102,7 +102,7 @@ In our definition file we define both a **external** and **internal** interface.
 
 Use the file `network-attachments.yaml` to create networks to be used by pods.
 ```
-kubectl create -f ~/udf/uc-files/uc1-ingress/demo/network-attachments.yaml
+kubectl create -f network-attachments.yaml
 ```
 &nbsp;
 &nbsp;
@@ -110,5 +110,5 @@ kubectl create -f ~/udf/uc-files/uc1-ingress/demo/network-attachments.yaml
 
 #
 #### Navigation
-Next: 3. [DPU configuration](03-dpu/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 3. [DPU configuration](03-dpu.md)  
+Lab Guide [Table of Contents](00-overview.md)

@@ -1,5 +1,5 @@
 # 5. Configure L4 Ingress
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 
@@ -77,16 +77,16 @@ Note: Ths will fail if the **f5-tmm** pod is not ready. Try again after **f5-tmm
 <summary>Expand: example error when f5-tmm pod not ready</summary>
 
 ```bash
-ubuntu@jumphost:~$ kubectl create -f ~/udf/uc-files/uc1-ingress/demo/vlan.yaml  
+ubuntu@jumphost:~$ kubectl create -f vlan.yaml  
 
-Error from server (InternalError): error when creating "/home/ubuntu/udf/uc-files/uc1-ingress/demo/vlan.yaml": Internal error occurred: failed calling webhook "f5validate.f5net.com": failed to call webhook: Post "https://f5-validation-svc.default.svc:3340/f5-validator?timeout=10s": dial tcp 10.233.52.31:3340: connect: connection refused
-Error from server (InternalError): error when creating "/home/ubuntu/udf/uc-files/uc1-ingress/demo/vlan.yaml": Internal error occurred: failed calling webhook "f5validate.f5net.com": failed to call webhook: Post "https://f5-validation-svc.default.svc:3340/f5-validator?timeout=10s": dial tcp 10.233.52.31:3340: connect: connection refused
+Error from server (InternalError): error when creating "vlan.yaml": Internal error occurred: failed calling webhook "f5validate.f5net.com": failed to call webhook: Post "https://f5-validation-svc.default.svc:3340/f5-validator?timeout=10s": dial tcp 10.233.52.31:3340: connect: connection refused
+Error from server (InternalError): error when creating "vlan.yaml": Internal error occurred: failed calling webhook "f5validate.f5net.com": failed to call webhook: Post "https://f5-validation-svc.default.svc:3340/f5-validator?timeout=10s": dial tcp 10.233.52.31:3340: connect: connection refused
 ```
 </details>
 
 
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/demo/vlan.yaml
+kubectl create -f vlan.yaml
 ```
 
 ### At this point you should see the "internal" and "external" interface on the tmm pod
@@ -267,7 +267,7 @@ kubectl create ns red
 Use the `red-app.yaml` to deploy the application into the **red** namespace.
 
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/demo/red-app.yaml
+kubectl create -f red-app.yaml
 ```
 
 Now we have our application deployed, we still do not have Virtual Servers configured on TMM. Why?
@@ -452,7 +452,7 @@ This YAML defines a complete configuration for routing external TCP traffic to a
 
 ####  4.2.1 **ACTION:** Instantiate the red-app-gateway.yaml
 ```
-kubectl create -f ~/udf/uc-files/uc1-ingress/demo/red-app-gateway.yaml
+kubectl create -f red-app-gateway.yaml
 ```
 
 See that there is now a Virtual Server in the tmm config:
@@ -622,31 +622,31 @@ listening on 0.0, link-type EN10MB (Ethernet), snapshot length 65535 bytes
 
 Now to cleanup this environment. Run the following commands to cleanup objects that were created.
 ```bash
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/red-app-gateway.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/red-app.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/vlan.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/bnk-gatewayclass.yaml
+kubectl delete -f red-app-gateway.yaml
+kubectl delete -f red-app.yaml
+kubectl delete -f vlan.yaml
+kubectl delete -f bnk-gatewayclass.yaml
 kubectl wait pods -l app=f5-tmm --for=delete --timeout=2m # Wait for f5-tmm to become Ready
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/network-attachments.yaml
+kubectl delete -f network-attachments.yaml
 kubectl delete ns red
 ```
 
 ## Appendix:
 ### a. Reference to YAML files used in use-case1
 
-- [network-attachments.yaml](../../uc-files/uc1-ingress/demo/network-attachments.yaml)
-- [red-app-gateway.yaml](../../uc-files/uc1-ingress/demo/red-app-gateway.yaml)
-- [red-app.yaml](../../uc-files/uc1-ingress/demo/red-app.yaml)
-- [bnk-gatewayclass.yaml](../../uc-files/uc1-ingress/demo/bnk-gatewayclass.yaml)
-- [vlan.yaml](../../uc-files/uc1-ingress/demo/vlan.yaml)
+- [network-attachments.yaml](config/network-attachments.yaml)
+- [red-app-gateway.yaml](config/red-app-gateway.yaml)
+- [red-app.yaml](config/red-app.yaml)
+- [bnk-gatewayclass.yaml](config/bnk-gatewayclass.yaml)
+- [vlan.yaml](config/vlan.yaml)
 
 ---
 
-Next: [Use-case1-Ingress Lab](../lab/README.md)
+Next: [Use-case1-Ingress Lab](../lab.md)
 
-Previous: [Ingress Introduction/Overview](../README.md)
+Previous: [Ingress Introduction/Overview](00-overview.md)
 
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../../README.md)
+Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../...md)
 # BNK Ingress Interactive Lab
 
 #### Start the UDF
@@ -721,7 +721,7 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress traffic, just like in the previous demo. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within a namespace in the Kubernetes cluster.
 
-![BNK Ingress Lab High-Level](../images/ingress-interactive-hi-level.png)  
+![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
 
 ## 2. Main Configuration Kubernetes Objects
 
@@ -766,7 +766,7 @@ su -l ubuntu
 #### Navigate to the lab YAML Files
 The YAML files for the interactive lab are located on Super Jumphost in the path below:
 ```bash
-cd /home/ubuntu/udf/uc-files/uc1-ingress/lab/
+cd 
 ```
 
 &nbsp;
@@ -778,11 +778,11 @@ cd /home/ubuntu/udf/uc-files/uc1-ingress/lab/
 <summary>Expand: On Super Jumphost, run commands to clean up the previous configuration.</summary>
 
 ```bash
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/bnk-gatewayclass.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/red-app-gateway.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/red-app.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/vlan.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/demo/network-attachments.yaml
+kubectl delete -f bnk-gatewayclass.yaml
+kubectl delete -f red-app-gateway.yaml
+kubectl delete -f red-app.yaml
+kubectl delete -f vlan.yaml
+kubectl delete -f network-attachments.yaml
 kubectl delete ns red
 ```
 
@@ -796,12 +796,12 @@ kubectl delete ns red
 
 ```bash
 # Clean up after interactive lab use-case1
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-configmap.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/bnk-gatewayclass.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/network-attachments.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-app-gateway.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-app.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/vlan.yaml
+kubectl delete -f promo-configmap.yaml
+kubectl delete -f bnk-gatewayclass.yaml
+kubectl delete -f network-attachments.yaml
+kubectl delete -f red-app-gateway.yaml
+kubectl delete -f red-app.yaml
+kubectl delete -f vlan.yaml
 kubectl delete ns promo
 ```
 
@@ -819,7 +819,7 @@ In our definition file, we define an `outside` and `inside` interface.
 
 Use the file network-attachments.yaml
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/lab/network-attachments.yaml
+kubectl create -f network-attachments.yaml
 ```
 
 <details markdown=1>
@@ -940,7 +940,7 @@ No resources found in f5-utils namespace.
 Create this CR using the provided `bnk-gatewayclass.yaml` file.
 
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/lab/bnk-gatewayclass.yaml
+kubectl create -f bnk-gatewayclass.yaml
 ```
 
 <details markdown=1>
@@ -1119,7 +1119,7 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 #### 3.5.1 **ACTION** Instantiate SPKVLAN
 
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/lab/vlan.yaml
+kubectl create -f vlan.yaml
 ```
 The yaml file contains definitions for a VLANs named "outside" and "inside".
 Create the VLAN using the provided `vlan.yaml` file:
@@ -1130,15 +1130,15 @@ Create the VLAN using the provided `vlan.yaml` file:
 <summary>Example error when f5-tmm pod not ready</summary>
 
 ```bash
-ubuntu@jumphost:~/udf/uc-files/uc1-ingress$ kubectl create -f ~/udf/uc-files/uc1-ingress/lab/vlan.yaml
+ubuntu@jumphost:~/udf/uc-files/uc1-ingress$ kubectl create -f vlan.yaml
 
-Error from server (InternalError): error when creating "/home/ubuntu/udf/uc-files/uc1-ingress/lab/vlan.yaml":
+Error from server (InternalError): error when creating "vlan.yaml":
 Internal error occurred: failed calling webhook "f5validate.f5net.com":
 failed to call webhook: Post "https://f5-validation-svc.default.svc:5000/f5-validator?timeout=10s":
 tls: failed to verify certificate: x509: certificate has expired or is not yet valid:
 current time 2025-03-24T21:28:44Z is after 2025-02-25T22:49:36Z
 
-Error from server (InternalError): error when creating "/home/ubuntu/udf/uc-files/uc1-ingress/lab/vlan.yaml":
+Error from server (InternalError): error when creating "vlan.yaml":
 Internal error occurred: failed calling webhook "f5validate.f5net.com":
 failed to call webhook: Post "https://f5-validation-svc.default.svc:5000/f5-validator?timeout=10s":
 tls: failed to verify certificate: x509: certificate has expired or is not yet valid:
@@ -1313,10 +1313,10 @@ This is the app you will access from a client outside the cluster to test.
 
 
 #### 3.7.1 **ACTION:** Instantiate the promo application
-Use the promo-app.yaml to deploy the application into the promo ns.
+Use the red-app.yaml to deploy the application into the promo ns.
 
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/lab/promo-app.yaml
+kubectl create -f red-app.yaml
 ```
 
 <details markdown=1>
@@ -1355,7 +1355,7 @@ spec:
       volumes:
       - name: html-config-volume
         configMap:
-          name: promo-app-config
+          name: red-app-config
 ---
 apiVersion: v1
 kind: Service
@@ -1389,13 +1389,13 @@ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s 
 ```
 
 
-#### 3.8.1 **ACTION:** Instantiate the promo-app-gateway.yaml
+#### 3.8.1 **ACTION:** Instantiate the red-app-gateway.yaml
 ```bash
-kubectl create -f ~/udf/uc-files/uc1-ingress/lab/promo-app-gateway.yaml
+kubectl create -f red-app-gateway.yaml
 ```
 
 <details markdown=1>
-<summary>Expand: promo-app-gateway.yaml</summary>
+<summary>Expand: red-app-gateway.yaml</summary>
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -1471,7 +1471,7 @@ spec:
 |                    | `rules.backendRefs.port`   | Specifies the backend service's port as `80`.                                  |
 
 <details markdown=1>
-<summary>Expand: More promo-app-gateway.yaml details</summary>
+<summary>Expand: More red-app-gateway.yaml details</summary>
 ### Detailed Breakdown
 
 #### 1. **GatewayClass**
@@ -1828,24 +1828,24 @@ kubectl exec  daemonset/f5-tmm  -c debug  --  tmctl -d blade virtual_server_stat
 
 Now to cleanup this environment. Run the following commands to cleanup objects that were created.
 ```bash
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-app-gateway.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-app.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/promo-configmap.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/vlan.yaml
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/bnk-gatewayclass.yaml
+kubectl delete -f red-app-gateway.yaml
+kubectl delete -f red-app.yaml
+kubectl delete -f promo-configmap.yaml
+kubectl delete -f vlan.yaml
+kubectl delete -f bnk-gatewayclass.yaml
 kubectl wait pods -l app=f5-tmm --for=delete --timeout=2m # Wait for f5-tmm to become Ready
-kubectl delete -f /home/ubuntu/udf/uc-files/uc1-ingress/lab/network-attachments.yaml
+kubectl delete -f network-attachments.yaml
 kubectl delete ns promo
 ```
 
 ## Appendix:
 ### a. Reference to YAML files used in use-case1
 
-- [network-attachments.yaml](../../uc-files/uc1-ingress/lab/network-attachments.yaml)
-- [bnk-gatewayclass.yaml](../../uc-files/uc1-ingress/lab/bnk-gatewayclass.yaml)
-- [vlan.yaml](../../uc-files/uc1-ingress/lab/vlan.yaml)
-- [promo-app-gateway.yaml](../../uc-files/uc1-ingress/lab/promo-app-gateway.yaml)
-- [promo-app.yaml](../../uc-files/uc1-ingress/lab/promo-app.yaml)
+- [network-attachments..yaml](config/network-attachments.yaml)
+- [bnk-gatewayclass..yaml](config/bnk-gatewayclass.yaml)
+- [vlan..yaml](config/vlan.yaml)
+- [red-app-gateway..yaml](config/red-app-gateway.yaml)
+- [red-app.yaml](config/red-app.yaml)
 
 ### b. [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
   - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
@@ -1854,16 +1854,16 @@ kubectl delete ns promo
 
 #### Site Navigation
 
-<!-- Next: [Use-case1-fixit Lab](../fixit/README.md)
+<!-- Next: [Use-case1-fixit Lab](../fixit.md)
  If fixit does not get done in time uncoment the Next that points to uc2-overview and remove current nav -->  
 
-Next: [Use-case2-Egress Overview](../../use-case2-egress/README.md)
+Next: [Use-case2-Egress Overview](../../use-case2-egress.md)
 
-Previous: [Ingress Introduction/Overview](../README.md)
+Previous: [Ingress Introduction/Overview](00-overview.md)
 
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../../README.md)
+Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../...md)
 
 #
 #### Navigation
-Next: 6. [HTTP Ingress](06-http-ingress/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 6. [HTTP Ingress](06-http-ingress.md)  
+Lab Guide [Table of Contents](00-overview.md)

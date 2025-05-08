@@ -1,5 +1,5 @@
 # 3. Analytics
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,15 +10,15 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 ## Explore BIG-IP Next telemetry through Grafana
 
 We will access the deployed Grafana web user interface through the link provided as part of the lab. Open a browser to your lab Grafana URL.
 
-![Grafana Login](../images/Grafana-Login.png)
+![Grafana Login](images/Grafana-Login.png)
 
 The default credentials are:
 
@@ -46,4 +46,4 @@ How Kubernetes workloads deployed in Kubernetes namespace tenants get BIG-IP Nex
 #
 #### Navigation 
 
-Lab Guide [Table of Contents](../README.md)
+Lab Guide [Table of Contents](00-overview.md)

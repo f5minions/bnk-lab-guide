@@ -150,6 +150,6 @@ kubectl edit daemonset/f5-tmm
 ```  
 
 #### Navigation
-Up: 9. [Troubleshooting](../09-troubleshooting/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Up: 9. [Troubleshooting](../09-troubleshooting.md)  
+Lab Guide [Table of Contents](00-overview.md)
 

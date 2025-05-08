@@ -1,5 +1,5 @@
 # 4. Deploy BNK
-[Home page](../README.md)
+[Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
@@ -10,8 +10,8 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Troubleshooting<br>
-10. Analytics
+9. Analytics<br>
+10. Troubleshooting
 </details>
 
 
@@ -161,7 +161,7 @@ kubectl logs deployments/flo-f5-lifecycle-operator -f
 Use the `bnk-gatewayclass.yaml` file:  
 
 ```
-kubectl create -f ~/udf/uc-files/uc1-ingress/demo/bnk-gatewayclass.yaml
+kubectl create -f bnk-gatewayclass.yaml
 ```
 
 After waiting a few minutes you should see BNK is now installed.
@@ -213,5 +213,5 @@ kubectl apply -f internal-vlan.yaml
 
 #
 #### Navigation
-Next: 5. [L4 Ingress](05-ingress/README.md)  
-Lab Guide [Table of Contents](../README.md)
+Next: 5. [L4 Ingress](05-ingress.md)  
+Lab Guide [Table of Contents](00-overview.md)
