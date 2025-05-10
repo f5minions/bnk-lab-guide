@@ -108,6 +108,8 @@ kubectl create -f network-attachments.yaml
 &nbsp;
 
 
+
+
 #
 #### Navigation
 Next: 3. [DPU configuration](03-dpu.md)  
