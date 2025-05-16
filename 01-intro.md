@@ -1,4 +1,4 @@
-# 1. BNK Introduction
+# 1. Lab Introduction
 [Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
@@ -14,10 +14,43 @@
 10. Troubleshooting
 </details>
 
+<details>
+<summary>SECTION SUMMARY</summary>
+1. Introduction<br>
+    - start lab<br><br>  
+    - lab-script.sh - client, router config<br>
+    - bash 010-deploy-jumphost-conf.sh
+    - bash 020-deploy-client-conf.sh
+    - NFS
+2. Kubernetes configuration<br>
+    - label nodes
+    - deploy Cert Manager<br><br> 
+3. DPU configuration<br>
+    030 --> bash ~/udf-cne/bnk-2.0.0-ga/create-internal-links.sh
+    - set up DPU networking<br><br>
+4. BNK deployment<br>
+    - Deploy FLO<br>
+    - Deploy BNKgateway class<br><br>
+5. L4 Ingress<br>
+    - Deploy Red Gateway, App<br><br>
+6. HTTP Ingress<br>
+    - Deploy Blue gateway, App<br><br>
+7. Egress<br>
+    - Deploy egress, SNAT<br><br>
+8. BGP Routing<br>
+    - Deploy Zebos<br><br>
+9. Analytics<br>
+    - Deploy Prometheus, Grafana<br><br>
+10. Troubleshooting<br>
+    - QKView<br>
+    - Logs<br><br>
+
+</details>
+
 ## Introduction
 
 
-In this document, we demonstrate how to configure **Big-IP for Kubernetes 2.0** to handle ingress traffic. Here, BNK will be configured to behave as a reverse proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
+In this document, we demonstrate how to configure **Big-IP for Kubernetes 2.0** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
 
 #### Start the UDF
 
@@ -89,23 +122,14 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 ## 1. Introduction
 
-In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress traffic, just like in the previous demo. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within a namespace in the Kubernetes cluster.
+In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress and egress traffic. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within namespaces in the Kubernetes cluster.
 
 ![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
 
-## 2. Main Configuration Kubernetes Objects
 
-### 2.1 What We Will Do
-The following components will be configured:
-1. **NetworkAttachmentDefinition**: Attach **outside** and **inside** networks to the **t5-tmm** pods.
-1. **BNKGatewayClass**: Deploy BNK 2.0 through the F5 Lifecycle Operator (FLO).
-4. **Application**: Deploy an app in the "red" namespace.
-5. **Test Traffic**: Test outside client-to-pod connectivity.
+## 2. Lab Steps
 
-
-## 3. Lab Steps
-
-### 3.1 Log into UDF Host Jumphost
+### 2.1 Log into UDF Host Jumphost
 
 #### Setup Instructions
 1. Access the UDF Lab:
@@ -128,42 +152,60 @@ The following components will be configured:
 2. SSH into the **Jumphost** using the UDF interface.
 
 
-### **Important:**  If using WebShell, `su` into the "ubuntu" user:
+**Important:**  If using WebShell, make sure you are logged in as "ubuntu" and not "root". If necessary `su` into the "ubuntu" user:
 ```bash
 su -l ubuntu
 ```
 
-#### Navigate to the lab YAML Files
-The YAML files for the interactive lab are located on Jumphost in the path below:
-```bash
-cd 
-```
-
-&nbsp;
-&nbsp;
 
 
-#### To clean up from the use-case1 demo
-<details markdown=1>
-<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
+### 2.2 Configure the Environment
+
+Run the following scripts to get the latest configuration files. This pulls updates to files in the udf-cne directory from a public repo in GitLab.
 
 ```bash
-kubectl delete -f bnk-gatewayclass.yaml
-kubectl delete -f red-app-gateway.yaml
-kubectl delete -f red-app.yaml
-kubectl delete -f vlan.yaml
-kubectl delete -f network-attachments.yaml
-kubectl delete ns red
+bash ~/udf-cne/reclone.sh
 ```
+
+Run the following script to configure the environment.
+```bash
+bash ~/my-bnk/scripts/setup.sh
+```
+
+The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
+
+<details markdown=1><summary>021-deploy-jumphost-conf.sh</summary>
+- pulls secrets (f5 repo key, JWT token, TLS certs) from a private GitLab repo, using the JumpHost SSH key for Authentication. These secrets must be created if using these configurations outside of UDF.
+- adds some aliases to the Jumphost. These are not required for the lab but may be useful when using this UDF deployment for additional testing.
+
+</details>
+
+<details markdown=1><summary>022-deploy-client-conf.sh</summary>
+- Configures Networking on Client instance
+
+</details>
+
+<details markdown=1><summary>023-deploy-router-conf.sh</summary>
+* Configures static routes on the Access Router<br>
+* Traffic foe the "red" namespace (i.e. 172.16.201.0/24) will use self-ip 10.2.201.201 as the next-hop. Typically, this is the TMM in "DPU 1" (i.e. Node 4)<br>
+* Traffic foe the "blue" namespace (i.e. 172.16.202.0/24) will use self-ip 10.2.202.202 as the next-hop. Typically, this is the TMM in "DPU 5" (i.e. Node 5)<br>
+* Configures BGP and BFD. This uses ECMP to load-balance traffic across all TMMs.<br>
+* BGP will not be used until dynamic routing is configured on the BNK instance<br>
+* **Note:** static routes have priority over routes learned from BGP and need to be deleted when testing dynamic routing.
+
+</details>
+
+<details markdown=1><summary>024-deploy-host-conf.sh</summary>
+- Configures NFS (Network File System) on Node 1 to be used for storage by BNK.
 
 </details>
 
 
-
-#### To clean up from this lab or start over
-<details markdown=1>
-<summary>Expand: On Jumphost, run commands to clean up the previous configuration.</summary>
-
+#### Navigate to the lab YAML Files
+The YAML configuration files for the lab are located on Jumphost in the path below:
+```bash
+cd ~/my-bnk
+```
 
 #
 #### Navigation
