@@ -15,20 +15,21 @@
 </details>
 
 
-## Configure Egress
+## 7.1 Egress Overview
 
-In this demo, we will demonstrate an F5SPKEgress https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration that will allow a host inside the
-Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
+In this lab, we will demonstrate an F5SPKEgress configuration that will allow a host inside the Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
 
 ![BNK Egress High-Level](images/egress_from_red_namespace_demo_overview.png)
 
-This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running. When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
+This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running.
 
-![Egress UDP VxLAN packet"](images/VXLAN-demo-UDF-packet.png)
+When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.
 
-## Flow of an Egress packet through TMM
+![Egress UDP VxLAN packet](images/VXLAN-demo-UDF-packet.png)
 
-![VXLAN view from TMM](images/egress-DEMO-Egress VXLAN view tmm.png)
+### 7.1.1 Flow of an Egress packet through TMM
+
+![VXLAN view from TMM](images/egress-DEMO-Egress-VXLAN-view-tmm.png)
 
 Here is an example of the first two parts of a TCP Three-way handshake traversing TMM via the VXLAN tunnel. Notice the TCP SYN packet that originated from a host inside the cluster is encapsulated in a UDP packet by the worker node. The UDP packet is sent to the TMM self-IP 10.1.20.201. TMM strips off the outer UDP and sends the TCP packet contained within to its destination address. Then, we see the reverse as the external web server responds with a SYN, ACK. The TCP packet arrives at the external interface of TMM. TMM encapsulates the TCP SYN/ACK into the payload of a UDP packet and sends the UDP packet to the ens7 interface of the worker node. The worker node unwraps the UDP-encapsulated TCP packet and processes it. 
 
@@ -72,8 +73,7 @@ workaround for this bug.
 kubectl create -f csrc.yaml
 ```
 
-#### Main egress lab https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration Objects
-
+#### Main egress lab configuration Objects
 
 1. [**Application**](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
 1. [**F5SPKSnatpool**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-snatpool-crd.html): Pool of SNAT IPs for translating source IPs of outgoing traffic.
@@ -85,21 +85,20 @@ kubectl create -f csrc.yaml
 &nbsp; 
 
 #### <span style="color:red">WORK-IN-PROGRESS</span>
-> Egress VXLAN does not appear to be https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
+> Egress VXLAN does not appear to be configured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
 
 > Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
 
-### 2. Demo Steps
+### 7.2. Configuration
 Note: YAML files for this are located on Jumphost at `/home/ubuntu/my-bnk`
 
 
-### 2.1 Create snatpool
+### 7.2.1 Create snatpool
 Here, we will create a snatpool referenced by the **F5SPKEgress** object created in the
 next step. We only listed one for IPv4 and IPv6 because we only have one **f5-tmm** pod in the
 cluster. If we had multiple DPU nodes running **f5-tmm** pods, we would need at least one, or more
 SNAT addresses for each **f5-tmm** pod.
 
-**ACTION:**
 ```bash
 kubectl create -f ~/my-bnk/snatpool.yaml
 ```
@@ -138,7 +137,7 @@ spec:
 **NOTE:** Make note we just changed our **external** subnet. We will reference this again later.
 
 
-### 2.2 Deploy Egress
+### 7.2.2 Deploy Egress
 Now we will create an [F5SPKEgress](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html). 
 The F5SPKEgress Custom Resource (CR) enables egress connectivity for internal Pods requiring access
 to external networks. The VXLAN information is also https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured in this CR. The F5SPKEgress
@@ -316,8 +315,8 @@ default-red-egress-egress-ipv6
 
 </details>
 
-### 2.3 Deploy application to the `red` namespace
-Now that we have egress https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured, when we spin up the red application pod, new `ip rules` will be set on the application node (k8s-worker2) for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
+### 7.2.3 Re-Deploy application to the `red` namespace
+Now that we have egress configured, when we spin up the red application pod, new `ip rules` will be set on the application node (k8s-worker2) for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
 
 Let's have a look at the `ip rule` on the application worker node before we create the application:
 
@@ -329,7 +328,7 @@ ip rule show
 
 
 
-#### 2.3.1 Example: `ip rule show` before application   
+#### 7.2.3.1 Example: `ip rule show` before application   
 
 ```bash
 root@k8s-worker2:/# ip rule show
@@ -353,7 +352,7 @@ can not find the netmask, it uses `10.1.0.0/16` as an entry. This became a probl
 **external** SelfIP falls under the 10.1.0.0/16 entry. That was the case for us in this lab and
 that is the reason why we had to use a completely different network.
 
-#### 2.3.1 Deploy the Nginx app  
+#### 7.2.3.1 Deploy the Nginx app  
 ```bash
 kubectl create -f red-app.yaml
 ```
@@ -400,10 +399,7 @@ default via 10.0.0.1 dev vxlan100 metric 1234
 10.0.0.1 via 10.0.0.1 dev vxlan100
 ```
 
-## 2.4 Test egress from the red application container
-
-
-### Testing egress
+## 7.2.4 Testing egress
 Log in to the red application pod, nginx-tcp container:
 
 On Jumphost:
@@ -411,12 +407,10 @@ On Jumphost:
 kubectl -n red exec -it deployments/nginx-deployment -c nginx-tcp -- bash
 ```
 
-Make an egress request to a server outside of the cluster in the **external** subnet (10.1.10.0/24)
+Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.10.0/24)
 ```bash
-curl 192.168.10.8
+curl 10.1.30.101
 ```
-
-
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
 interface to see captures from all interfaces.
@@ -467,7 +461,6 @@ listening on red, link-type EN10MB (Ethernet), snapshot length 65535 bytes
 22:58:28.011540 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
 ```
 
-
 Below show the `tcpdump` output on the **internal** interface.
 
 **Note:** Here, I removed the port 80 filters from the capture:
@@ -505,7 +498,6 @@ listening on external, link-type EN10MB (Ethernet), snapshot length 65535 bytes
 23:02:31.011363 IP 192.168.10.8.80 > 192.168.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
 23:02:31.013547 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
 ```
-
 
 In my app Nginx pod, I also have a [netshoot](https://github.com/nicolaka/netshoot) container with tools unavailable on the Nginx container in the pod.
 To exec into the netshoot container of the pod specify it in the -c of the exec command:  

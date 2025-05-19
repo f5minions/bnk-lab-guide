@@ -14,27 +14,43 @@
 10. Troubleshooting
 </details>
 
-## Configure Kubernetes
+## 2.1 Configure Kubernetes
 
 The Kubernetes cluster has been created using using Kubespray. A default configuration has been deployed, including the default Calico CNI installational.
 
 Additionally, Multus has been enabled
 
-### Verify Kubernetes infrastructure
+If necessary, you can remove and recreate the Kubernetes cluster. Note that this will take 20-30 minutes.
+
+```bash
+bash ~/udf-cne/uninstall/70-
+bash ~/udf-cne/install/70-
+``` 
+
+
+### 2.1.1 Verify Kubernetes infrastructure
 
 ```bash
 kubectl get nodes
 ``` 
 
+Note: if any nodes are not ready, restart kubelet and containerd on that node. You can do this from the Jumphost using ssh:
+
+```bash
+ssh node1 sudo systemctl restart kubelet
+ssh node1 sudo systemctl restart containerd
+``` 
+
+Check that all nodes are now ready.
+
+
 ![CTF challenge](images/ctf.png)
 
-### Verify Multus configuration
+### 2.1.2 Verify Multus configuration
 
 ```bash
 kubectl get daemonset kube-multus-ds-amd64 -n kube-system
 ``` 
-
-
 
 
 #

@@ -47,19 +47,22 @@
 
 </details>
 
-## Introduction
+## 1.1 Overview
 
+In these labs, we will demonstrate how to configure **Big-IP for Kubernetes 2.0.0** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
 
-In this document, we demonstrate how to configure **Big-IP for Kubernetes 2.0** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
+![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
 
-#### Start the UDF
+## 1.2 Prerequisites for labs
 
-<details markdown=1>
-<summary>Expand: BNK lab blueprint:</summary>
-
+### 1.2.1 Start the UDF
+BNK K8s lab blueprint :
 [EMEA UDF BNK lab](https://udf.f5.com/b/3f0450b2-509d-4844-820b-72222208ea35)
 
-Follow the link above, **deploy** and then **start** this Blueprint. Starting the lab can take approximately 10 minutes
+Follow the link above, deploy, and then start this Blueprint. Starting the lab can take approximately 10 minutes.
+
+### 1.2.2 UDF Environment
+![lab diagram](images/lab-diagram.png)
 
 <details markdown=1>
 <summary>Expand: Access VMs in UDF via SSH from your local computer:</summary>
@@ -95,41 +98,30 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 </details>
 
+#### 1.2.2.1 Preinstalled/Pre-configured
 
-## Table of Contents
+<details markdown="1">
+<summary>Expand: Expand to see the pre-configuration of UDF lab</summary>
 
-
-[Start the UDF](#start-the-udf)  
-
-1. [Introduction](#1-introduction)  
-
-2. [Main Configuration Kubernetes Objects](#2-main-configuration-kubernetes-objects)  
-
-3. [Lab Steps](#3-lab-steps)  
- 
-4. [Tcpdump TMM Pod Debug Container](#4-tcpdump-tmm-pod-debug-container)  
-
-5. [Use bdt_cli Route](#5-use-bdt_cli-route-to-view-route-changes-related-to-application-pods)  
-
-6. [Watch F5-CNE-Controller Logs During App Scale](#6-watch-f5-cne-controller-logs-during-application-scale)  
-
-7. [Watch Stats Using Large Amounts of Requests](#7-watching-stats-using-large-amount-of-requests)  
-
-[Appendix](#appendix)  
-   10.1 [Reference to YAML Files](#a-reference-to-yaml-files-used-in-use-case1)  
-   10.2 [Site Navigation](#site-navigation)  
+- Container Network Interface [CNI](https://www.cni.dev/) plugins
+    - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
+- Container Network Interface (CNI)) - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master.md) installed to allow multiple interfaces to pods
 
 
-## 1. Introduction
 
-In this interactive lab, you configure **BIG-IP NEXT for Kubernetes, V2.0.0** to handle ingress and egress traffic. The **BIG-IP NEXT for Kubernetes, V2.0.0 (BNK)** will be configured as a reverse proxy, load-balancing traffic from external clients to services within namespaces in the Kubernetes cluster.
+1. Patch `felixconfiguration` to configure Calico CNI to allow VXLAN from **f5-tmm** exposed self-ips:  
 
-![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
+    ```bash
+    kubectl patch felixconfiguration default --type='merge' -p='{"spec": {"externalNodesList": ["10.1.20.201"]}}'
+    ```
+
+    - [Calico](https://docs.tigera.io/calico/latest/about) and [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) are installed
+</details>
 
 
-## 2. Lab Steps
+## 1.3 Lab Environment Configuration
 
-### 2.1 Log into UDF Host Jumphost
+### 1.3.1 Log into UDF Host Jumphost
 
 #### Setup Instructions
 1. Access the UDF Lab:
@@ -159,7 +151,7 @@ su -l ubuntu
 
 
 
-### 2.2 Configure the Environment
+### 1.3.2 Configure the Environment
 
 Run the following scripts to get the latest configuration files. This pulls updates to files in the udf-cne directory from a public repo in GitLab.
 

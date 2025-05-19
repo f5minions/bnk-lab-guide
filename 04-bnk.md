@@ -231,7 +231,7 @@ kubectl apply -f bnk-gatewayclass.yaml
 kubectl apply -f gatewayclass.yaml 
 
 
-### 3.5 Create vlan
+### 4.5 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
 
 
@@ -257,13 +257,16 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 </details>  
 
 
-#### 3.5.1 **ACTION** Instantiate SPKVLAN
+#### 3.5.1 **ACTION** Instantiate VLANs
 
 ```bash
 kubectl create -f vlan.yaml
 ```
-The yaml file contains definitions for a VLANs named "outside" and "inside".
-Create the VLAN using the provided `vlan.yaml` file:
+The yaml file contains definitions for a VLAN named "internal". This is used to connect to the internal CNI. Note that this vlan (and only this vlan) is configured with the `internal: true` setting.
+
+We will create additional vlans on the external interface as we add services to BNK.
+
+Create the VLAN using the provided `internal-vlan.yaml` file:
 
 **Note:** This will fail if the f5-tmm pod is not ready. Try again after f5-tmm is fully ready
 
@@ -296,36 +299,22 @@ current time 2025-03-24T21:28:44Z is after 2025-02-25T22:49:36Z
 apiVersion: "k8s.f5net.com/v1"
 kind: F5SPKVlan
 metadata:
-  name: outside
+  name: internal-vlan
   namespace: default
 spec:
-  name: outside
-  interfaces:
-    - "1.1"
-  tag: 0
-  selfip_v4s:
-    - 10.1.10.201
-  prefixlen_v4: 24
-  selfip_v6s:
-    - 2001::10:1:10:201
-  prefixlen_v6: 112
-  auto_lasthop: "AUTO_LASTHOP_ENABLED"
----
-apiVersion: "k8s.f5net.com/v1"
-kind: F5SPKVlan
-metadata:
-  name: inside
-  namespace: default
-spec:
-  name:  inside
+  name:  internal-vlan
   interfaces:
     - "1.2"
   tag: 0
   selfip_v4s:
     - 10.1.20.201
+    - 10.1.20.202
+    - 10.1.20.203
   prefixlen_v4: 24
   selfip_v6s:
     - 2001::10:1:20:201
+    - 2001::10:1:20:202
+    - 2001::10:1:20:203
   prefixlen_v6: 112
   auto_lasthop: "AUTO_LASTHOP_ENABLED"
   internal: true
@@ -363,8 +352,7 @@ respective subnet prefixes. The `tag: 0` configuration allows traffic to remain 
 </details>
 
 
-At this point, you should see the "outside" and "inside" interfaces on the tmm  
-**Try it:**  
+At this point, you should see the "external" and "internal" interfaces on the tmm  
 
 ```bash
 kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
@@ -385,7 +373,7 @@ inside           UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::e44c:
 <details markdown=1>
 <summary>Expand: Not seeing the vlans being populated?</summary>  
 
-This is typically related to licensing but if you are doing this for the first time on our UDF
+This is typically related to licensing but if you are doing this for the first time on the UDF
 environment, it will take about 3-4 minutes for this process to complete.
 
 There are a few areas where you can follow logs related to licensing.
@@ -395,8 +383,7 @@ kubectl -n f5-utils logs deployments/f5-spk-cwc
 kubectl logs deployments/f5-cne-controller -c f5-lic-helper
 ```
 
-A license created for this session expires on **5/14/2025**. So if your vlans are not appearing
-and we are past this date obtain a renewed license.
+A license created for this session expires **2025**. So if your vlans are not appearing and we are past this date obtain a renewed license.
 
 Here is an example output where license was successful from the **f5-spk-cwc** pod. This takes
 about 3-4 minutes. So if **f5-tmm** configuration isn't showing up past 5 minutes, there might be
@@ -430,8 +417,8 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 
 &nbsp;
 
+```bash
 kubectl apply -f internal-vlan.yaml
-
 ``` 
 
 #

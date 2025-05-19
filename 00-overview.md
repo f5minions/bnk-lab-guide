@@ -16,11 +16,11 @@
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
     - **Great docs!** This is the best place to get official details about BNK.
 
-## BIG-IP Next for Kubernetes, v2.0 
+## BIG-IP Next for Kubernetes, v2.0.0 GA 
 
-BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code bases: SPK, CNF, and BNK. They plan to merge into one common codebase called BIG-IP Next for Kubernetes, v2.0, or BNK. The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
+BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code-bases: SPK, CNF, and BNK. They plan to merge into one common code-base known as BIG-IP Next for Kubernetes (BNK). The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
 
-The Control Plane function runs on other nodes, not the DPU node. This arrangement, offloading networking tasks to the DPU, conserves CPU resources in the cluster for applications and GPU-related workloads.
+Offloading networking tasks to the DPU, conserves CPU resources in the cluster for applications and GPU-related workloads. Only the data-plane (TMM) runs on the DPU cards - the Control Plane functions still run on other CPU/x86 nodes.
 
 ### What makes up the System we call BNK?
 *Note this section: Links and quotes are from F5 BNK official documentation on CloudDocs: [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
@@ -96,116 +96,6 @@ We will cover both ingress and egress in the labs.
 &nbsp;
 &nbsp;
 
-## Prerequisites for labs
-
-### Start the UDF
-BNK K8s lab blueprint :
-[EMEA UDF BNK lab](https://udf.f5.com/b/3f0450b2-509d-4844-820b-72222208ea35)
-
-Follow the link above, deploy, and then start this Blueprint. Starting the lab can take approximately 10 minutes.
-
-
-## UDF Environment
-![lab diagram](images/lab-diagram.png)
-
-<details markdown="1">
-<summary>Expand: How to access VMs in UDF via SSH from your local computer</summary>
-
-In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
->***Note:*** You have to add your public key to your UDF profile to SSH into UDF
->For instructions on SSH from localhost to host in UDF, see:  [UDF Accessing a component via SSH](https://help.udf.f5.com/en/articles/3347769-accessing-a-component-via-ssh)
-
-##### Note on UDF Group Limits:
-If you encounter an error saying, **"You don't have deployment resources available to you in this group. Contact a group manager or UDF administrator if you need to create a deployment in this group,"** Follow these steps:
-
-###### Finding if Your Group Has a Manager:
-**Note: that not all groups have managers.**
-
-1. Click on the "People" tab in the left sidebar.
-1. Type your name in the search bar.
-1. Click "Details" on your record to see which groups you belong to.
-1. Click "Details" on a group to view its information page.
-1. On the group's information page, check the "Managers" tab to see the managers.
-1. If there is a manager, ask them to adjust your limits.
-1. If your group does not have a manager, proceed to the next section.
-
-##### Requesting Resources for Groups Without Managers:
-*Note: The chat service is monitored from 8:00 AM to 5:00 PM Pacific Time.*
-- Contact us via this chat for the fastest way to get resources.
-- Provide a list of user emails.
-- It helps if these users have signed in at least once at [https://udf.f5.com](https://udf.f5.com) using the "F5 Employees / Contractors" button.
-- If users haven't signed in ahead of time and need more resources, they can click on this chat bubble to request them.
-
-</details>
-
-
-
-### Lab environment
-We have configured a Unified Development Framework (UDF) lab environment to simulate BNK running in a cluster containing Nvidia DPUs. We will use these to get hands-on experience creating and testing Big-IP Next for Kubernetes 2.0 data-plane configuration.
-
-The UDF has most of the pre-configured environment ready to start deploying configurations.
-
-#### Preinstalled/Pre-configured
-- Container Network Interface [CNI](https://www.cni.dev/) plugins
-    - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
-- Container Network Interface (CNI)) - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master.md) installed to allow multiple interfaces to pods
-
-- [Cert Manager](https://cert-manager.io/) - Enables zero-trust between services
-- [BIG-IP Next for Kubernetes CRDs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html) have been installed
-- An **f5-utils** namespace created
-- Our [OLM](https://olm.operatorframework.io/) compliant operator, which orchestrates the lifecycle of the BNK Kubernetes components
-    - Notice a Deployment named **flo-f5-lifecycle-operator** in the **default** namespace
-    - Also notice a Deployment named **f5-ipam-operator**, meaning BNK 2.0 supports IPAM
-- Cluster access to F5 Artifact Registry [FAR](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/far.html#download-the-service-account-key) - container images, orchestration files, manifest files for component versioning, utility files
-- The DPU node (k8s-worker1) has been labeled and tainted to allow **f5-mm** to run on it and prevent other workloads from running on the DPU node.
-- The k8s-control node is modified so normal pods can be scheduled here to alleviate workflow pressure from k8s-worker2.
-- A [NFS CSI](https://github.com/kubernetes-csi/csi-driver-nfs) installed on k8s so it takes can use an NFS server.
-    - A default StorageClass using an NFS server.
-    - The NFS server must be configured using the `no_root_squash` option for BNK to function fully.
-
-<details markdown="1">
-<summary>Expand: Expand to see the pre-configuration steps mentioned above</summary>
-
-**Note:** The steps below have already been completed in the UDF
-
-1. DPU Node Configuration:
-    - In the UDF, there is a control node and two workers.
-    - k8s-worker1 will act as the DPU node that runs **f5-tmm**
-    - Only taint and label one of the two nodes as a DPU node, so you will have a node for cert-manager and other stuff without giving tolerations. I am not labeling `k8s-worker2,` so it will run applications and anything else that can't tolerate the control and DPU node taints.
-
-    - Switch application nodes from `linux-image-kvm` to `linux-image-generic`: _only on k8s-worker2_
-      ```bash
-      sudo apt install linux-image-generic linux-headers-generic
-      ```
-
-    - Annotate the Worker node (k8s-worker2) that will host applications
-      ```bash
-      kubectl annotate node k8s-worker2 'k8s.ovn.org/node-primary-ifaddr={"ipv4":"10.1.20.7/24"}'
-      ```
-    - Labeled node k8s-worker1 as the DPU node for **f5-tmm** with the following command:
-      ```bash
-      kubectl label node k8s-worker1 app=f5-tmm
-      ```
-    - Taint the DPU node:
-      ```bash
-      kubectl taint nodes k8s-worker1 dpu=true:NoSchedule
-      ```
-    - Allow pods to be scheduled on the k8s-control node.
-      ```bash
-      kubectl taint node k8s-control node-role.kubernetes.io/control-plane:NoSchedule-
-      ```
-
-1. Patch `felixconfiguration` to configure Calico CNI to allow VXLAN from **f5-tmm** exposed self-ips:  
-
-    ```bash
-    kubectl patch felixconfiguration default --type='merge' -p='{"spec": {"externalNodesList": ["10.1.20.201"]}}'
-    ```
-    - To see `felixconfiguaration` configuration:
-    ```bash
-    kubectl get felixconfigurations.crd.projectcalico.org default -o yaml
-    ```
-    - [Calico](https://docs.tigera.io/calico/latest/about) and [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) are installed
-</details>
 
 
 #### Navigation

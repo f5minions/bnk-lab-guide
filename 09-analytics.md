@@ -1,4 +1,4 @@
-# 3. Analytics
+# 9. Analytics
 [Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
@@ -14,7 +14,16 @@
 10. Troubleshooting
 </details>
 
-## Explore BIG-IP Next telemetry through Grafana
+## 9.1 Deploy Prometheus and Grafana
+
+```bash
+kubectl create ns f5-analytics
+kubectl apply -f otel-certs.yaml -n default
+kubectl apply -f prometheus.yaml -n f5-analytics
+kubectl apply -f grafana.yaml -n f5-analytics 
+```
+
+## 9.2 Explore BIG-IP Next telemetry through Grafana
 
 We will access the deployed Grafana web user interface through the link provided as part of the lab. Open a browser to your lab Grafana URL.
 
@@ -44,6 +53,6 @@ How BIG-IP Next for Kubernetes is installed and works with the infrastructure an
 How Kubernetes workloads deployed in Kubernetes namespace tenants get BIG-IP Next for Kubernetes application delivery and security for both ingress and egress traffic.
 
 #
-#### Navigation 
-
+#### Navigation
+Next: 10. [Troubleshooting](10-troubleshooting.md)  
 Lab Guide [Table of Contents](00-overview.md)

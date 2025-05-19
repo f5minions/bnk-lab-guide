@@ -16,19 +16,10 @@
 
 #
 
-## 5.1 Setup and test ingress
-We will deploy and apply it to the red app namespace and expose it to external connections outside the K8s cluster.
+## 5.1 Ingress overview
+We will deploy and apply it to the **red** namespace and expose it to external connections outside the K8s cluster.
+
 We will configure a GatewayClass, Gateway, and L4Route to enable ingress from a client external to the cluster. A tmm listener will be automatically created to listen for connections on the `external` interface based on the Gateway and L4Route configuration.
-
-The red app Deployment creates pods with an nginx container providing a website.
-
-
-
-| Client1 --> | Listener --> | tmm -->     | Pod IP in red NS |
-|-------------|--------------|-------------|--------------------|
-| 10.1.30.101   | 172.16.201.100:80  | 10.2.201.201 | 10.233.118.185     |
-
-**Note:** Pod IP will vary, you can find yours by running `kubectl -n red get pods -o wide`.
 
 
 ## 5.2 Deploy app in red namespace
@@ -43,13 +34,22 @@ kubectl create ns red
 ```
 
 
-
 ### 5.2.2 Instantiate the red application
 Use the red-app.yaml to deploy the application into the red ns.
 
 ```bash
 kubectl create -f red-app.yaml
 ```
+
+The **red app** Deployment creates pods with an nginx container providing a website.
+
+
+| Client1 --> | Listener --> | tmm -->     | Pod IP in red NS |
+|-------------|--------------|-------------|--------------------|
+| 10.1.30.101   | 172.16.201.100:80  | 10.2.201.201 | 10.233.118.185     |
+
+**Note:** Pod IP will vary, you can find yours by running `kubectl -n red get pods -o wide`.
+
 
 <details markdown=1>
 <summary>Expand: Application YAML definition</summary>
@@ -112,16 +112,13 @@ spec:
 
 Creating a Gateway and L4Route in the red namespace will trigger the creation of a Listener in the tmm configuration.
 
-
 See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:  
-
-**Try it:**  
+ 
 ```bash
 kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
 ```
 
-
-#### 3.8.1 **ACTION:** Instantiate the red-app-gateway.yaml
+Deploy the Gateway:
 ```bash
 kubectl create -f red-app-gateway.yaml
 ```
@@ -224,6 +221,9 @@ spec:
   - `controllerName`: Declares the F5 controller managing this GatewayClass. Here, it must be `f5.com/default-f5-cne-controller`
   - `description`: A human-readable note about the GatewayClass.
 
+
+
+
 #### 2. **Gateway**
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -287,9 +287,7 @@ This YAML defines a complete configuration for routing external TCP traffic to a
 
 </details>
 
-Now have a look at the Virtual Server created by running a non-interactive shell in the debut utility to run tmctl:  
-
-**Try it:**  
+Have a look at the Virtual Server created by running a non-interactive shell in the debut utility to run tmctl:  
 
 ```bash
 kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
@@ -302,16 +300,15 @@ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s 
 ubuntu@jumphost:~/udf$ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
 name
 -------------------------------------------------
-red-my-l4route-tcp-gateway-10.1.10.101-nginx-vs
+red-my-l4route-tcp-gateway-172.16.201.100-nginx-vs
 ```  
 
 </details>  
 
-
 &nbsp;
 &nbsp;
 
-### Test with client1 10.1.30.101 to 172.16.201.100:80
+### 5.2.4 Test with traffic from client
 
 | Component | IP   |
 | --------- | ---- |
@@ -325,15 +322,22 @@ To test this setup we can log into **Client1** host in UDF and make some request
 
 **Note:** the command below allows use to run the command on the Client direct from the Jumphost to avoid running multiple windows.
 
-**Try it:**  
 
 ```bash
 ssh client curl red.demo.net 
 ```
 
+
+DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
+
+```bash
+ssh client dig red.demo.net
+ssh client dig red2.demo.net
+```
+
+
 We can use this **tmctl** non-interactive command to exec into the debug utility and run **tmctl** to see tmm Virtual Server stats increment:
 
-**Try it:**  
 
 ```bash
 kubectl exec daemonset/f5-tmm -c debug  -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
@@ -348,7 +352,6 @@ In the tmm debug container:
 
 ##### Generate traffic by making requests from **Client1**:
    
-**Try it:**  
 
 ```bash
 ssh client curl red.demo.net
@@ -365,22 +368,19 @@ kubectl exec -it daemonset/f5-tmm -c debug  -- bash
 
 Once you are in the debug container, you can run the `tcpdump` commands.
 
-**Try it:**  
 
 ```bash
 tcpdump -s0 -ni 0.0 port 80
 ```
 
-##### Client-side capture  
+#### Client-side capture  
 
-**Try it:**  
 
 ```bash
 tcpdump -s0 -ni outside port 80
 ```
-##### Server-side capture:
+#### Server-side capture:
 
-**Try it:**  
 
 ```bash
 tcpdump -s0 -ni inside port 80
@@ -397,11 +397,10 @@ This is the same server-side as above but without the `-n` option.
 tcpdump -s0 -i  0.0 port 80
 ```
 
-### 5. Use `bdt_cli route` to view route changes related to application pods
+### Use `bdt_cli route` to view route changes related to application pods
 
 First, let get the IP address the the application pod:
 
-**Try it:**  
 
 ```bash
 kubectl -n red get po -o jsonpath="{.items[*].status.podIP}"
@@ -409,7 +408,6 @@ kubectl -n red get po -o jsonpath="{.items[*].status.podIP}"
 
 Then, have a look at the current routes by running `bdt_cli route` on TMM:  
 
-**Try it:**  
 
 ```bash
 kubectl exec daemonsets/f5-tmm -c debug -- bdt_cli route
@@ -420,14 +418,12 @@ If the application is scaled there will be an entry for each new IP resulting fr
 *Scale deployment:*  
 Lets scale the deployment ad see the new entries coresponding to the new pod IP addresses:  
 
-**Try it:**  
 
 ```  
 kubectl -n red scale deployment nginx-deployment --replicas 12
 ```
 
 Look at route entries
-**Try it:**  
 
 ```bash
 kubectl exec daemonsets/f5-tmm -c debug -- bdt_cli route
@@ -435,7 +431,6 @@ kubectl exec daemonsets/f5-tmm -c debug -- bdt_cli route
   
 Lets scale the deployment back to one pod.  
 
-**Try it:**  
 
 ```  
 kubectl -n red scale deployment nginx-deployment --replicas 1
@@ -447,7 +442,6 @@ In this section opem two sessions to **Jumphost**. One to follow the *f5-cne-con
 
 In session one, watch the logs for the **f5-cne-controller** pod:
 
-**Try it:**
 
 ```  
 kubectl logs -f deployments/f5-cne-controller
@@ -456,7 +450,6 @@ kubectl logs -f deployments/f5-cne-controller
 
 In session two, get the current pod IP for the red application so you can look for it later in the logs
 
-**Try it:**  
 
 ```  
 kubectl -n red get po -o wide
@@ -464,7 +457,6 @@ kubectl -n red get po -o wide
 
 Now scale the delployment by set `--replicas 0` to terminate the one pod in the application
 
-**Try it:**  
 
 ```
 kubectl -n red scale deployment nginx-deployment --replicas 0 
@@ -487,15 +479,11 @@ On **Jumphost** session Two:
 
 Keep the session one following the logs and in the other session scale the deployment to one:
 
-**Try it:**  
-
 ```
 kubectl -n red scale deployment nginx-deployment --replicas 1
 ```  
 
 Get the IP of the new pod:
-
-**Try it:**  
 
 ```  
 kubectl -n red get po -o wide
@@ -508,15 +496,11 @@ Set variable and grep the f5-cne logs:
 
 Manually set variable for IP address:
 
-**Try it:**  
-
 ```   
 pod_ip=<pod_ip>
 ```  
 
 Find IP in the logs:  
-
-**Try it:**  
 
 ```  
 kubectl logs deployments/f5-cne-controller | grep "$pod_ip"
@@ -555,7 +539,7 @@ kubectl exec  daemonset/f5-tmm  -c debug  --  tmctl -d blade virtual_server_stat
 
 
 ## Appendix:
-### a. Reference to YAML files used in use-case1
+### Reference to YAML files used in use-case1
 
 - [network-attachments.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/network-attachments.yaml)
 - [bnk-gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/bnk-gatewayclass.yaml)
@@ -563,7 +547,7 @@ kubectl exec  daemonset/f5-tmm  -c debug  --  tmctl -d blade virtual_server_stat
 - [red-app-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-gateway.yaml)
 - [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
 
-### b. [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
+###  [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
   - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
 
 

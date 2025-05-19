@@ -1,8 +1,8 @@
-# Logs and Configuration
+# 10.1 Logs and Configuration
 
-In this use case we are going to cover system logs and kubernetes logs.  We will also review some of the kubernetes managed configurations.  Finally we will cover how to enable QKView functionality, generate a QKview request, collect the output and delete the QKView tarball from the kubernetes storage when done.
+In this lab we are going to cover system logs and kubernetes logs.  We will also review some of the kubernetes managed configurations.  Finally we will cover how to enable QKView functionality, generate a QKview request, collect the output and delete the QKView tarball from the kubernetes storage when done.
 
-## Logs
+## 10.1.1 Logs
 
 There are system log and kubernetes logs available.  When looking at system logs you might consider checking the host for possible systemd units of interest. You may review kubernetes logs when you are looking for more detailed object issues or runtime problems.  However, these can also show up in the system logs.
 
@@ -33,7 +33,7 @@ Limit to a set number of lines.
 sudo journalctl -u  kubelet --no-pager -n 200 | less
 ```
 
-### Kubernetes Logs
+#### Kubernetes Logs
 
 You can also find a lot of BNK related kubernetes logs.  Most pods have just one container but some have multiple logs.  In this case you can request logs from a specific container or request all the logs at once. You can request the logs by referencing the deployed POD name or using the daemon set or deployment name.  To simplify the examples we are using the daemonset and deployment names. However at times you may want to check the logs on a particular POD deployed as part of that deployment or daemonset and in that case you will need to use the dynamically generated POD name to find the logs.
 
@@ -99,7 +99,7 @@ If there are issues creating virtual interfaces, scalable functions, or other SR
 kubectl -n kube-system logs daemonsets/kube-sriov-device-plugin | less
 ```
 
-### Kubernetes Events
+### 10.1.2 Kubernetes Events
 
 Events are system-generated records of state changes or significant occurrences in the cluster.  The events come mostly from Kubernetes controllers like the Scheduler, Kubelet, Deployment controller, etc.  The purpose of the events is to give a high-level view of what is happening with the objects.  However, these events are often not sorted by the time and rather by when they were inserted into the etcd database.  We are able to change the output of the events when printed to screen.  In an earlier lab we showed how to create a variable for sort by time.  We can also sort by lastTimeStamp which at times be a better reflection of when an event actually occurred.
 
@@ -125,7 +125,7 @@ kubectl get events -A --sort-by=.metadata.creationTimestamp
 kubectl get events -A --sort-by=.lastTimestamp
 ```
 
-### Configuration files
+### 10.1.3 Configuration files
 
 You may at times want to review or even edit the running configuration for the SPK instance. In this lab environment we have called the instance **bnkgatewayclass-sample**. This can be accomplished using kubectl edit or get.
 
@@ -150,6 +150,6 @@ kubectl edit daemonset/f5-tmm
 ```  
 
 #### Navigation
-Up: 9. [Troubleshooting](../09-troubleshooting.md)  
+Up: 10. [Troubleshooting](../09-troubleshooting.md)  
 Lab Guide [Table of Contents](00-overview.md)
 

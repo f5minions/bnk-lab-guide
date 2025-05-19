@@ -1,4 +1,4 @@
-# 3. Configure DPU Networking
+# 8. Dynamic Routing
 [Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
@@ -15,13 +15,16 @@
 </details>
 
 
-## Configure Dynamic Routing
+## 8.1 Configure eBGP
 
 #### <span style="color:red">WORK-IN-PROGRESS</span>
-> BGP connected using untagged VLAN on 10.1.20.x. Need to work out how to advertise 172.16.x.x to use the correct VLAN for Next-hop
+> Peer BGP using both VLAN self-ips and add route-map to filter. The external-vlan can be removed.
 
 ```bash
 kubectl apply -f external-vlan.yaml 
+```
+
+```bash
 kubectl apply -f zebos-conf.yaml 
 ```
 
@@ -33,8 +36,10 @@ set protocols bgp peer-group bnk-peer-group remote-as 64522
 set protocols bgp peer-group bnk-peer-group address-family ipv4-unicast 
 set protocols bgp peer-group bnk-peer-group update-source 10.1.10.5
 set protocols bgp peer-group bnk-peer-group bfd
-set protocols bgp neighbor 10.1.10.201 peer-group bnk-peer-group
-set protocols bgp neighbor 10.1.10.202 peer-group bnk-peer-group
+set protocols bgp neighbor 10.1.201.201 peer-group bnk-peer-group
+set protocols bgp neighbor 10.1.201.202 peer-group bnk-peer-group
+set protocols bgp neighbor 10.1.202.201 peer-group bnk-peer-group
+set protocols bgp neighbor 10.1.202.202 peer-group bnk-peer-group
 delete protocols static route 172.16.201.0/24
 delete protocols static route 172.16.202.0/24
 commit
@@ -43,7 +48,7 @@ save
 
 **IMPORTANT:** The Access Router is configured with Static Routes. These take priority over Dynamic Routes, so should be removed once BGP is configured. 
 
-## Testing
+## 8.2 Testing
 
 ```bash
 ssh vyos@access-router
@@ -55,5 +60,5 @@ show bfd peers brief
 
 
 #### Navigation
-Next: 9. [Troubleshooting](09-troubleshooting.md)  
+Next: 9. [Analytics](09-analytics.md)  
 Lab Guide [Table of Contents](00-overview.md)

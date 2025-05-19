@@ -15,15 +15,25 @@
 </details>
 
 
-## Configure HTTP Ingress
+## 6.1 HTTP Ingress
 
+### 6.1.1 Configure HTTP Ingress
+
+First, we will create two applications. We will then use BNK to send traffic to the correct app.
 ```bash
 kubectl create ns blue
 kubectl apply -f blue-app.yaml 
-kubectl apply -f blue-app2.yaml 
+kubectl apply -f blue-app2.yaml
+```
+
+Then create a vlan and a gateway in order to expose the apps externally through BNK:
+
+```bash
 kubectl apply -f blue-vlan.yaml
 kubectl apply -f blue-app-http-gateway.yaml
 ```
+
+### 6.1.2 Test HTTP Ingress
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
 
@@ -35,19 +45,36 @@ ssh client curl http://blue.demo.net/flag
 ssh client curl http://blue2.demo.net/flag
 ```
 
-#### <span style="color:red">WORK-IN-PROGRESS</span>
-> This may fail if TMM does not have VLANs working correctly. Try deleting the TMM pod.
+DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
-#### Configure HTTPS Ingress
+```bash
+ssh client dig blue.demo.net
+ssh client dig blue2.demo.net
+```
+
+
+## 6.2 HTTPS Ingress
+
+We can also use the GatewayAPI configuration in BNK to perform SSL off-loading.
+
+### 6.2.1 Configure HTTPS Ingress
+
+Verify the certificate we will use is valid and then store this in a Kubernetes secret:
 
 ```bash
 openssl x509 -in secure-demo.crt -noout -subject -enddate
 kubectl create secret tls tls-secret --cert=secure-demo.crt --key=secure-demo.key -n blue
+```
+
+Configure the HTTPS Gateway:
+```bash
 kubectl apply -f blue-app-https-gateway.yaml
 ```
-![CTF challenge](images/ctf.png)
+
+### 6.2.2 Test HTTPS Ingress
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
+
 
 ```bash
 ssh client curl https://blue.secure-demo.net
