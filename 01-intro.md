@@ -159,10 +159,13 @@ Run the following scripts to get the latest configuration files. This pulls upda
 bash ~/udf-cne/reclone.sh
 ```
 
-Run the following script to configure the environment.
+These labs includes details on configuring the Kubernetes environment to enable BNK to be deployed. If you just want to jump straight to deploying BNK, run the following script to configure the environment. This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.
+
 ```bash
-bash ~/my-bnk/scripts/setup.sh
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy-environment.sh
 ```
+
+**When this script has completed, jump directly to [BNK deployment](04-bnk.md) (section 4)**
 
 The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
 

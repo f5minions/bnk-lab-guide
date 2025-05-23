@@ -17,7 +17,7 @@
 #
 
 ## 5.1 Ingress overview
-We will deploy and apply it to the **red** namespace and expose it to external connections outside the K8s cluster.
+We will deploy and apply a **Layer 4 Gateway** to the **red** namespace and expose it to external connections outside the K8s cluster.
 
 We will configure a GatewayClass, Gateway, and L4Route to enable ingress from a client external to the cluster. A tmm listener will be automatically created to listen for connections on the `external` interface based on the Gateway and L4Route configuration.
 
@@ -107,7 +107,6 @@ spec:
 &nbsp;
 &nbsp;
 
-
 ### 5.2.3 Create Gateway to listen for 172.16.201.100:80
 
 Creating a Gateway and L4Route in the red namespace will trigger the creation of a Listener in the tmm configuration.
@@ -174,7 +173,7 @@ spec:
 
 </details>
 
-
+In this lab, we manually specify specify the external IP used by the Gateway. It is also possible to use the BNK IPAM functionality to perform this allocation dyanmically.
 
 <details markdown=1>
 <summary>Expand: Details about the Gateway/L4Route YAML definitions</summary>
@@ -234,7 +233,7 @@ metadata:
 spec:
   addresses:
   - type: "IPAddress"
-    value: 10.1.10.101
+    value: 172.16.201.100
   gatewayClassName: f5-gateway-class
   listeners:
   - name: nginx
@@ -343,6 +342,8 @@ We can use this **tmctl** non-interactive command to exec into the debug utility
 kubectl exec daemonset/f5-tmm -c debug  -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
 ```
 
+![CTF challenge](images/ctf.png)
+
 ### Tcpdump TMM pod `debug` container
 
 In the tmm debug container:
@@ -356,6 +357,8 @@ In the tmm debug container:
 ```bash
 ssh client curl red.demo.net
 ```
+
+![CTF challenge](images/ctf.png)
 
 From the `debug` container in the f5-tmm pod, you can watch packets using tcpdump. You can enter
 the debug container from f5-tmm.

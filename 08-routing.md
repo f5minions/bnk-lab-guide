@@ -50,6 +50,8 @@ save
 
 ## 8.2 Testing
 
+Connect to the Access Router and inspect the routes learned via BGP from BNK.
+
 ```bash
 ssh vyos@access-router
 show interfaces 

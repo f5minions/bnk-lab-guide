@@ -45,6 +45,8 @@ ssh client curl http://blue.demo.net/flag
 ssh client curl http://blue2.demo.net/flag
 ```
 
+![CTF challenge](images/ctf.png)
+
 DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
 ```bash

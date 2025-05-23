@@ -64,15 +64,6 @@ internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::5c4a:
 **NOTE:** If the VLANs do not exist, check logs from the **f5-cne-controller** deployment. It is likely because of a license issue. You will need to get a new one, so contact SDE for
 help.
 
-Remember when we noticed the **f5-spk-csrc** DaemonSet was missing? The CSRC pods (known as the
-**pseudoCNI**) are responsible for creating the proper VXLAN routes on the node of our NGINX deployment
-in this use case. Create a **CSRC** CR, which then will deploy the **f5-spk-csrc** Daemonset as the
-workaround for this bug.
-
-```bash
-kubectl create -f csrc.yaml
-```
-
 #### Main egress lab configuration Objects
 
 1. [**Application**](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
@@ -100,12 +91,12 @@ cluster. If we had multiple DPU nodes running **f5-tmm** pods, we would need at 
 SNAT addresses for each **f5-tmm** pod.
 
 ```bash
-kubectl create -f ~/my-bnk/snatpool.yaml
+kubectl create -f ~/my-bnk/red-snat.yaml
 ```
 
 
 <details markdown=1>
-<summary>Expand: The contents of `snatpool.yaml`:</summary>  
+<summary>Expand: The contents of `red-snat.yaml`:</summary>  
 
 ```yaml
 ---
@@ -116,9 +107,13 @@ metadata:
 spec:
   name: "red-snat"
   addressList:
-    - - 192.168.10.221
-      - 2001::192:168:10:221
+    - - 10.1.201.211
+      - 10.1.201.222
+    - - 10.1.201.223
+      - 10.1.201.224
 ```
+
+Note that in the default deployment, multiple address lists are required to support multiple TMMs.
 
 </details>  
 
@@ -315,49 +310,16 @@ default-red-egress-egress-ipv6
 
 </details>
 
-### 7.2.3 Re-Deploy application to the `red` namespace
-Now that we have egress configured, when we spin up the red application pod, new `ip rules` will be set on the application node (k8s-worker2) for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
+### 7.2.3 Examine routing for application in the `red` namespace
+Now that we have egress configured, `ip rules` will be set on the application node for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.
 
-Let's have a look at the `ip rule` on the application worker node before we create the application:
-
-On k8s-worker2:  
+Let's have a look at the `ip rule` on the application worker node (node 2) before we create the application:
 
 ```  
-ip rule show
+ssh node2 ip rule show
 ```  
 
-
-
-#### 7.2.3.1 Example: `ip rule show` before application   
-
-```bash
-root@k8s-worker2:/# ip rule show
-0:      from all lookup local
-32254:  from all to 10.233.64.0/18 lookup main
-32254:  from all to 10.233.0.0/18 lookup main
-32254:  from all to 10.1.0.0/16 lookup main
-32254:  from 10.233.64.0/18 to 10.233.64.0/18 lookup main
-32766:  from all lookup main
-32767:  from all lookup default
-```  
-Let's take a look at the four `32254` rules. The rules defined here are ignored from being
-processed by **f5-tmm**. Entries 1 and 2 entries are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured from **BNKGatewayClass** in
-the `pseudoCNI` section via the `EXCLUDE_CIDR` environment variable. The fourth one is for the
-default CNI network. So these are okay because we expect them here.
-
-**IMPORTANT:** Notice the third `32254` entry which shows a large /16 network. The CSRC daemonset
-tries to also exclude the mgmt node traffic from being processed by **f5-tmm**. It is unable to
-find the netmask so it will always use `/16`. Our node mgmt network is `10.1.1.0/24`. And since it
-can not find the netmask, it uses `10.1.0.0/16` as an entry. This became a problem if your
-**external** SelfIP falls under the 10.1.0.0/16 entry. That was the case for us in this lab and
-that is the reason why we had to use a completely different network.
-
-#### 7.2.3.1 Deploy the Nginx app  
-```bash
-kubectl create -f red-app.yaml
-```
-
-Let's now explore the new IP rules and rule table on k8s-worker2 **after** the application and
+Let's now explore the new IP rules and rule table on node **after** the application and
 service is deployed:
 
 ```bash
@@ -372,6 +334,17 @@ root@k8s-worker2:/# ip rule show
 32767:  from all lookup default
 ```
 
+Let's take a look at the four `32254` rules. The rules defined here are ignored from being
+processed by **f5-tmm**. Entries 1 and 2 entries are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured from **BNKGatewayClass** in
+the `pseudoCNI` section via the `EXCLUDE_CIDR` environment variable. The fourth one is for the
+default CNI network. So these are okay because we expect them here.
+
+**IMPORTANT:** Notice the third `32254` entry which shows a large /16 network. The CSRC daemonset
+tries to also exclude the mgmt node traffic from being processed by **f5-tmm**. It is unable to
+find the netmask so it will always use `/16`. Our node mgmt network is `10.1.1.0/24`. And since it
+can not find the netmask, it uses `10.1.0.0/16` as an entry. This became a problem if your
+**external** SelfIP falls under the 10.1.0.0/16 entry. That was the case for us in this lab and
+that is the reason why we had to use a completely different network.
 **Notice the new entry `32276:  from 10.233.118.154 lookup defaultredipv4276`.** 
 
 We can look deeper into the new table:
@@ -407,9 +380,9 @@ On Jumphost:
 kubectl -n red exec -it deployments/nginx-deployment -c nginx-tcp -- bash
 ```
 
-Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.10.0/24)
+Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.30.0/24)
 ```bash
-curl 10.1.30.101
+curl 10.2.30.101
 ```
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`

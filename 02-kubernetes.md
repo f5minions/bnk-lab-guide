@@ -23,6 +23,7 @@ Additionally, Multus has been enabled
 If necessary, you can remove and recreate the Kubernetes cluster. Note that this will take 20-30 minutes.
 
 ```bash
+# only run these scripts if you want to re-install K8s!
 bash ~/udf-cne/uninstall/70-
 bash ~/udf-cne/install/70-
 ``` 
@@ -30,11 +31,13 @@ bash ~/udf-cne/install/70-
 
 ### 2.1.1 Verify Kubernetes infrastructure
 
+Check all the Kubernetes nodes are running once the UDF Blueprint has deployed.
+
 ```bash
 kubectl get nodes
 ``` 
 
-Note: if any nodes are not ready, restart kubelet and containerd on that node. You can do this from the Jumphost using ssh:
+Note: if any nodes are not ready, restart kubelet and containerd on that node. You can do this from the Jumphost using ssh. For example, for Node 1:
 
 ```bash
 ssh node1 sudo systemctl restart kubelet
@@ -48,10 +51,15 @@ Check that all nodes are now ready.
 
 ### 2.1.2 Verify Multus configuration
 
+Kubespray does not deploy Multus by default. It has been added to the Kubespray inventory. Verify that Multus is running.
+
 ```bash
 kubectl get daemonset kube-multus-ds-amd64 -n kube-system
 ``` 
 
+### Node Labels and Taints
+### NFS
+### Certicate Manager
 
 #
 #### Navigation

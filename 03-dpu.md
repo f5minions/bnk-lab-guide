@@ -23,7 +23,7 @@ In this lab, we will simulate the DPU cards by deploying additional Ubuntu insta
 
 Run the following Bash script configures the required networking from the Jumphost. 
 ```bash
-bash ~/my-bnk/create-internal-links.sh
+bash ~/udf-cne/bnk-2.0.0-ga/deploy/030-deploy-dpu.sh
 ``` 
 
 
@@ -89,10 +89,11 @@ Here is an explanation of the spec section above:
 #### Instantiate the network-attachments
 In our definition file we define both a **external** and **internal** interface.
 
-Use the file `network-attachments.yaml` to create networks to be used by pods.
+Use the file `network-attachments.yaml` to create networks to be used by pods. (note the DPU script above also creates these network-attachments - do not worry if the resources already exist)
 ```
 kubectl apply -f network-attachments.yaml
 ```
+
 
 **Note:** The **External** interface is attached to interface **ens6** on the "DPU" nodes; the **Internal** interface is attached to interface **br0** on the "DPU"nodes.
 

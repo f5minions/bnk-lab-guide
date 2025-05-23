@@ -19,7 +19,7 @@
 
 ### 4.1.1 Deploy FLO
 
-BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR). Also, the CRDs must be separately deployed.
+BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR). Also, the CRDs must be separately deployed in the current BNK release.
 
 From the Jumphost, run the following commands:
 ```bash
@@ -183,8 +183,8 @@ kubectl logs deployments/flo-f5-lifecycle-operator -f
 
 Use the `bnk-gatewayclass.yaml` file:  
 
-```
-kubectl create -f bnk-gatewayclass.yaml
+```bash
+kubectl apply -f bnk-gatewayclass.yaml
 ```
 
 After waiting a few minutes you should see BNK is now installed.
@@ -216,29 +216,33 @@ f5-spk-cwc-59cf778696-9hcvc         2/2     Running   0               8h
 f5-toda-fluentd-799ff854c4-zwhq5    1/1     Running   0               8h
 ```
 
-**NOTE:** You may notice the **csrc** pod is missing. This is bug and we will work around this
-during the egress use case.
+**NOTE:** You may notice the **csrc** pod is missing. This is required for Egress features. CSRC will automatically be deployed in future versions of BNK but in this lab it is necessary to deploy manually.
 
-**NOTE:** The **f5-node-labeler** DaemonSet is stuck in the `Init` state. This is okay because
-this is running on a VM environment. BNK will remain functional throughout this lab.
+The CSRC pods (known as the
+**pseudoCNI**) are responsible for creating the proper VXLAN routes on the node of our application deployment. Create a **CSRC** CR, which then will deploy the **f5-spk-csrc** Daemonset.
+
+```bash
+kubectl create -f csrc.yaml
+```
+
+**NOTE:** The **f5-node-labeler** DaemonSet is stuck in the `Init` state. This is expected because BNK is running on a VM environment rather than on actual DPU hardware. BNK will remain functional throughout this lab.
 
 **NOTE:** You may also notice some pods in the **f5-utils** namespace that are in the `Pending`
 state. BNK is pushing our CPU resources on our cluster so some can not start. This one here is
 related to **dssm** so it is okay for now in this lab.
 
-
-kubectl apply -f bnk-gatewayclass.yaml 
+```bash
 kubectl apply -f gatewayclass.yaml 
+```
 
+**Wait for all containers to reach the running state before attempting to configure networking. This may take a few minutes.**
 
 ### 4.5 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
 
-
 Let's first look at the tmm network interface configuration before the SPKVLAN is instantiated.
 You can run the following command below to view interface details.  
 
-**Try it:**  
 ```bash
 kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 ```
@@ -256,17 +260,18 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 ```  
 </details>  
 
+#### 3.5.1 Instantiate VLANs
 
-#### 3.5.1 **ACTION** Instantiate VLANs
+Create the VLAN using the provided `internal-vlan.yaml` file:
 
 ```bash
-kubectl create -f vlan.yaml
+kubectl apply -f internal-vlan.yaml
 ```
 The yaml file contains definitions for a VLAN named "internal". This is used to connect to the internal CNI. Note that this vlan (and only this vlan) is configured with the `internal: true` setting.
 
 We will create additional vlans on the external interface as we add services to BNK.
 
-Create the VLAN using the provided `internal-vlan.yaml` file:
+It is helpful to name the VLANs xxxx-vlan to avoid confusing them with interfaces and network-attachments.
 
 **Note:** This will fail if the f5-tmm pod is not ready. Try again after f5-tmm is fully ready
 
@@ -288,12 +293,10 @@ failed to call webhook: Post "https://f5-validation-svc.default.svc:5000/f5-vali
 tls: failed to verify certificate: x509: certificate has expired or is not yet valid:
 current time 2025-03-24T21:28:44Z is after 2025-02-25T22:49:36Z
 ```
-
 </details>
 
-
 <details markdown=1>
-<summary>vlan.yaml file contents</summary>
+<summary>internal-vlan.yaml file contents</summary>
 
 ```yaml
 apiVersion: "k8s.f5net.com/v1"
@@ -345,10 +348,7 @@ Here’s a breakdown of each section of the YAML:
 
 
 ### Purpose of the **SPKVLAN** YAML
-This YAML file configures two VLANs named `outside` and `inside`, associating it with interfaces
-`1.1` and `1.2`, respectively. It also configures the IPv4 and IPv6 self-IP addresses with their
-respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged.
-
+This YAML file configures a VLAN named `internal-vlan`, associating it with interfaces `1.2`, respectively. It also configures the IPv4 and IPv6 self-IP addresses with their respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged.
 </details>
 
 
@@ -417,9 +417,6 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 
 &nbsp;
 
-```bash
-kubectl apply -f internal-vlan.yaml
-``` 
 
 #
 #### Navigation
