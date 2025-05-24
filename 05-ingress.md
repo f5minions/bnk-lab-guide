@@ -73,7 +73,7 @@ spec:
         app: nginx-tcp
     spec:
       nodeSelector:
-        kubernetes.io/hostname: k8s-worker2
+        kubernetes.io/hostname: node2
       containers:
       - name: nginx-tcp
         image: nginx:latest

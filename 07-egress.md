@@ -54,7 +54,7 @@ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 ```bash
 ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 . . .
-external         UNKNOWN        192.168.10.201/24 2001::192:168:10:201/112 fe80::9007:bcff:fe11:d5b6/64 fe80::aca5:b1ff:fe68:8d15/64 
+external         UNKNOWN        10.2.10.201/24 2001::192:168:10:201/112 fe80::9007:bcff:fe11:d5b6/64 fe80::aca5:b1ff:fe68:8d15/64 
 internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::5c4a:9aff:feb1:88da/64 fe80::2410:3dff:fe1b:2068/64 
 ```
 
@@ -124,8 +124,8 @@ Note that in the default deployment, multiple address lists are required to supp
 |-------------------|-------------------------------------------------------------------------------------------------------|-----------------------------|
 | `name`           | Defines the name of the SNAT pool within the F5 BIG-IP system.                                        | `red-snat`                  |
 | `addressList`    | Lists the SNAT pool addresses (IP addresses) that can be used.                                        |                             |
-| `- IPv4 Address` | Specifies an IPv4 address as part of the SNAT pool.                                                   | `192.168.10.221`               |
-| `- IPv6 Address` | Specifies an IPv6 address as part of the SNAT pool.                                                   | `2001::192:168:10:221`         |
+| `- IPv4 Address` | Specifies an IPv4 address as part of the SNAT pool.                                                   | `10.2.10.221`               |
+| `- IPv6 Address` | Specifies an IPv6 address as part of the SNAT pool.                                                   | `2001::10.2.10.221`         |
 
 </details>
 
@@ -216,7 +216,7 @@ net1@if3         UP
 net2@if4         UP             
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64 
 eth0             UNKNOWN        10.233.92.147/32 fe80::24e3:ddff:fe3c:af3/64 fe80::3c6d:94ff:fe56:3d15/64 
-external         UNKNOWN        192.168.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
+external         UNKNOWN        10.2.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
 internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:12ff:fea5:f9b/64 fe80::54ce:fcff:fe03:2067/64 
 ```  
 </details>  
@@ -232,7 +232,7 @@ net1@if3         UP
 net2@if4         UP             
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64 
 eth0             UNKNOWN        10.233.92.147/32 fe80::24e3:ddff:fe3c:af3/64 fe80::3c6d:94ff:fe56:3d15/64 
-external         UNKNOWN        192.168.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
+external         UNKNOWN        10.2.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
 internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:12ff:fea5:f9b/64 fe80::54ce:fcff:fe03:2067/64 
 vxlan100         UNKNOWN        10.0.0.1/17 fd00::1/113 fe80::2cf5:aff:fe00:1/64 fe80::8c51:1cff:fe25:1d2/64 
 ```
@@ -240,10 +240,10 @@ vxlan100         UNKNOWN        10.0.0.1/17 fd00::1/113 fe80::2cf5:aff:fe00:1/64
 
 
 <details markdown=1>
-<summary>Expand: The k8s-worker2 node network before vxlan is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>   
+<summary>Expand: The node2 node network before vxlan is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>   
 
 ```bash
-root@k8s-worker2:/etc/netplan# ip -br a
+root@node2:/etc/netplan# ip -br a
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
 ens5             UP             10.1.1.7/24 metric 100 fe80::5054:ff:fedb:1e4d/64 
 ens6             UP             10.1.10.7/24 fe80::5054:ff:fe8e:ad45/64 
@@ -267,10 +267,10 @@ cali23b09b96817@if2 UP             fe80::ecee:eeff:feee:eeee/64
 </details>
 
 <details markdown=1>
-<summary>Expand: The k8s-worker2 node network after vxlan</summary>
+<summary>Expand: The node2 node network after vxlan</summary>
 
 ```bash
-root@k8s-worker2:/etc/netplan# ip -br a
+root@node2:/etc/netplan# ip -br a
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
 ens5             UP             10.1.1.7/24 metric 100 fe80::5054:ff:fedb:1e4d/64 
 ens6             UP             10.1.10.7/24 fe80::5054:ff:fe8e:ad45/64 
@@ -323,7 +323,7 @@ Let's now explore the new IP rules and rule table on node **after** the applicat
 service is deployed:
 
 ```bash
-root@k8s-worker2:/# ip rule show
+root@node2:/# ip rule show
 0:      from all lookup local
 32254:  from all to 10.233.64.0/18 lookup main
 32254:  from all to 10.233.0.0/18 lookup main
@@ -349,7 +349,7 @@ that is the reason why we had to use a completely different network.
 
 We can look deeper into the new table:
 ```bash
-root@k8s-worker2:/# cat /etc/iproute2/rt_tables
+root@node2:/# cat /etc/iproute2/rt_tables
 #
 # reserved values
 #
@@ -364,10 +364,10 @@ root@k8s-worker2:/# cat /etc/iproute2/rt_tables
 276	default_default-red-egress_vxlan100_ipv4_276
 277	default_default-red-egress_vxlan100_ipv6_277
 
-root@k8s-worker2:/# ip rule show table 276
+root@node2:/# ip rule show table 276
 32276:	from 10.233.118.129 lookup default_default-red-egress_vxlan100_ipv4_278
 
-root@k8s-worker2:/# ip route show table from 10.233.118.129 lookup default_default-red-egress_vxlan100_ipv4_278 # Show route table of new rule
+root@node2:/# ip route show table from 10.233.118.129 lookup default_default-red-egress_vxlan100_ipv4_278 # Show route table of new rule
 default via 10.0.0.1 dev vxlan100 metric 1234 
 10.0.0.1 via 10.0.0.1 dev vxlan100
 ```
@@ -403,7 +403,7 @@ net1@if3         UP
 net2@if4         UP             
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64 
 eth0             UNKNOWN        10.233.92.147/32 fe80::24e3:ddff:fe3c:af3/64 fe80::3c6d:94ff:fe56:3d15/64 
-external         UNKNOWN        192.168.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
+external         UNKNOWN        10.2.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
 internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:12ff:fea5:f9b/64 fe80::54ce:fcff:fe03:2067/64 
 vxlan100         UNKNOWN        10.0.0.1/17 fd00::1/113 fe80::2cf5:aff:fe00:1/64 fe80::d8bd:7fff:fe64:12e2/64 
 ```
@@ -422,16 +422,16 @@ Below show the `tcpdump` output on the **vxlan100** interface.
 /tcpdump -s0 -qni vxlan100 port 80 
 tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 listening on red, link-type EN10MB (Ethernet), snapshot length 65535 bytes
-22:58:27.997902 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis= port=10.1.20.7 trunk=
-22:58:27.999936 IP 192.168.10.8.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.003067 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.003108 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 76 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.005193 IP 192.168.10.8.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.005234 IP 192.168.10.8.80 > 10.0.64.1.43110: tcp 252 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.007316 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.007359 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.009375 IP 192.168.10.8.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
-22:58:28.011540 IP 10.0.64.1.43110 > 192.168.10.8.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:27.997902 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 0 in slot1/tmm0 lis= port=10.1.20.7 trunk=
+22:58:27.999936 IP 10.2.30.101.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.003067 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.003108 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 76 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.005193 IP 10.2.30.101.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.005234 IP 10.2.30.101.80 > 10.0.64.1.43110: tcp 252 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.007316 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.007359 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.009375 IP 10.2.30.101.80 > 10.0.64.1.43110: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
+22:58:28.011540 IP 10.0.64.1.43110 > 10.2.30.101.80: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=10.1.20.7 trunk=
 ```
 
 Below show the `tcpdump` output on the **internal** interface.
@@ -460,16 +460,16 @@ Below show the `tcpdump` output on the **external** interface.
 /tcpdump -s0 -qni external port 80
 tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
 listening on external, link-type EN10MB (Ethernet), snapshot length 65535 bytes
-23:02:31.000837 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.002844 IP 192.168.10.8.80 > 192.168.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.005048 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.005108 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 76 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.007180 IP 192.168.10.8.80 > 192.168.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.007213 IP 192.168.10.8.80 > 192.168.10.221.25897: tcp 252 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.009318 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.009358 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.011363 IP 192.168.10.8.80 > 192.168.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.013547 IP 192.168.10.221.25897 > 192.168.10.8.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.000837 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.002844 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.005048 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.005108 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 76 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.007180 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.007213 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 252 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.009318 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.009358 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.011363 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+23:02:31.013547 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
 ```
 
 In my app Nginx pod, I also have a [netshoot](https://github.com/nicolaka/netshoot) container with tools unavailable on the Nginx container in the pod.
@@ -481,16 +481,16 @@ kubectl -n red exec -it deployments/nginx-deployment -c netshoot -- bash
 
 Here is a traceroute showing the egress path:
 ```bash
-nginx-deployment-797bf99b5c-ctmwr:~# traceroute -n 192.168.10.8
-traceroute to 192.168.10.8 (192.168.10.8), 30 hops max, 46 byte packets
+nginx-deployment-797bf99b5c-ctmwr:~# traceroute -n 10.2.30.101
+traceroute to 10.2.30.101 (10.2.30.101), 30 hops max, 46 byte packets
  1  10.1.1.7  0.007 ms  0.005 ms  0.005 ms
  2  10.0.0.1  4.599 ms  1.986 ms  1.941 ms
- 3  192.168.10.8  18.913 ms  3.009 ms  2.752 ms
+ 3  10.2.30.101  18.913 ms  3.009 ms  2.752 ms
  ```
 
- - 10.1.1.7 is **ens5** on the k8s-worker2 node ip 
+ - 10.1.1.7 is **ens5** on the node2 node ip 
  - 10.0.0.1 is **vxlan100** interface on **f5-tmm** container
- - 192.168.10.8 is the web server outside of the cluster
+ - 10.2.30.101 is the web server outside of the cluster
 
 ### Appendix:
 #### Appendix A: File reference:
