@@ -44,7 +44,7 @@ Confirm the **external** and **internal** vlans exist on **f5-tmm**.
 On Jumphost:
 
 ```  
-kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a
 ```   
 
 
@@ -52,7 +52,7 @@ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 <summary>Example: Showing vlan added interfaces on TMM</summary>  
 
 ```bash
-ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a
 . . .
 external         UNKNOWN        10.2.10.201/24 2001::192:168:10:201/112 fe80::9007:bcff:fe11:d5b6/64 fe80::aca5:b1ff:fe68:8d15/64 
 internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::5c4a:9aff:feb1:88da/64 fe80::2410:3dff:fe1b:2068/64 
@@ -69,20 +69,16 @@ help.
 1. [**Application**](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml): Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.
 1. [**F5SPKSnatpool**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-snatpool-crd.html): Pool of SNAT IPs for translating source IPs of outgoing traffic.
 1. [**F5SPKEgress**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html?highlight=f5spkegress#vxlan-with-f5spkegress-cr): Configuration for VXLAN and enabling outbound traffic routing through the VXLAN tunnel and f5-tmm pod.
-1. **Test**: Use `curl` from the Nginx pod to verify traffic flow through the VXLAN tunnel and SNAT a host `10.1.10.8:80` outside of the cluster.
+1. **Test**: Use `curl` from the Nginx pod to verify traffic flow through the VXLAN tunnel and SNAT a host `10.2.30.101:80` outside of the cluster.
 
 ---
 &nbsp;
 &nbsp; 
 
-#### <span style="color:red">WORK-IN-PROGRESS</span>
-> Egress VXLAN does not appear to be configured on TMM - traffic is routed via mangement network (10.1.1.x) to Client
-
-> Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
+> NOTE: Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
 
 ### 7.2. Configuration
-Note: YAML files for this are located on Jumphost at `/home/ubuntu/my-bnk`
-
+Note: YAML files for this are located on Jumphost at `/home/ubuntu/udf-cne/bnk-2.0.0-ga`
 
 ### 7.2.1 Create snatpool
 Here, we will create a snatpool referenced by the **F5SPKEgress** object created in the
@@ -91,7 +87,7 @@ cluster. If we had multiple DPU nodes running **f5-tmm** pods, we would need at 
 SNAT addresses for each **f5-tmm** pod.
 
 ```bash
-kubectl create -f ~/my-bnk/red-snat.yaml
+kubectl apply -f ~/my-bnk/red-snat.yaml -n f5-bnk
 ```
 
 
@@ -142,7 +138,7 @@ definition will use Source Network Address Translation (SNAT) referencing the po
 **ACTION:**
 Use the `egress.yaml` file to create the **F5SPKEgress** object:
 ```
-kubectl create -f egress.yaml
+kubectl apply -f egress.yaml -n f5-bnk
 ```
 
 
@@ -298,7 +294,7 @@ vxlan100         UNKNOWN        10.0.64.0/32 fd00::4000/128 fe80::2f5:aff:fe00:4
 <details markdown=1>
 <summary>Expand: TMM Virtual Servers after **F5SPKEgress** https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>  
 
-Now, there are two listeners. One for IPv4 and one for IPv6
+Now, there are two listeners. One for IPv4 and one for IPv6 (if configured)
 ```bash
 ubuntu@jumphost:$ kubectl exec daemonsets/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
 /tmctl -d blade virtual_server_stat -s name

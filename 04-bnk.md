@@ -21,16 +21,24 @@
 
 BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR). Also, the CRDs must be separately deployed in the current BNK release.
 
+All configuration is performed on the Jumphost, from the directory below:
+
+```bash
+cd ~/udf-cne/bnk-2.0.0-ga
+```
+
+** Note: By default, the BNKGatewayClass CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will create the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace! **
+
 From the Jumphost, run the following commands:
 ```bash
-kubectl apply -f far-secret.yaml
+kubectl apply -f far-secret.yaml -n f5-bnk
 kubectl apply -f far-secret.yaml -n f5-utils
 
 helm upgrade --install f5-spk-crds-common oci://devrepo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
 
 helm upgrade --install f5-spk-crds-service-proxy oci://devrepo.f5.com/charts/f5-spk-crds-service-proxy --version 8.7.4 -f crd-values.yaml
 
-helm upgrade --install flo oci://devrepo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml
+helm upgrade --install flo oci://devrepo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 ```
 
 ### 4.1.2 Deploy BNK
@@ -184,7 +192,7 @@ kubectl logs deployments/flo-f5-lifecycle-operator -f
 Use the `bnk-gatewayclass.yaml` file:  
 
 ```bash
-kubectl apply -f bnk-gatewayclass.yaml
+kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
 ```
 
 After waiting a few minutes you should see BNK is now installed.
@@ -232,7 +240,7 @@ state. BNK is pushing our CPU resources on our cluster so some can not start. Th
 related to **dssm** so it is okay for now in this lab.
 
 ```bash
-kubectl apply -f gatewayclass.yaml 
+kubectl apply -f gatewayclass.yaml -n f5-bnk
 ```
 
 **Wait for all containers to reach the running state before attempting to configure networking. This may take a few minutes.**
@@ -265,7 +273,7 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 Create the VLAN using the provided `internal-vlan.yaml` file:
 
 ```bash
-kubectl apply -f internal-vlan.yaml
+kubectl apply -f internal-vlan.yaml -n f5-bnk
 ```
 The yaml file contains definitions for a VLAN named "internal". This is used to connect to the internal CNI. Note that this vlan (and only this vlan) is configured with the `internal: true` setting.
 
@@ -303,7 +311,7 @@ apiVersion: "k8s.f5net.com/v1"
 kind: F5SPKVlan
 metadata:
   name: internal-vlan
-  namespace: default
+  namespace: f5-bnk
 spec:
   name:  internal-vlan
   interfaces:
@@ -383,12 +391,19 @@ kubectl -n f5-utils logs deployments/f5-spk-cwc
 kubectl logs deployments/f5-cne-controller -c f5-lic-helper
 ```
 
-A license created for this session expires **2025**. So if your vlans are not appearing and we are past this date obtain a renewed license.
+A license created for this session expires during **July 2025**. So if your vlans are not appearing and we are past this date obtain a renewed license.
 
 Here is an example output where license was successful from the **f5-spk-cwc** pod. This takes
 about 3-4 minutes. So if **f5-tmm** configuration isn't showing up past 5 minutes, there might be
 an issue with licensing.
 
+An alias is configured on the Jumphost to make an API call to the CWC to check the licence server.
+
+```bash
+cwc-status
+```
+
+You can use ```alias cwc-status``` to get more details on what this alias is doing.
 
 ```bash
 ubuntu@jumphost:~$ kubectl -n f5-utils logs -f deployments/f5-spk-cwc

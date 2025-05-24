@@ -24,8 +24,8 @@ If necessary, you can remove and recreate the Kubernetes cluster. Note that this
 
 ```bash
 # only run these scripts if you want to re-install K8s!
-bash ~/udf-cne/uninstall/70-
-bash ~/udf-cne/install/70-
+bash ~/udf-cne/uninstall/70-remove-cluster.sh
+bash ~/udf-cne/install/70-deploy-cluster.sh
 ``` 
 
 
@@ -46,7 +46,6 @@ ssh node1 sudo systemctl restart containerd
 
 Check that all nodes are now ready.
 
-
 ![CTF challenge](images/ctf.png)
 
 ### 2.1.2 Verify Multus configuration
@@ -58,8 +57,60 @@ kubectl get daemonset kube-multus-ds-amd64 -n kube-system
 ``` 
 
 ### Node Labels and Taints
+
+The following commands ensure that the BNK TMMs and no other pods run on the DPU nodes:
+
+```bash
+kubectl taint node node4 dpu=true:NoSchedule
+kubectl taint node node5 dpu=true:NoSchedule
+kubectl label node node4 app=f5-tmm
+kubectl label node node5 app=f5-tmm
+```
+
 ### NFS
-### Certicate Manager
+
+BNK uses Network File System (NFS) to store persistent data. In this lab, we will create NFS on the Control Plane node.
+
+```bash
+ssh node1 sudo apt update
+ssh node1 sudo apt install nfs-kernel-server -y
+ssh node1 sudo mkdir -p /mnt/nfs
+ssh node1 sudo chown nobody:nogroup /mnt/nfs
+ssh node1 "echo '/mnt/nfs  *(rw,sync,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports > /dev/null"
+ssh node1 sudo exportfs -ra
+
+helm repo add csi-driver-nfs https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
+helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system --set kubeletDir=/var/lib/kubelet
+kubectl apply -f storageclass.yaml 
+kubectl patch storageclass nfs -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+```bash
+
+
+### Certificate Manager
+
+We will use an open source Certificate Manager for issuing and rotating the certificates used to secure the gRPC communication between the pods.
+
+```bash
+cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
+
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.17.0/cert-manager.yaml
+helm pull oci://repo.f5.com/utils/f5-cert-gen --version 0.9.1
+tar zxvf f5-cert-gen-0.9.1.tgz
+chmod 755 cert-gen/gen_cert.sh
+cert-gen/gen_cert.sh -s=api-server -a=f5-spk-cwc.f5-utils -n=1
+
+kubectl create ns f5-utils
+kubectl apply -f cwc-license-certs.yaml -n f5-utils
+kubectl apply -f cwc-license-client-certs.yaml -n f5-utils
+```
+
+Once Certificate Manager is running, create a Cluster Issuer resource. It may take a couple of minutes. Do not continue until this command completes without error.
+
+```bash
+kubectl apply -f certmgr_cluster_issuer.yaml 
+```
+
+
 
 #
 #### Navigation

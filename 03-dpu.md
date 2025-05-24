@@ -90,8 +90,12 @@ Here is an explanation of the spec section above:
 In our definition file we define both a **external** and **internal** interface.
 
 Use the file `network-attachments.yaml` to create networks to be used by pods. (note the DPU script above also creates these network-attachments - do not worry if the resources already exist)
-```
-kubectl apply -f network-attachments.yaml
+
+```bash
+kubectl create ns f5-bnk
+kubectl apply -f network-attachments.yaml -n f5-bnk
+kubectl annotate node node2 k8s.ovn.org/node-primary-ifaddr='{"ipv4":"10.1.20.13/24"}'
+kubectl annotate node node3 k8s.ovn.org/node-primary-ifaddr='{"ipv4":"10.1.20.14/24"}'
 ```
 
 

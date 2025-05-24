@@ -49,9 +49,7 @@
 
 ## 1.1 Overview
 
-In these labs, we will demonstrate how to configure **Big-IP for Kubernetes 2.0.0** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
-
-![BNK Ingress Lab High-Level](images/ingress-interactive-hi-level.png)  
+In these labs, we will demonstrate how to configure **Big-IP for Kubernetes 2.0.0 GA** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
 
 ## 1.2 Prerequisites for labs
 
@@ -98,10 +96,12 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 </details>
 
-#### 1.2.2.1 Preinstalled/Pre-configured
+#### 1.2.2.1 Preinstalled components
 
 <details markdown="1">
-<summary>Expand: Expand to see the pre-configuration of UDF lab</summary>
+<summary>Expand: Expand to see the components of the lab that have bee pre-configured.</summary>
+
+The lab blueprint includes a Kubernetes cluster that has been deployed with the default settings, with the addition of Multus.
 
 - Container Network Interface [CNI](https://www.cni.dev/) plugins
     - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
@@ -199,7 +199,7 @@ The above script calls multiple bash scripts, shown below. See the links below i
 #### Navigate to the lab YAML Files
 The YAML configuration files for the lab are located on Jumphost in the path below:
 ```bash
-cd ~/my-bnk
+cd ~/udf-cne/bnk-2.0.0-ga
 ```
 
 #

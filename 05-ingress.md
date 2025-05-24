@@ -114,12 +114,12 @@ Creating a Gateway and L4Route in the red namespace will trigger the creation of
 See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:  
  
 ```bash
-kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
+kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
 ```
 
 Deploy the Gateway:
 ```bash
-kubectl create -f red-app-gateway.yaml
+kubectl apply -f red-app-gateway.yaml
 ```
 
 <details markdown=1>
@@ -289,14 +289,14 @@ This YAML defines a complete configuration for routing external TCP traffic to a
 Have a look at the Virtual Server created by running a non-interactive shell in the debut utility to run tmctl:  
 
 ```bash
-kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
+kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
 ```
 
 <details markdown=1>
 <summary>Expand: Example output showing Listener name</summary>  
 
 ```bash
-ubuntu@jumphost:~/udf$ kubectl exec daemonset/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
+ubuntu@jumphost:~/udf$ kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
 name
 -------------------------------------------------
 red-my-l4route-tcp-gateway-172.16.201.100-nginx-vs
@@ -315,23 +315,23 @@ red-my-l4route-tcp-gateway-172.16.201.100-nginx-vs
 | Listener  | 172.16.201.100:80 |
 | outside   | 10.2.201.201  (self-IP) |
 | inside    | 10.1.20.201  (self-IP) |
-| App pod   | 10.233.118.xxx  - *This will be unique in your lab* |
+| App pod   | 10.233.xxx.xxx  - *This will be unique in your lab* |
 
-To test this setup we can log into **Client1** host in UDF and make some requests to the application.
+To test this setup we can log into **Client** host in UDF and make some requests to the application.
 
 **Note:** the command below allows use to run the command on the Client direct from the Jumphost to avoid running multiple windows.
 
 
 ```bash
-ssh client curl red.demo.net 
+ssh client curl -Ls red.demo.net 
 ```
 
+![CTF challenge](images/ctf.png)
 
 DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
 ```bash
 ssh client dig red.demo.net
-ssh client dig red2.demo.net
 ```
 
 
@@ -339,23 +339,22 @@ We can use this **tmctl** non-interactive command to exec into the debug utility
 
 
 ```bash
-kubectl exec daemonset/f5-tmm -c debug  -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
+kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
 ```
 
-![CTF challenge](images/ctf.png)
 
 ### Tcpdump TMM pod `debug` container
 
 In the tmm debug container:
-- a capture on the `outside` will see client side of request
-- a capture on `inside` will see server-side
+- a capture on the `external` will see client side of request
+- a capture on `internal` will see server-side
 - a capture on 0.0 will see both
 
 ##### Generate traffic by making requests from **Client1**:
    
 
 ```bash
-ssh client curl red.demo.net
+ssh client curl -Ls red.demo.net
 ```
 
 ![CTF challenge](images/ctf.png)
@@ -364,7 +363,7 @@ From the `debug` container in the f5-tmm pod, you can watch packets using tcpdum
 the debug container from f5-tmm.
 
 ```bash
-kubectl exec -it daemonset/f5-tmm -c debug  -- bash
+kubectl exec -it daemonset/f5-tmm -c debug  -n f5-bnk -- bash
 ```
 
 ##### See captures on both client and server side  
@@ -380,13 +379,13 @@ tcpdump -s0 -ni 0.0 port 80
 
 
 ```bash
-tcpdump -s0 -ni outside port 80
+tcpdump -s0 -ni external port 80
 ```
 #### Server-side capture:
 
 
 ```bash
-tcpdump -s0 -ni inside port 80
+tcpdump -s0 -ni internal port 80
 ```
 
 ##### Capture with hostname resolsolution
@@ -406,14 +405,14 @@ First, let get the IP address the the application pod:
 
 
 ```bash
-kubectl -n red get po -o jsonpath="{.items[*].status.podIP}"
+kubectl get pods -n red -o jsonpath="{.items[*].status.podIP}"
 ```  
 
 Then, have a look at the current routes by running `bdt_cli route` on TMM:  
 
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- bdt_cli route
+kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- bdt_cli route
 ```  
 
 If the application is scaled there will be an entry for each new IP resulting from the pods.  
@@ -429,7 +428,7 @@ kubectl -n red scale deployment nginx-deployment --replicas 12
 Look at route entries
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- bdt_cli route
+kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- bdt_cli route
 ```  
   
 Lets scale the deployment back to one pod.  
@@ -447,7 +446,7 @@ In session one, watch the logs for the **f5-cne-controller** pod:
 
 
 ```  
-kubectl logs -f deployments/f5-cne-controller
+kubectl logs -f deployments/f5-cne-controller -n f5-bnk
 
 ```
 
@@ -506,7 +505,7 @@ pod_ip=<pod_ip>
 Find IP in the logs:  
 
 ```  
-kubectl logs deployments/f5-cne-controller | grep "$pod_ip"
+kubectl logs deployments/f5-cne-controller -n f5-bnk | grep "$pod_ip"
 
 ```  
 
@@ -522,7 +521,7 @@ The first message related to the IP of the removed pod is a error message, same 
 
 ### Watching stats using large amount of requests
 
-We can send a large amount of requests using [`ab`](https://httpd.apache.org/docs/2.4/programs/ab.html) on **Client1**.
+We can send a large amount of requests using [`ab`](https://httpd.apache.org/docs/2.4/programs/ab.html) on **Client**.
 
 ***Send a larger amount of requests:**
 ```bash
@@ -533,7 +532,7 @@ ab -n 99999 -c 300 http://red.demo.net/
 <summary>Example: tmctl -d blade virtual_server_stat -s name,clientside.tot_conns,serverside.tot_conns -w 100</summary>
 
 ```bash
-kubectl exec  daemonset/f5-tmm  -c debug  --  tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns,serverside.tot_conns -w 100
+kubectl exec  daemonset/f5-tmm  -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns,serverside.tot_conns -w 100
 ```
 </details>
 

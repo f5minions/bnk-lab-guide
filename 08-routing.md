@@ -21,7 +21,7 @@
 > Peer BGP using both VLAN self-ips and add route-map to filter. The external-vlan can be removed.
 
 ```bash
-kubectl apply -f external-vlan.yaml 
+kubectl apply -f external-vlan.yaml -n f5-bnk
 ```
 
 ```bash
@@ -46,7 +46,7 @@ commit
 save
 ```
 
-**IMPORTANT:** The Access Router is configured with Static Routes. These take priority over Dynamic Routes, so should be removed once BGP is configured. 
+**IMPORTANT:** The Access Router is configured with Static Routes for testing. These will priority over Dynamic Routes, so should be removed if you want to verify the correct forwarding via dynamic routing. This is not necessary if you jusy want to verify that BNK is correctly advertising routes. 
 
 ## 8.2 Testing
 
