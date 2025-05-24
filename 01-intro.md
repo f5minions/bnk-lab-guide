@@ -119,6 +119,16 @@ The lab blueprint includes a Kubernetes cluster that has been deployed with the 
 </details>
 
 
+### 1.2.3 Capture the Flag
+
+In another browser window, connect to the **Capture the Flag** challenge for various questions as you progress through the labs.  
+
+```bash
+https://ctf.secure-demo.net
+```
+
+**Please request a user-name and password if you have not been provide with one**
+
 ## 1.3 Lab Environment Configuration
 
 ### 1.3.1 Log into UDF Host Jumphost
