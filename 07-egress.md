@@ -87,7 +87,7 @@ cluster. If we had multiple DPU nodes running **f5-tmm** pods, we would need at 
 SNAT addresses for each **f5-tmm** pod.
 
 ```bash
-kubectl apply -f ~/my-bnk/red-snat.yaml -n f5-bnk
+kubectl apply -f red-snat.yaml -n f5-bnk
 ```
 
 
