@@ -43,6 +43,14 @@ helm upgrade --install f5-spk-crds-service-proxy oci://repo.f5.com/charts/f5-spk
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 ```
 
+check the operator pods are running
+
+```bash
+ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl get pods -n f5-bnk
+NAME                                         READY   STATUS    RESTARTS   AGE
+f5-ipam-operator-78d9c9d664-njkp8            1/1     Running   0          2m32s
+flo-f5-lifecycle-operator-69d64b587d-dng9g   1/1     Running   0          2m32s
+
 ### 4.1.2 Deploy BNK
 
 BNK follows the GatewayAPI specification to reduce the dependency of vendor-proprietary CRDs. These are complemented with F5-specific CRDs which add additional functionality.
