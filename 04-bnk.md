@@ -57,10 +57,6 @@ BNK follows the GatewayAPI specification to reduce the dependency of vendor-prop
 
 Apply the following configuration to install the GatewayAPI features.
 
-```bash
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
-```
-
 Deployment of Gateways is performed at two levels:
 
 GatewayClass - a Cluster-wide configuration. In BNK, this comprises the following objects:
@@ -73,6 +69,44 @@ GatewayClass - a Cluster-wide configuration. In BNK, this comprises the followin
 - Gateway (GatewayAPI CRD)
 
 In this section, we will configure the GatewayClass CRDs. This will cause FLO to instantiate all the required BNK components, ready for Services to be deployed.
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
+
+kubectl apply -f gatewayclass.yaml -n f5-bnk
+
+```
+
+<details markdown=1>
+<summary>Expand: Before deploying BNK, you should see the following in the `default` and `f5-utils` namespaces</summary>
+
+```bash
+ubuntu@jumphost:~/my-bnk$ kubectl get pods
+NAME                                         READY   STATUS     RESTARTS        AGE
+f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
+flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
+
+ubuntu@jumphost:~/my-bnk$ kubectl -n f5-utils get pods
+No resources found in f5-utils namespace.
+```
+
+</details>  
+
+### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
+*Optional:* Open a new session on *Jumphost* and follow the FLO logs
+```
+kubectl logs deployments/flo-f5-lifecycle-operator -f
+```  
+
+&nbsp;
+
+### Instantiate the BNKGatewayClass CRD  
+
+Use the `bnk-gatewayclass.yaml` file:  
+
+```bash
+kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
+```
 
 The YAML configuration below describes a Custom Resource (CR) for a Kubernetes cluster with the `BNKGatewayClass`
 resource type. The resource is defined within the Kubernetes ecosystem under the `k8s.f5.com/v1`
@@ -174,36 +208,6 @@ Ensure that:
 - The `networkAttachment` names (`external`, `internal`) correspond to valid
 NetworkAttachmentDefinitions in the cluster.
 
-<details markdown=1>
-<summary>Expand: Before deploying BNK, you should see the following in the `default` and `f5-utils` namespaces</summary>
-
-```bash
-ubuntu@jumphost:~/my-bnk$ kubectl get pods
-NAME                                         READY   STATUS     RESTARTS        AGE
-f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
-flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
-
-ubuntu@jumphost:~/my-bnk$ kubectl -n f5-utils get pods
-No resources found in f5-utils namespace.
-```
-
-</details>  
-
-### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
-*Optional:* Open a new session on *Jumphost* and follow the FLO logs
-```
-kubectl logs deployments/flo-f5-lifecycle-operator -f
-```  
-
-&nbsp;
-
-### Instantiate the BNKGatewayClass CRD  
-
-Use the `bnk-gatewayclass.yaml` file:  
-
-```bash
-kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
-```
 
 After waiting a few minutes you should see BNK is now installed.
 
