@@ -117,8 +117,10 @@ See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:
 kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
 ```
 
-Deploy the Gateway:
+Deploy the External VLAN and the Gateway:
 ```bash
+kubectl create -f red-vlan.yaml -n f5-bnk
+
 kubectl apply -f red-app-gateway.yaml
 ```
 
