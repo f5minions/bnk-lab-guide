@@ -377,7 +377,7 @@ This YAML file configures a VLAN named `internal-vlan`, associating it with inte
 At this point, you should see the "external" and "internal" interfaces on the tmm  
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 ```  
 
 <details markdown=1>
@@ -386,8 +386,7 @@ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 ```bash
 ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 . . .
-outside          UNKNOWN        10.1.10.201/24 2001::10:1:10:201/112 fe80::1c66:a1ff:fee9:5d3d/64 fe80::9464:c5ff:feff:4d9/64
-inside           UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::e44c:69ff:fed2:f7d5/64 fe80::c4f2:48ff:fe98:d6a7/64
+internal-vlan    UNKNOWN        10.1.20.202/24 fe80::10c1:cdff:feea:467b/64 fe80::a8bd:17ff:fed1:aa1c/64 
 ```
 
 </details>  
@@ -402,7 +401,7 @@ There are a few areas where you can follow logs related to licensing.
 
 ```bash
 kubectl -n f5-utils logs deployments/f5-spk-cwc
-kubectl logs deployments/f5-cne-controller -c f5-lic-helper
+kubectl logs deployments/f5-cne-controller -n f5-bnk -c f5-lic-helper
 ```
 
 A license created for this session expires during **July 2025**. So if your vlans are not appearing and we are past this date obtain a renewed license.
@@ -438,7 +437,7 @@ licensing is successful. The `licensestatus` ConfigMap will also show you
 ubuntu@jumphost:~$ kubectl -n f5-utils get secrets activationstatus --template={{.data.activationstatus}} | base64 -d
 ACK_VERIFICATION_COMPLETE
 
-ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.data.licensestatus}} | base64 -d
+ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.data.licensestatus}} | base64 -d | jq
 {"Name":"","State":12,"ErrCode":0,"ErrString":"","OperatorAction":"","DigitalAssetId":"9967008a-e8c2-4517-a447-bfad36e6c5b8","LicenseExpiryDate":"2025-05-12T00:00:00Z","EntitlementType":"paid","IsActive":true}
 ```
 
