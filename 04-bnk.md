@@ -266,13 +266,13 @@ Let's first look at the tmm network interface configuration before the SPKVLAN i
 You can run the following command below to view interface details.  
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 ```
 <details markdown=1>
 <summary>Example: TMM interfaces **before** **outside** and **inside** exist:</summary>
 
 ```bash
-ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 lo               UNKNOWN        127.0.0.1/8 ::1/128
 xeth0@if12       UP
 net1@if3         UP
