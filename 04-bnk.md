@@ -116,7 +116,7 @@ spec:
     enabled: true
   # BGP: Disable
   dynamicRouting:
-    enabled: false
+    enabled: true
   # Core dump files
   coreCollection:
     enabled: true
