@@ -97,7 +97,7 @@ spec:
     loggingSubsystem:
       enabled: false
     metricSubsystem:
-      enabled: false
+      enabled: true
   certificate:
     clusterIssuer: bnk-ca-cluster-issuer
   deploymentSize: "Small"
