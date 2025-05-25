@@ -31,14 +31,16 @@ cd ~/udf-cne/bnk-2.0.0-ga
 
 From the Jumphost, run the following commands:
 ```bash
+bash create-far-secret-repo.sh
+
 kubectl apply -f far-secret.yaml -n f5-bnk
 kubectl apply -f far-secret.yaml -n f5-utils
 
-helm upgrade --install f5-spk-crds-common oci://devrepo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
+helm upgrade --install f5-spk-crds-common oci://repo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
 
-helm upgrade --install f5-spk-crds-service-proxy oci://devrepo.f5.com/charts/f5-spk-crds-service-proxy --version 8.7.4 -f crd-values.yaml
+helm upgrade --install f5-spk-crds-service-proxy oci://repo.f5.com/charts/f5-spk-crds-service-proxy --version 8.7.4 -f crd-values.yaml
 
-helm upgrade --install flo oci://devrepo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
+helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 ```
 
 ### 4.1.2 Deploy BNK
