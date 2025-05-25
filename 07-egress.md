@@ -163,7 +163,7 @@ spec:
     appPodInterface: eth0
     vxlan:
       create: true
-      tmmInterfaceName: "internal"
+      tmmInterfaceName: "internal-vlan"
       key: 100
 
 ```
@@ -205,15 +205,21 @@ Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in
 <summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ before vxlan is configured</summary>  
 
 ```bash
-ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a 
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-xeth0@if14       UP             
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+xeth0@if21       UP             
 net1@if3         UP             
-net2@if4         UP             
+net2@if12        UP             
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64 
-eth0             UNKNOWN        10.233.92.147/32 fe80::24e3:ddff:fe3c:af3/64 fe80::3c6d:94ff:fe56:3d15/64 
-external         UNKNOWN        10.2.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
-internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:12ff:fea5:f9b/64 fe80::54ce:fcff:fe03:2067/64 
+eth0             UNKNOWN        10.233.74.66/32 fe80::e4fb:73ff:fec0:e7fa/64 fe80::8461:d8ff:fe97:16e1/64 
+internal-vlan    UNKNOWN        10.1.20.202/24 fe80::10c1:cdff:feea:467b/64 fe80::a8bd:17ff:fed1:aa1c/64 
+red-vlan         UNKNOWN        10.2.201.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe80::5822:6eff:febe:bbe2/64 
+net1.201@net1    DOWN           
+blue-vlan        UNKNOWN        10.2.202.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe80::4062:70ff:fe00:a35c/64 
+net1.202@net1    DOWN           
 ```  
 </details>  
 
@@ -221,16 +227,22 @@ internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:
 <summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ after vxlan is configured </summary>
 
 ```bash
-ubuntu@jumphost:~$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a 
 lo               UNKNOWN        127.0.0.1/8 ::1/128 
-xeth0@if14       UP             
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+xeth0@if21       UP             
 net1@if3         UP             
-net2@if4         UP             
+net2@if12        UP             
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64 
-eth0             UNKNOWN        10.233.92.147/32 fe80::24e3:ddff:fe3c:af3/64 fe80::3c6d:94ff:fe56:3d15/64 
-external         UNKNOWN        10.2.10.201/24 2001::10:1:10:201/112 fe80::6096:d2ff:fe6b:4683/64 fe80::e429:3eff:fef4:6ca9/64 
-internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::a08d:12ff:fea5:f9b/64 fe80::54ce:fcff:fe03:2067/64 
-vxlan100         UNKNOWN        10.0.0.1/17 fd00::1/113 fe80::2cf5:aff:fe00:1/64 fe80::8c51:1cff:fe25:1d2/64 
+eth0             UNKNOWN        10.233.74.66/32 fe80::e4fb:73ff:fec0:e7fa/64 fe80::8461:d8ff:fe97:16e1/64 
+internal-vlan    UNKNOWN        10.1.20.202/24 fe80::10c1:cdff:feea:467b/64 fe80::a8bd:17ff:fed1:aa1c/64 
+red-vlan         UNKNOWN        10.2.201.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe80::5822:6eff:febe:bbe2/64 
+net1.201@net1    DOWN           
+blue-vlan        UNKNOWN        10.2.202.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe80::4062:70ff:fe00:a35c/64 
+net1.202@net1    DOWN           
+vxlan100         UNKNOWN        10.0.0.2/17 fd00::2/113 fe80::2cf5:aff:fe00:2/64 fe80::7c3f:4aff:fecb:593/64 
 ```
 </details>
 
@@ -296,12 +308,11 @@ vxlan100         UNKNOWN        10.0.64.0/32 fd00::4000/128 fe80::2f5:aff:fe00:4
 
 Now, there are two listeners. One for IPv4 and one for IPv6 (if configured)
 ```bash
-ubuntu@jumphost:$ kubectl exec daemonsets/f5-tmm -c debug -- tmctl -d blade virtual_server_stat -s name
+ubuntu@jumphost:$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
 /tmctl -d blade virtual_server_stat -s name
 name                          
 ------------------------------
-default-red-egress-egress-ipv4
-default-red-egress-egress-ipv6
+f5-bnk-red-egress-egress-ipv4
 ```
 
 </details>
@@ -373,12 +384,12 @@ Log in to the red application pod, nginx-tcp container:
 
 On Jumphost:
 ```bash
-kubectl -n red exec -it deployments/nginx-deployment -c nginx-tcp -- bash
+kubectl -n red exec -it deployments/nginx-deployment -c nginx -- bash
 ```
 
 Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.30.0/24)
 ```bash
-curl 10.2.30.101
+curl 10.1.30.101
 ```
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
@@ -434,38 +445,15 @@ Below show the `tcpdump` output on the **internal** interface.
 
 **Note:** Here, I removed the port 80 filters from the capture:
 ```bash
-/tcpdump -s0 -qni internal
-tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
-listening on internal, link-type EN10MB (Ethernet), snapshot length 65535 bytes
-23:00:39.464667 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 82 in slot1/tmm0 lis= port=1.2 trunk=
-23:00:39.483503 ARP, Request who-has 10.1.20.7 tell 10.1.20.201, length 57
-23:00:39.485608 ARP, Reply 10.1.20.7 is-at 52:54:00:97:eb:0b, length 57
-23:00:39.485662 IP 10.1.20.201.6542 > 10.1.20.7.4789: UDP, length 82 out slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.487759 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 74 in slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.487792 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 150 in slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.489890 IP 10.1.20.201.6542 > 10.1.20.7.4789: UDP, length 74 out slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.489925 IP 10.1.20.201.6542 > 10.1.20.7.4789: UDP, length 326 out slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.492088 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 74 in slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.492119 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 74 in slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.494254 IP 10.1.20.201.6542 > 10.1.20.7.4789: UDP, length 74 out slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
-23:00:39.496431 IP 10.1.20.7.52746 > 10.1.20.201.4789: UDP, length 74 in slot1/tmm0 lis=_wcard_tunnel_vxlan100 port=1.2 trunk=
+/tcpdump -s0 -qni internal-vlan
+..
 ```
 
 Below show the `tcpdump` output on the **external** interface.
 ```bash
 /tcpdump -s0 -qni external port 80
 tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
-listening on external, link-type EN10MB (Ethernet), snapshot length 65535 bytes
-23:02:31.000837 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.002844 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.005048 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.005108 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 76 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.007180 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.007213 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 252 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.009318 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.009358 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.011363 IP 10.2.30.101.80 > 10.2.10.221.25897: tcp 0 in slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
-23:02:31.013547 IP 10.2.10.221.25897 > 10.2.30.101.80: tcp 0 out slot1/tmm0 lis=default-red-egress-egress-ipv4 port=1.1 trunk=
+...
 ```
 
 In my app Nginx pod, I also have a [netshoot](https://github.com/nicolaka/netshoot) container with tools unavailable on the Nginx container in the pod.
@@ -477,16 +465,16 @@ kubectl -n red exec -it deployments/nginx-deployment -c netshoot -- bash
 
 Here is a traceroute showing the egress path:
 ```bash
-nginx-deployment-797bf99b5c-ctmwr:~# traceroute -n 10.2.30.101
-traceroute to 10.2.30.101 (10.2.30.101), 30 hops max, 46 byte packets
- 1  10.1.1.7  0.007 ms  0.005 ms  0.005 ms
- 2  10.0.0.1  4.599 ms  1.986 ms  1.941 ms
- 3  10.2.30.101  18.913 ms  3.009 ms  2.752 ms
+nginx-deployment-5d5c868dcd-z9sw8:~# traceroute -n 10.1.30.101
+traceroute to 10.1.30.101 (10.1.30.101), 30 hops max, 46 byte packets
+ 1  10.1.1.11  0.007 ms  0.008 ms  0.004 ms
+ 2  10.1.1.1  0.195 ms  0.175 ms  0.181 ms
+ 3  10.1.30.101  0.690 ms  0.301 ms  0.288 ms
  ```
 
- - 10.1.1.7 is **ens5** on the node2 node ip 
- - 10.0.0.1 is **vxlan100** interface on **f5-tmm** container
- - 10.2.30.101 is the web server outside of the cluster
+ - 10.1.1.11 is **ens5** on the node2 node ip 
+ - 10.1.1.1 is **vxlan100** interface on **f5-tmm** container
+ - 10.1.30.101 is the web server outside of the cluster
 
 ### Appendix:
 #### Appendix A: File reference:
