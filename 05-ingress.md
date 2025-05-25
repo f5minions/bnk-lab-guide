@@ -362,7 +362,7 @@ ssh client curl -Ls red.demo.net
 ![CTF challenge](images/ctf.png)
 
 From the `debug` container in the f5-tmm pod, you can watch packets using tcpdump. You can enter
-the debug container from f5-tmm.
+the debug container from f5-tmm. As we've two tmms you'll have to check which one is showing the packets.
 
 ```bash
 kubectl exec -it daemonset/f5-tmm -c debug  -n f5-bnk -- bash
@@ -527,7 +527,8 @@ We can send a large amount of requests using [`ab`](https://httpd.apache.org/doc
 
 ***Send a larger amount of requests:**
 ```bash
-ab -n 99999 -c 300 http://red.demo.net/
+ssh client sudo apt install apache2-utils
+ssh client ab -n 99999 -c 300 http://red.demo.net/
 ```
 
 <details markdown=1>
