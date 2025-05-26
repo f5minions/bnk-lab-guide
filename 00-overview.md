@@ -9,8 +9,8 @@
 1. [HTTP Ingress](06-http-ingress.md)
 1. [Egress](07-egress.md)
 1. [BGP Routing](08-routing.md)
-1. [Troubleshooting](09-troubleshooting.md)
-1. [Analytics](10-analytics.md)
+1. [Analytics](09-analytics.md)
+1. [Troubleshooting](10-troubleshooting.md)
 
 ## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
@@ -20,7 +20,7 @@
 
 BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code-bases: SPK, CNF, and BNK. They plan to merge into one common code-base known as BIG-IP Next for Kubernetes (BNK). The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
 
-Offloading networking tasks to the DPU, conserves CPU resources in the cluster for applications and GPU-related workloads. Only the data-plane (TMM) runs on the DPU cards - the Control Plane functions still run on other CPU/x86 nodes.
+Offloading networking tasks to the DPU conserves CPU resources in the cluster for applications and GPU-related workloads. Only the data-plane (TMM) runs on the DPU cards - the Control Plane functions still run on other CPU/x86 nodes.
 
 ### What makes up the System we call BNK?
 *Note this section: Links and quotes are from F5 BNK official documentation on CloudDocs: [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
