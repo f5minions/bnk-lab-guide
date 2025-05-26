@@ -1,8 +1,5 @@
 # Qkview and Logs
 
-![F5 Red Ball](images/f5-ball.jpg)
-
-
 Section 1: [Qkview](./qkview.md)  
 Section 2: [Logs](./logs.md)  
 
