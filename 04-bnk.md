@@ -95,7 +95,7 @@ No resources found in f5-utils namespace.
 ### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
 *Optional:* Open a new session on *Jumphost* and follow the FLO logs
 ```
-kubectl logs deployments/flo-f5-lifecycle-operator -f
+kubectl logs deployments/flo-f5-lifecycle-operator -n f5-bnk -f
 ```  
 
 &nbsp;
