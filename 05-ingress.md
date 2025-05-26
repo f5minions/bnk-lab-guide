@@ -325,7 +325,12 @@ To test this setup we can log into **Client** host in UDF and make some requests
 
 
 ```bash
-ssh client curl -Ls red.demo.net 
+ssh client curl -Ls red.demo.net
+```
+
+to get the flag
+```bash
+ssh client curl -Ls red.demo.net/flag
 ```
 
 ![CTF challenge](images/ctf.png)
