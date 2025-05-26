@@ -31,25 +31,31 @@ cd ~/udf-cne/bnk-2.0.0-ga
 
 From the Jumphost, run the following commands:
 ```bash
+bash create-far-secret-repo.sh
+
 kubectl apply -f far-secret.yaml -n f5-bnk
 kubectl apply -f far-secret.yaml -n f5-utils
 
-helm upgrade --install f5-spk-crds-common oci://devrepo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
+helm upgrade --install f5-spk-crds-common oci://repo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
 
-helm upgrade --install f5-spk-crds-service-proxy oci://devrepo.f5.com/charts/f5-spk-crds-service-proxy --version 8.7.4 -f crd-values.yaml
+helm upgrade --install f5-spk-crds-service-proxy oci://repo.f5.com/charts/f5-spk-crds-service-proxy --version 8.7.4 -f crd-values.yaml
 
-helm upgrade --install flo oci://devrepo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
+helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 ```
 
+check the operator pods are running
+
+```bash
+ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl get pods -n f5-bnk
+NAME                                         READY   STATUS    RESTARTS   AGE
+f5-ipam-operator-78d9c9d664-njkp8            1/1     Running   0          2m32s
+flo-f5-lifecycle-operator-69d64b587d-dng9g   1/1     Running   0          2m32s
+```
 ### 4.1.2 Deploy BNK
 
 BNK follows the GatewayAPI specification to reduce the dependency of vendor-proprietary CRDs. These are complemented with F5-specific CRDs which add additional functionality.
 
 Apply the following configuration to install the GatewayAPI features.
-
-```bash
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
-```
 
 Deployment of Gateways is performed at two levels:
 
@@ -63,6 +69,44 @@ GatewayClass - a Cluster-wide configuration. In BNK, this comprises the followin
 - Gateway (GatewayAPI CRD)
 
 In this section, we will configure the GatewayClass CRDs. This will cause FLO to instantiate all the required BNK components, ready for Services to be deployed.
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
+
+kubectl apply -f gatewayclass.yaml -n f5-bnk
+
+```
+
+<details markdown=1>
+<summary>Expand: Before deploying BNK, you should see the following in the `default` and `f5-utils` namespaces</summary>
+
+```bash
+ubuntu@jumphost:~/my-bnk$ kubectl get pods
+NAME                                         READY   STATUS     RESTARTS        AGE
+f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
+flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
+
+ubuntu@jumphost:~/my-bnk$ kubectl -n f5-utils get pods
+No resources found in f5-utils namespace.
+```
+
+</details>  
+
+### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
+*Optional:* Open a new session on *Jumphost* and follow the FLO logs
+```
+kubectl logs deployments/flo-f5-lifecycle-operator -f
+```  
+
+&nbsp;
+
+### Instantiate the BNKGatewayClass CRD  
+
+Use the `bnk-gatewayclass.yaml` file:  
+
+```bash
+kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
+```
 
 The YAML configuration below describes a Custom Resource (CR) for a Kubernetes cluster with the `BNKGatewayClass`
 resource type. The resource is defined within the Kubernetes ecosystem under the `k8s.f5.com/v1`
@@ -87,7 +131,7 @@ spec:
     loggingSubsystem:
       enabled: false
     metricSubsystem:
-      enabled: false
+      enabled: true
   certificate:
     clusterIssuer: bnk-ca-cluster-issuer
   deploymentSize: "Small"
@@ -106,7 +150,7 @@ spec:
     enabled: true
   # BGP: Disable
   dynamicRouting:
-    enabled: false
+    enabled: true
   # Core dump files
   coreCollection:
     enabled: true
@@ -164,36 +208,6 @@ Ensure that:
 - The `networkAttachment` names (`external`, `internal`) correspond to valid
 NetworkAttachmentDefinitions in the cluster.
 
-<details markdown=1>
-<summary>Expand: Before deploying BNK, you should see the following in the `default` and `f5-utils` namespaces</summary>
-
-```bash
-ubuntu@jumphost:~/my-bnk$ kubectl get pods
-NAME                                         READY   STATUS     RESTARTS        AGE
-f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
-flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
-
-ubuntu@jumphost:~/my-bnk$ kubectl -n f5-utils get pods
-No resources found in f5-utils namespace.
-```
-
-</details>  
-
-### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
-*Optional:* Open a new session on *Jumphost* and follow the FLO logs
-```
-kubectl logs deployments/flo-f5-lifecycle-operator -f
-```  
-
-&nbsp;
-
-### Instantiate the BNKGatewayClass CRD  
-
-Use the `bnk-gatewayclass.yaml` file:  
-
-```bash
-kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
-```
 
 After waiting a few minutes you should see BNK is now installed.
 
@@ -252,13 +266,13 @@ Let's first look at the tmm network interface configuration before the SPKVLAN i
 You can run the following command below to view interface details.  
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 ```
 <details markdown=1>
 <summary>Example: TMM interfaces **before** **outside** and **inside** exist:</summary>
 
 ```bash
-ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 lo               UNKNOWN        127.0.0.1/8 ::1/128
 xeth0@if12       UP
 net1@if3         UP
@@ -363,7 +377,7 @@ This YAML file configures a VLAN named `internal-vlan`, associating it with inte
 At this point, you should see the "external" and "internal" interfaces on the tmm  
 
 ```bash
-kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 ```  
 
 <details markdown=1>
@@ -372,8 +386,7 @@ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 ```bash
 ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
 . . .
-outside          UNKNOWN        10.1.10.201/24 2001::10:1:10:201/112 fe80::1c66:a1ff:fee9:5d3d/64 fe80::9464:c5ff:feff:4d9/64
-inside           UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::e44c:69ff:fed2:f7d5/64 fe80::c4f2:48ff:fe98:d6a7/64
+internal-vlan    UNKNOWN        10.1.20.202/24 fe80::10c1:cdff:feea:467b/64 fe80::a8bd:17ff:fed1:aa1c/64 
 ```
 
 </details>  
@@ -388,7 +401,7 @@ There are a few areas where you can follow logs related to licensing.
 
 ```bash
 kubectl -n f5-utils logs deployments/f5-spk-cwc
-kubectl logs deployments/f5-cne-controller -c f5-lic-helper
+kubectl logs deployments/f5-cne-controller -n f5-bnk -c f5-lic-helper
 ```
 
 A license created for this session expires during **July 2025**. So if your vlans are not appearing and we are past this date obtain a renewed license.
@@ -424,7 +437,7 @@ licensing is successful. The `licensestatus` ConfigMap will also show you
 ubuntu@jumphost:~$ kubectl -n f5-utils get secrets activationstatus --template={{.data.activationstatus}} | base64 -d
 ACK_VERIFICATION_COMPLETE
 
-ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.data.licensestatus}} | base64 -d
+ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.data.licensestatus}} | base64 -d | jq
 {"Name":"","State":12,"ErrCode":0,"ErrString":"","OperatorAction":"","DigitalAssetId":"9967008a-e8c2-4517-a447-bfad36e6c5b8","LicenseExpiryDate":"2025-05-12T00:00:00Z","EntitlementType":"paid","IsActive":true}
 ```
 

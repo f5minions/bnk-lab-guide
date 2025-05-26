@@ -29,7 +29,7 @@ kubectl apply -f blue-app2.yaml
 Then create a vlan and a gateway in order to expose the apps externally through BNK:
 
 ```bash
-kubectl apply -f blue-vlan.yaml
+kubectl apply -f blue-vlan.yaml -n f5-bnk
 kubectl apply -f blue-app-http-gateway.yaml
 ```
 
