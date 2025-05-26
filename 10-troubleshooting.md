@@ -1,8 +1,7 @@
 # Qkview and Logs
 
-Section 1: [Qkview](./qkview.md)  
-Section 2: [Logs](./logs.md)  
-
+Section 1: [Logs](./10-1-logs.md)  
+Section 2: [Qkview](./10-2-qkview.md)  
 
 
 Next: [Qkview](qkview.md)     
