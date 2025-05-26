@@ -35,11 +35,11 @@ Here is an example of the first two parts of a TCP Three-way handshake traversin
 
 The following BNK components need to be in place to support the egress demo:  
 
-1. [**NetworkAttachmentDefinition:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/sriov-plugin.html?highlight=multus#multus-network-attachment-definition): Attach external and internal networks to pods.  
+1. [**NetworkAttachmentDefinition:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/sriov-plugin.html?highlight=multus#multus-network-attachment-definition) Attach external and internal networks to pods.  
 2. [**BNKGatewayClass:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html) Deploys BNK.  
 4. [**SPKVlan:**](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-vlan-crd.html) Configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP, MTU, bonding, and packet hashing algorithms.
 
-Confirm the **external** and **internal** vlans exist on **f5-tmm**.
+Confirm the **internal** vlan exist on **f5-tmm**.
 
 On Jumphost:
 
@@ -61,8 +61,7 @@ internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::5c4a:
 </details>
 
 
-**NOTE:** If the VLANs do not exist, check logs from the **f5-cne-controller** deployment. It is likely because of a license issue. You will need to get a new one, so contact SDE for
-help.
+**NOTE:** If the VLANs do not exist, check logs from the **f5-cne-controller** deployment. It is likely because of a license issue.
 
 #### Main egress lab configuration Objects
 
@@ -82,8 +81,7 @@ Note: YAML files for this are located on Jumphost at `/home/ubuntu/udf-cne/bnk-2
 
 ### 7.2.1 Create snatpool
 Here, we will create a snatpool referenced by the **F5SPKEgress** object created in the
-next step. We only listed one for IPv4 and IPv6 because we only have one **f5-tmm** pod in the
-cluster. If we had multiple DPU nodes running **f5-tmm** pods, we would need at least one, or more
+next step. We have multiple DPU nodes running **f5-tmm** pods, so we need at least one, or more
 SNAT addresses for each **f5-tmm** pod.
 
 ```bash
@@ -109,7 +107,7 @@ spec:
       - 10.1.201.224
 ```
 
-Note that in the default deployment, multiple address lists are required to support multiple TMMs.
+Note that in the default deployment, multiple address **lists** are required to support multiple TMMs.
 
 </details>  
 
@@ -125,15 +123,13 @@ Note that in the default deployment, multiple address lists are required to supp
 
 </details>
 
-**NOTE:** Make note we just changed our **external** subnet. We will reference this again later.
-
 
 ### 7.2.2 Deploy Egress
 Now we will create an [F5SPKEgress](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html). 
 The F5SPKEgress Custom Resource (CR) enables egress connectivity for internal Pods requiring access
-to external networks. The VXLAN information is also https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured in this CR. The F5SPKEgress
+to external networks. The VXLAN information is also configured in this CR. The F5SPKEgress
 definition will use Source Network Address Translation (SNAT) referencing the pool, named
-`red-snat`, which was https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured in the previous step.
+`red-snat`, which was configured in the previous step.
 
 **ACTION:**
 Use the `egress.yaml` file to create the **F5SPKEgress** object:
@@ -141,6 +137,7 @@ Use the `egress.yaml` file to create the **F5SPKEgress** object:
 kubectl apply -f egress.yaml -n f5-bnk
 ```
 
+**It may take a few minutes for the egress routing to be configured. If this does not happen, delete and re-apply the egress CR to ensure BNK is correctly configured**
 
 <details>
 <summary>Expand: The contents of `egress.yaml`:</summary>    
@@ -159,7 +156,7 @@ spec:
     namespaces:
       - red
     # Routing default pod interface eth0.
-    # Assumes pod does not have additional interfaces https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured.
+    # Assumes pod does not have additional interfaces configured.
     appPodInterface: eth0
     vxlan:
       create: true
@@ -202,7 +199,7 @@ Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in
 ![BNK Egress UDP VxLAN packet](images/VXLAN-demo-UDF-packet.png)
 
 <details markdown=1>
-<summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ before vxlan is configured</summary>  
+<summary>Expand: TMM network before vxlan is configured</summary>  
 
 ```bash
 ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a 
@@ -224,7 +221,7 @@ net1.202@net1    DOWN
 </details>  
 
 <details markdown=1>
-<summary>Expand: TMM network https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ after vxlan is configured </summary>
+<summary>Expand: TMM network after vxlan is configured </summary>
 
 ```bash
 ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a 
@@ -248,7 +245,7 @@ vxlan100         UNKNOWN        10.0.0.2/17 fd00::2/113 fe80::2cf5:aff:fe00:2/64
 
 
 <details markdown=1>
-<summary>Expand: The node2 node network before vxlan is https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>   
+<summary>Expand: The node2 node network before vxlan is configured</summary>   
 
 ```bash
 root@node2:/etc/netplan# ip -br a
@@ -304,7 +301,7 @@ vxlan100         UNKNOWN        10.0.64.0/32 fd00::4000/128 fe80::2f5:aff:fe00:4
 
 
 <details markdown=1>
-<summary>Expand: TMM Virtual Servers after **F5SPKEgress** https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured</summary>  
+<summary>Expand: TMM Virtual Servers after **F5SPKEgress** configured</summary>  
 
 Now, there are two listeners. One for IPv4 and one for IPv6 (if configured)
 ```bash
@@ -342,7 +339,7 @@ root@node2:/# ip rule show
 ```
 
 Let's take a look at the four `32254` rules. The rules defined here are ignored from being
-processed by **f5-tmm**. Entries 1 and 2 entries are https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/ured from **BNKGatewayClass** in
+processed by **f5-tmm**. Entries 1 and 2 entries are configured from **BNKGatewayClass** in
 the `pseudoCNI` section via the `EXCLUDE_CIDR` environment variable. The fourth one is for the
 default CNI network. So these are okay because we expect them here.
 
@@ -389,7 +386,7 @@ kubectl -n red exec -it deployments/nginx-deployment -c nginx -- bash
 
 Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.30.0/24)
 ```bash
-curl 10.1.30.101
+curl -Ls 10.1.30.101
 ```
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
@@ -397,10 +394,10 @@ interface to see captures from all interfaces.
 
 On Jumphost go into the **debug** container:
 ```bash
-kubectl exec -it daemonsets/f5-tmm -c debug -- bash
+kubectl exec -it daemonsets/f5-tmm -c debug -n f5-bnk -- bash
 ```
 <details markdown=1>
-<summary>Example: vxlan100 interface showing</summary>  
+<summary>Example: vxlan100 interface</summary>  
 
 ```bash
 ip -br a

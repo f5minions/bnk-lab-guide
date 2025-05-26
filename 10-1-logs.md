@@ -56,7 +56,7 @@ ip rule show
 If you are looking for logs related to the Kubernetes API you might review the logs found in the **f5-cne-controller** POD.
 
 ```bash
-kubectl logs deployments/f5-cne-controller | less
+kubectl logs deployments/f5-cne-controller -n f5-bnk | less
 ```
 
 You can get a list of container names within a deployment or pod by using one of the lines below.
@@ -69,16 +69,16 @@ kubectl get f5-tmm-xxxx -o jsonpath='{.spec.containers[*].name}{"\n"}'
 kubectl get daemonsets.apps/<name> -o jsonpath='{.spec.template.spec.containers[*].name}{"\n"}' 
 ```
 
-If you felt unsure of which of the 6 PODs to query you might all the logs from all containers, you can do this using **--all-containers**.
+If you felt unsure of which of the pods to query you might all the logs from all containers, you can do this using **--all-containers**.
 
 ```bash
-kubectl logs deployments/f5-cne-controller --all-containers | less
+kubectl logs deployments/f5-cne-controller --all-containers -n f5-bnk | less
 ```
 
 When there are license issues one of the impacts is the inability to create VLANS.  You may want to review the f5-lic-helper in the f5-cne-controller POD for indications of any licensing issues.
 
 ```bash
-kubectl logs deployments/f5-cne-controller -c f5-lic-helper | less
+kubectl logs deployments/f5-cne-controller -c f5-lic-helper -n f5-bnk | less
 ```
 
 It is common to have issues with the networking and the **multus-shim**.  This is often manifest in
@@ -127,18 +127,18 @@ kubectl get events -A --sort-by=.lastTimestamp
 
 ### 10.1.3 Configuration files
 
-You may at times want to review or even edit the running configuration for the SPK instance. In this lab environment we have called the instance **bnkgatewayclass-sample**. This can be accomplished using kubectl edit or get.
+You may at times want to review or even edit the running configuration for the SPK instance. In this lab environment we have called the instance **my-bnkgatewayclass**. This can be accomplished using kubectl edit or get.
 
 You can edit the configuration using **kubectl edit**.
 
 ```bash
- kubectl edit bnkgatewayclasses.k8s.f5.com bnkgatewayclass-sample
+ kubectl edit bnkgatewayclasses.k8s.f5.com my-bnkgatewayclass -n f5-bnk
 ```
 
-Confirming the nvidia interfaces defined in the network attachment definitions can be helpful.
+Confirming the interfaces defined in the network attachment definitions can be helpful.
 
 ```bash
-kubectl get network-attachment-definitions.k8s.cni.cncf.io sf-external -o yaml
+kubectl get network-attachment-definitions.k8s.cni.cncf.io external -n f5-bnk -o yaml
 ```
 
 The order of the networks configured for TMM matters, it should be **external** and then **internal**.  You can view this configuration file directly using kubectl edit.
@@ -146,7 +146,7 @@ The order of the networks configured for TMM matters, it should be **external** 
 **NOTE:** You can only edit this if your **BNKGatewayClass** has `maintenanceMode` enabled.
 
 ```bash
-kubectl edit daemonset/f5-tmm
+kubectl edit daemonset/f5-tmm -n f5-bnk
 ```  
 
 #### Navigation

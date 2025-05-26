@@ -122,7 +122,7 @@ kind: BNKGatewayClass
 metadata:
   labels:
     app.kubernetes.io/name: f5-lifecycle-operator
-  name: bnkgatewayclass-sample
+  name: my-bnkgatewayclass
 spec:
   manifestVersion: "2.0.0-1.7.8-0.3.37"
   containerPlatform: Generic
@@ -153,7 +153,7 @@ spec:
     enabled: true
   # Core dump files
   coreCollection:
-    enabled: true
+    enabled: false
   # AFM: Disable
   firewallACL:
     enabled: false
@@ -212,7 +212,7 @@ NetworkAttachmentDefinitions in the cluster.
 After waiting a few minutes you should see BNK is now installed.
 
 ```bash
-ubuntu@jumphost:~/my-bnk$ kubectl get pods
+ubuntu@jumphost:~/my-bnk$ kubectl get pods -n f5-bnk
 NAME                                         READY   STATUS     RESTARTS        AGE
 f5-cne-controller-7d896cff88-tfqtm           3/3     Running    0               8h
 f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
@@ -253,11 +253,14 @@ kubectl create -f csrc.yaml
 state. BNK is pushing our CPU resources on our cluster so some can not start. This one here is
 related to **dssm** so it is okay for now in this lab.
 
+
+We also need to use the GatewayAPI gateway class to associate BNK with the GatewayAPI resources.
+
 ```bash
 kubectl apply -f gatewayclass.yaml -n f5-bnk
 ```
 
-**Wait for all containers to reach the running state before attempting to configure networking. This may take a few minutes.**
+**Wait for all containers (fexcept 5-node-labeler pods) to reach the running state before attempting to configure networking. This may take a few minutes.**
 
 ### 4.5 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
@@ -269,7 +272,7 @@ You can run the following command below to view interface details.
 kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 ```
 <details markdown=1>
-<summary>Example: TMM interfaces **before** **outside** and **inside** exist:</summary>
+<summary>Example: TMM interfaces **before** **internal-vlan** exists:</summary>
 
 ```bash
 ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
@@ -295,7 +298,7 @@ We will create additional vlans on the external interface as we add services to 
 
 It is helpful to name the VLANs xxxx-vlan to avoid confusing them with interfaces and network-attachments.
 
-**Note:** This will fail if the f5-tmm pod is not ready. Try again after f5-tmm is fully ready
+**Note:** VLAN deployment will fail if the f5-tmm pod is not ready. Try again after f5-tmm is fully ready
 
 <details markdown=1>
 <summary>Example error when f5-tmm pod not ready</summary>
@@ -374,7 +377,7 @@ This YAML file configures a VLAN named `internal-vlan`, associating it with inte
 </details>
 
 
-At this point, you should see the "external" and "internal" interfaces on the tmm  
+At this point, you should see the "internal" interface on the tmm  
 
 ```bash
 kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
@@ -384,7 +387,7 @@ kubectl exec daemonsets/f5-tmm -n f5-bnk -c debug -- ip -br a
 <summary>Example: tmm interfaces after SPKVlan</summary>  
 
 ```bash
-ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -- ip -br a
+ubuntu@jumphost:~/udf$ kubectl exec daemonsets/f5-tmm -c debug -n f5-bnk -- ip -br a
 . . .
 internal-vlan    UNKNOWN        10.1.20.202/24 fe80::10c1:cdff:feea:467b/64 fe80::a8bd:17ff:fed1:aa1c/64 
 ```

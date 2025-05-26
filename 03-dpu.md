@@ -15,13 +15,13 @@
 </details>
 
 ## 3.1 DPU Deployment
-In production deployments, the BNK dataplane (TMM pods) run on ARM cores on the Nvidia Bluefield-3 DPU cards. Each DPU card is configured as an separate Kubernetes Node and attached to the cluster. The DPU interfaces to the CPUs within the server over the PCIe bus
+In production deployments, the BNK dataplane (TMM pods) runs on ARM cores on the Nvidia Bluefield-3 DPU cards. Each DPU card is configured as an separate Kubernetes Node and attached to the cluster. The DPU interfaces to the CPUs within the server over the PCIe bus
 
 ### 3.1.1 Configure DPU connectivity
 
 In this lab, we will simulate the DPU cards by deploying additional Ubuntu instances. A GRE tunnel is configured to represent the PCIe bus.
 
-Run the following Bash script configures the required networking from the Jumphost. 
+Run the following Bash script to configure the required networking from the Jumphost. 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/deploy/030-deploy-dpu.sh
 ``` 
@@ -33,14 +33,14 @@ In Kubernetes, NetworkAttachmentDefinition is a Custom Resource Definition (CRD)
 
 In this demo we will attach two interfaces: **external** and **internal**.
 
-Here is the configuration for the external:
+Here is the configuration for the external interface:
 
 ```yaml
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition
 metadata:
   name: external
-  namespace: default
+  namespace: f5-bnk
 spec:
   config: |
     {

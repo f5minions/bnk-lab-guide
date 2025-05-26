@@ -288,7 +288,7 @@ This YAML defines a complete configuration for routing external TCP traffic to a
 
 </details>
 
-Have a look at the Virtual Server created by running a non-interactive shell in the debut utility to run tmctl:  
+Have a look at the Virtual Server created by running a non-interactive shell in the debug utility to run tmctl:  
 
 ```bash
 kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
@@ -315,13 +315,13 @@ red-my-l4route-tcp-gateway-172.16.201.100-nginx-vs
 | --------- | ---- |
 | Client1   | 10.1.30.101 |
 | Listener  | 172.16.201.100:80 |
-| outside   | 10.2.201.201  (self-IP) |
-| inside    | 10.1.20.201  (self-IP) |
+| red-vlan   | 10.2.201.201  (self-IP) |
+| internal-vlan    | 10.1.20.201  (self-IP) |
 | App pod   | 10.233.xxx.xxx  - *This will be unique in your lab* |
 
 To test this setup we can log into **Client** host in UDF and make some requests to the application.
 
-**Note:** the command below allows use to run the command on the Client direct from the Jumphost to avoid running multiple windows.
+**Note:** the command below runs the command on the Client direct from the Jumphost to avoid running multiple windows.
 
 
 ```bash
@@ -348,8 +348,8 @@ kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_serve
 ### Tcpdump TMM pod `debug` container
 
 In the tmm debug container:
-- a capture on the `external` will see client side of request
-- a capture on `internal` will see server-side
+- a capture on the `external` interface will see client side of request
+- a capture on `internal` interface will see server-side
 - a capture on 0.0 will see both
 
 ##### Generate traffic by making requests from **Client1**:
@@ -442,7 +442,7 @@ kubectl -n red scale deployment nginx-deployment --replicas 1
 ---  
 
 ### Watch f5-cne-controller logs during application scale
-In this section opem two sessions to **Jumphost**. One to follow the *f5-cne-controller** logs and the other to run kubectl commands in.  
+In this section, open two sessions to the **Jumphost**. One to follow the *f5-cne-controller** logs and the other to run kubectl commands. 
 
 In session one, watch the logs for the **f5-cne-controller** pod:
 
@@ -456,10 +456,10 @@ In session two, get the current pod IP for the red application so you can look f
 
 
 ```  
-kubectl -n red get po -o wide
+kubectl -n red get pods -o wide
 ```  
 
-Now scale the delployment by set `--replicas 0` to terminate the one pod in the application
+Now scale the deployment by setting `--replicas 0` to terminate the one pod in the application
 
 
 ```
@@ -481,7 +481,7 @@ The first message related to the IP of the removed pod is a error message:
 Scale up and see new logs:
 On **Jumphost** session Two:
 
-Keep the session one following the logs and in the other session scale the deployment to one:
+In one session follow the logs and in the other session scale the deployment to one:
 
 ```
 kubectl -n red scale deployment nginx-deployment --replicas 1
@@ -490,7 +490,7 @@ kubectl -n red scale deployment nginx-deployment --replicas 1
 Get the IP of the new pod:
 
 ```  
-kubectl -n red get po -o wide
+kubectl -n red get pods -o wide
 ```  
 
 Look a new related log entries:
@@ -525,6 +525,7 @@ The first message related to the IP of the removed pod is a error message, same 
 
 We can send a large amount of requests using [`ab`](https://httpd.apache.org/docs/2.4/programs/ab.html) on **Client**.
 
+
 ***Send a larger amount of requests:**
 ```bash
 ssh client sudo apt install apache2-utils
@@ -555,18 +556,6 @@ kubectl exec  daemonset/f5-tmm  -c debug -n f5-bnk -- tmctl -d blade virtual_ser
 ###  [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
   - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
 
-
-
-#### Site Navigation
-
-<!-- Next: [Use-case1-fixit Lab](../fixit.md)
- If fixit does not get done in time uncoment the Next that points to uc2-overview and remove current nav -->  
-
-Next: [Use-case2-Egress Overview](../../use-case2-egress.md)
-
-Previous: [Ingress Introduction/Overview](00-overview.md)
-
-Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](../...md)
 
 #
 #### Navigation

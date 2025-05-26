@@ -17,8 +17,7 @@
 
 ## 8.1 Configure eBGP
 
-#### <span style="color:red">WORK-IN-PROGRESS</span>
-> Peer BGP using both VLAN self-ips and add route-map to filter. The external-vlan can be removed.
+Deploy a new external VLAN which we will use for BGP peering.
 
 ```bash
 kubectl apply -f external-vlan.yaml -n f5-bnk
@@ -28,25 +27,15 @@ kubectl apply -f external-vlan.yaml -n f5-bnk
 kubectl apply -f zebos-conf.yaml 
 ```
 
+To view the router configuration, connect to the Access Router
+
 ```bash
 ssh vyos@access-router
 configure
-set protocols bgp system-as 64521
-set protocols bgp peer-group bnk-peer-group remote-as 64522
-set protocols bgp peer-group bnk-peer-group address-family ipv4-unicast 
-set protocols bgp peer-group bnk-peer-group update-source 10.1.10.5
-set protocols bgp peer-group bnk-peer-group bfd
-set protocols bgp neighbor 10.1.201.201 peer-group bnk-peer-group
-set protocols bgp neighbor 10.1.201.202 peer-group bnk-peer-group
-set protocols bgp neighbor 10.1.202.201 peer-group bnk-peer-group
-set protocols bgp neighbor 10.1.202.202 peer-group bnk-peer-group
-delete protocols static route 172.16.201.0/24
-delete protocols static route 172.16.202.0/24
-commit
-save
+show
 ```
 
-**IMPORTANT:** The Access Router is configured with Static Routes for testing. These will priority over Dynamic Routes, so should be removed if you want to verify the correct forwarding via dynamic routing. This is not necessary if you jusy want to verify that BNK is correctly advertising routes. 
+**IMPORTANT:** The Access Router is configured with Static Routes for testing. These will have priority over Dynamic Routes, so should be removed if you want to verify the correct forwarding via dynamic routing. This is not necessary if you jusy want to verify that BNK is correctly advertising routes. 
 
 ## 8.2 Testing
 

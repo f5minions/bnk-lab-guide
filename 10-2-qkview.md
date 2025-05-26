@@ -8,7 +8,7 @@ BIG-IP systems but it has been ported over to the Kubernetes based solutions tha
 The implementation is different and the feature set is not always lined up with the traditional
 implementation but it is still used to collect a snapshot of the target in question.
 
-The QKView API is on the **f4-spk-cwc** pod so we will be making API calls to this service when
+The QKView API is on the **f5-spk-cwc** pod so we will be making API calls to this service when
 we are working with QKView.
 
 ![QKView API](images/qkview.png)
@@ -45,19 +45,11 @@ This wil result in two things:
 Now, let's go ahead and bring up this BNK environment from the **Jumphost**. The remaining
 portions of this lab is completed on the the **Jumphost**.
 
-```bash
-cd /home/ubuntu/udf/uc-files/uc3-qkview/lab
-bash pre-setup.sh
-```
-
-**NOTE:** If an error with VLANs, Egress, or SNATPool occurs when running the script, wait about
-a minute and try again.
-
 Wait until BNK Pods are up and *Running*. And we can start the QKView process.
 
 1. We will be using certificates generated during the CWC steps where you ran the `gen_cert.sh` script.
 This was already completed in your UDF environment so we do not need to redo this.
-In this lab, we've moved the certificates of interest to `/home/ubuntu/udf/cwc_api/`. If you need
+In this lab, we've moved the certificates of interest to `/home/ubuntu/udf-cne/bnk-2.0.0-ga/`. If you need
 to get them for your own system, navigate to the directory where you ran that script.
 The certificates required are:
     * Client Certificate: api-server-secrets/ssl/client/certs/client_certificate.pem
@@ -75,9 +67,9 @@ The certificates required are:
 
     ```bash
     curl \
-      --cert /home/ubuntu/udf/cwc_api/client_certificate.pem \
-      --key /home/ubuntu/udf/cwc_api/client_key.pem \
-      --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem \
+      --cert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem \
+      --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem \
+      --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem \
       -H "Authorization: Bearer $ADMIN_TOKEN" \
       https://f5-spk-cwc.f5-utils:30881/status | jq
     ```
@@ -88,8 +80,8 @@ The certificates required are:
     <details markdown=1><summary>Example output</summary>
 
     ```bash
-    ubuntu@jumphost:~/udf/cwc_api$ curl --cert /home/ubuntu/udf/cwc_api/client_certificate.pem \
-      --key /home/ubuntu/udf/cwc_api/client_key.pem  --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem \
+    ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ curl --cert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem \
+      --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem  --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem \
       -H "Authorization: Bearer $ADMIN_TOKEN"  https://f5-spk-cwc.f5-utils:30881/status | jq
     {
       "Status": {
@@ -121,9 +113,9 @@ The certificates required are:
 1. Now lets go ahead and create a QKView via the API.
     ```bash
     curl \
-      --cert /home/ubuntu/udf/cwc_api/client_certificate.pem \
-      --key /home/ubuntu/udf/cwc_api/client_key.pem \
-      --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem \
+      --cert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem \
+      --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem \
+      --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem \
       -H "Authorization: Bearer $ADMIN_TOKEN" \
       -X POST \
       https://f5-spk-cwc.f5-utils:30881/v1/qkview
@@ -131,7 +123,7 @@ The certificates required are:
 
     Your output should look like the following:
     ```bash
-    ubuntu@jumphost:~/udf/cwc_api$ curl --cert  /home/ubuntu/udf/cwc_api/client_certificate.pem --key /home/ubuntu/udf/cwc_api/client_key.pem  --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem -H "Authorization: Bearer $ADMIN_TOKEN" -X POST https://f5-spk-cwc.f5-utils:30881/v1/qkview
+    ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ curl --cert  /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem  --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem -H "Authorization: Bearer $ADMIN_TOKEN" -X POST https://f5-spk-cwc.f5-utils:30881/v1/qkview
     {"id":"b011c5e2-c911-4d90-b487-63cb98e69b38", "filename":"b011c5e2-c911-4d90-b487-63cb98e69b38"}
     ```
 
@@ -146,9 +138,9 @@ collecting the **qkview**, you will see those messages in the response.
 
     ```bash
     curl \
-      --cert /home/ubuntu/udf/cwc_api/client_certificate.pem \
-      --key /home/ubuntu/udf/cwc_api/client_key.pem \
-      --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem \
+      --cert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem \
+      --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem \
+      --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem \
       -H "Authorization: Bearer $ADMIN_TOKEN" \
       https://f5-spk-cwc.f5-utils:30881/v1/qkview/${qkview_id}/status | jq
     ```
@@ -267,9 +259,9 @@ collecting the **qkview**, you will see those messages in the response.
 
     ```bash
     curl \
-      --cert /home/ubuntu/udf/cwc_api/client_certificate.pem \
-      --key /home/ubuntu/udf/cwc_api/client_key.pem \
-      --cacert /home/ubuntu/udf/cwc_api/ca_certificate.pem \
+      --cert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem \
+      --key /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem \
+      --cacert /home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem \
       -H "Authorization: Bearer $ADMIN_TOKEN" \
       https://f5-spk-cwc.f5-utils:30881/v1/qkview/${qkview_id}/download \
       --output qkview.tgz

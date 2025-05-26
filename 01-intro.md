@@ -62,13 +62,7 @@ Follow the link above, deploy, and then start this Blueprint. Starting the lab c
 ### 1.2.2 UDF Environment
 ![lab diagram](images/lab-diagram.png)
 
-<details markdown=1>
-<summary>Expand: Access VMs in UDF via SSH from your local computer:</summary>
 
-In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
->***Note:*** You have to add your public key to your UDF profile to SSH into UDF
->For instructions on SSH from localhost to host in UDF see:  [UDF Accessing a component via SSH](https://help.udf.f5.com/en/articles/3347769-accessing-a-component-via-ssh)
-</details>
 
 <details markdown=1>
 <summary>Expand: Error:You don't have deployment resources available...</summary>
@@ -94,9 +88,18 @@ If you encounter an error saying, **"You don't have deployment resources availab
 - If users haven't signed in ahead of time and need more resources, they can click on this chat bubble to request them.
 </details>
 
-</details>
 
 #### 1.2.2.1 Preinstalled components
+
+The lab includes a pre-build Kubernetes cluster.
+
+Check this cluster is working correctly before proceeding.
+
+```bash
+kubectl get nodes
+```
+
+**If any nodes are 'Not Ready' refer to section 2.1.1 before preceeding**
 
 <details markdown="1">
 <summary>Expand: Expand to see the components of the lab that have bee pre-configured.</summary>
@@ -138,6 +141,14 @@ https://ctf.secure-demo.net
    [EMEA UDF BNK lab](https://udf.f5.com/b/3f0450b2-509d-4844-820b-72222208ea35)
 
 <details markdown=1>
+<summary>Expand: Access VMs in UDF via SSH from your local computer:</summary>
+
+In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
+>***Note:*** You have to add your public key to your UDF profile to SSH into UDF
+>For instructions on SSH from localhost to host in UDF see:  [UDF Accessing a component via SSH](https://help.udf.f5.com/en/articles/3347769-accessing-a-component-via-ssh)
+</details>
+
+<details markdown=1>
 <summary>Expand: Configure SSH-key auth to hosts in UDF</summary>
 
  Add your workstation's SSH public key to UDF if not already done:
@@ -171,11 +182,12 @@ bash ~/udf-cne/reclone-repo.sh
 
 These labs includes details on configuring the Kubernetes environment to enable BNK to be deployed. If you just want to jump straight to deploying BNK, run the following script to configure the environment. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
 
+
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 ```
 
-**When this script has completed, jump directly to [BNK deployment](04-bnk.md) (section 4)**
+**If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
 
 The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
 

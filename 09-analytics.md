@@ -57,14 +57,6 @@ Generate traffic from the client ingressing the cluster to your red (http://red.
 
 See if you can use kubectl exec to generate traffic from the ‘red’ and ‘blue’ pods to your egressing towards the client (http://10.2.30.101) web services. Observe their traffic visualizations.
 
-In our lab we demonstrated a few things:
-
-Kubernetes cluster concepts and details which make BIG-IP Next for Kubernetes valuable
-
-How BIG-IP Next for Kubernetes is installed and works with the infrastructure and services
-
-How Kubernetes workloads deployed in Kubernetes namespace tenants get BIG-IP Next for Kubernetes application delivery and security for both ingress and egress traffic.
-
 #
 #### Navigation
 Next: 10. [Troubleshooting](10-troubleshooting.md)  
