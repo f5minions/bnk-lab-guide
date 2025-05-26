@@ -342,6 +342,6 @@ view the logs.
 [QKView API](https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html)  
 
 #### Navigation
-Up: 10. [Troubleshooting](../09-troubleshooting.md)  
+Up: 10. [Troubleshooting](../10-troubleshooting.md)  
 Lab Guide [Table of Contents](00-overview.md)
 
