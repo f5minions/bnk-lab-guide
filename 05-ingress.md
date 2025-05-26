@@ -341,7 +341,7 @@ We can use this **tmctl** non-interactive command to exec into the debug utility
 
 
 ```bash
-kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
+for pod in $(kubectl get pods -l app=f5-tmm -n f5-bnk -o jsonpath='{.items[*].metadata.name}'); do   echo "===== $pod =====";   kubectl exec $pod -n f5-bnk -c debug -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160; done
 ```
 
 
