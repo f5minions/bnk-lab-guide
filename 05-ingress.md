@@ -61,21 +61,21 @@ metadata:
   name: nginx-deployment
   namespace: red
   labels:
-    app: nginx-tcp
+    app: nginx
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: nginx-tcp
+      app: nginx
   template:
     metadata:
       labels:
-        app: nginx-tcp
+        app: nginx
     spec:
       nodeSelector:
         kubernetes.io/hostname: node2
       containers:
-      - name: nginx-tcp
+      - name: nginx
         image: nginx:latest
         ports:
         - containerPort: 80
@@ -99,7 +99,7 @@ spec:
   - port: 80
     targetPort: 80
   selector:
-    app: nginx-tcp
+    app: nginx
 ```
 
 </details>
@@ -145,7 +145,7 @@ metadata:
 spec:
   addresses:
   - type: "IPAddress"
-    value: 10.1.10.101
+    value: 172.16.201.100
   gatewayClassName: f5-gateway-class
   listeners:
   - name: nginx
@@ -190,7 +190,7 @@ In this lab, we manually specify specify the external IP used by the Gateway. It
 |                    | `description`              | "F5 BIG-IP Kubernetes Gateway": Clarifies its role or purpose.                 |
 | **Gateway**        | `name`                     | `my-l4route-tcp-gateway`: Name of the Gateway instance.                        |
 |                    | `namespace`                | `red`: The namespace for the Gateway.                                          |
-|                    | `addresses`                | `10.1.10.101`: IP address used for the gateway traffic endpoint.               |
+|                    | `addresses`                | `172.16.201.100`: IP address used for the gateway traffic endpoint.               |
 |                    | `gatewayClassName`         | `f5-gateway-class`: Links the Gateway to the specified GatewayClass.           |
 |                    | `listeners`                | Listens on `TCP`, port `80`, and allows route types of `L4Route`.              |
 | **L4Route**        | `name`                     | `l4-tcp-app`: Name of the L4Route resource.                                    |
@@ -250,7 +250,7 @@ spec:
 - **Fields**:
   - `name`: `my-l4route-tcp-gateway`: Identifies the Gateway.
   - `namespace`: `red`: Ensures the resource is in the appropriate namespace.
-  - `addresses`: Assigns the external IP `10.1.10.101` for client connections.
+  - `addresses`: Assigns the external IP `172.16.201.100` for client connections.
   - `gatewayClassName`: Links the Gateway to the `f5-gateway-class`.
   - `listeners`: Listens for `TCP` traffic on port `80` with the name `nginx` and allows routing of `L4Route` objects.
 
