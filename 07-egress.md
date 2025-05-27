@@ -141,11 +141,6 @@ Use the `egress.yaml` file to create the **F5SPKEgress** object:
 kubectl apply -f egress.yaml -n f5-bnk
 ```
 
-also, in order to reach the client via the router a static route will be added via k8s CRDs.
-```
-kubectl apply -f client-route.yaml -n f5-bnk
-```
-
 
 <details>
 <summary>Expand: The contents of `egress.yaml`:</summary>    
