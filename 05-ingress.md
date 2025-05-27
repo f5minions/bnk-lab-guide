@@ -114,7 +114,7 @@ Creating a Gateway and L4Route in the red namespace will trigger the creation of
 See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:  
  
 ```bash
-kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name
+for pod in $(kubectl get pods -l app=f5-tmm -n f5-bnk -o jsonpath='{.items[*].metadata.name}'); do   echo "===== $pod =====";   kubectl exec $pod -n f5-bnk -c debug -- tmctl -d blade virtual_server_stat -s name; done
 ```
 
 Deploy the External VLAN and the Gateway:
@@ -325,7 +325,12 @@ To test this setup we can log into **Client** host in UDF and make some requests
 
 
 ```bash
-ssh client curl -Ls red.demo.net 
+ssh client curl -Ls red.demo.net
+```
+
+to get the flag
+```bash
+ssh client curl -Ls red.demo.net/flag
 ```
 
 ![CTF challenge](images/ctf.png)
@@ -341,7 +346,7 @@ We can use this **tmctl** non-interactive command to exec into the debug utility
 
 
 ```bash
-kubectl exec daemonset/f5-tmm -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160
+for pod in $(kubectl get pods -l app=f5-tmm -n f5-bnk -o jsonpath='{.items[*].metadata.name}'); do   echo "===== $pod =====";   kubectl exec $pod -n f5-bnk -c debug -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns -w 160; done
 ```
 
 
