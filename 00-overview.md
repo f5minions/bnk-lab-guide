@@ -16,6 +16,12 @@
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
     - **Great docs!** This is the best place to get official details about BNK.
 
+## Acknowlegements
+The content for much of this lab and this guide is an evolution of several previous F5 UDF labs:
+
+* AppWorld 2025 BNK v2.0.0 LA lab maintained by John Gruber/Chad Wise
+* SDE UDF Titan lab-base maintained by Tim Thomas
+
 ## BIG-IP Next for Kubernetes, v2.0.0 GA 
 
 BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code-bases: SPK, CNF, and BNK. They plan to merge into one common code-base known as BIG-IP Next for Kubernetes (BNK). The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
