@@ -21,6 +21,7 @@ kubectl create ns f5-analytics
 kubectl apply -f otel-certs.yaml -n f5-bnk
 kubectl apply -f prometheus.yaml -n f5-analytics
 kubectl apply -f grafana.yaml -n f5-analytics 
+kubectl apply -f grafana-dashboard.yaml -n f5-analytics
 ```
 
 ## 9.2 Explore BIG-IP Next telemetry through Prometheus and Grafana
@@ -49,7 +50,7 @@ The default credentials are:
 
 You will be prompted to change the password. Go ahead and do that or Skip it.
 
-Create a new dashboard and view the BNK metrics that can be added.
+View the F5 BNK dashboard and view the BNK metrics that can be observed.
 
 You’ve already seen the commands to generate traffic which ingresses and egress Red and Blue tenants.
 
