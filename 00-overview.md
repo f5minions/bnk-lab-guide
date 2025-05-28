@@ -17,10 +17,10 @@
     - **Great docs!** This is the best place to get official details about BNK.
 
 ## Acknowlegements
-The content for much of this lab and this guide is an evolution of several previous F5 UDF labs:
+The content for much of this lab and this guide has been adapted from several previous F5 UDF labs:
 
-* AppWorld 2025 BNK v2.0.0 LA lab maintained by John Gruber/Chad Wise
-* SDE UDF Titan lab-base maintained by Tim Thomas
+* [AppWorld 2025 BNK v2.0.0 LA lab] (https://udf.f5.com/b/8e3c029b-104a-42cf-8ed4-0a0e4dcc41e2#documentation) maintained by John Gruber/Chad Wise
+* [SDE UDF Titan lab-base] (https://udf.f5.com/b/a3b09330-04c3-4799-9fb4-5dd7d6ee65a5#documentation) maintained by Tim Thomas
 
 ## BIG-IP Next for Kubernetes, v2.0.0 GA 
 
