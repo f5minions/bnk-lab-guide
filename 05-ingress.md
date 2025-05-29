@@ -52,7 +52,9 @@ The **red app** Deployment creates pods with an nginx container providing a webs
 
 
 <details markdown=1>
-<summary>Expand: Application YAML definition</summary>
+<summary>Expand: Example Application YAML definition</summary>
+
+**Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**
 
 ```yaml
 apiVersion: apps/v1
@@ -126,6 +128,8 @@ kubectl apply -f red-app-gateway.yaml
 
 <details markdown=1>
 <summary>Expand: red-app-gateway.yaml</summary>
+
+**Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -202,6 +206,9 @@ In this lab, we manually specify specify the external IP used by the Gateway. It
 
 <details markdown=1>
 <summary>Expand: More red-app-gateway.yaml details</summary>
+
+**Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**
+
 ### Detailed Breakdown
 
 #### 1. **GatewayClass**
