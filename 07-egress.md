@@ -3,8 +3,8 @@
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
-2. Kubernetes https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration<br>
-3. DPU https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration<br>
+2. Kubernetes Configuration<br>
+3. DPU Configuration<br>
 4. BNK deployment<br>
 5. L4 Ingress<br>
 6. HTTP Ingress<br>
@@ -92,6 +92,8 @@ kubectl apply -f red-snat.yaml -n f5-bnk
 <details markdown=1>
 <summary>Expand: The contents of `red-snat.yaml`:</summary>  
 
+**Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**
+
 ```yaml
 ---
 apiVersion: "k8s.f5net.com/v1"
@@ -141,6 +143,8 @@ kubectl apply -f egress.yaml -n f5-bnk
 
 <details>
 <summary>Expand: The contents of `egress.yaml`:</summary>    
+
+**Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**
 
 ```yaml
 ---
