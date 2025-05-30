@@ -103,10 +103,10 @@ metadata:
 spec:
   name: "red-snat"
   addressList:
-    - - 10.1.201.211
-      - 10.1.201.222
-    - - 10.1.201.223
-      - 10.1.201.224
+    - - 172.16.201.211
+      - 172.16.201.222
+    - - 172.16.201.223
+      - 172.16.201.224
 ```
 
 Note that in the default deployment, multiple address **lists** are required to support multiple TMMs.
