@@ -39,7 +39,7 @@ Here is the configuration for the external interface:
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition
 metadata:
-  name: external
+  name: external-net
   namespace: f5-bnk
 spec:
   config: |
@@ -63,7 +63,7 @@ Here is an explanation of the spec section above:
 |------------------------|-----------------------------------------------------------------------------------------------------|
 | `apiVersion`          | Specifies the API version for the definition. In this case, it is `k8s.cni.cncf.io/v1`.             |
 | `kind`                | Defines the type of resource. Here, it is `NetworkAttachmentDefinition`.                             |
-| `metadata.name`       | The name of the network attachment definition. Here, it is `external`.                               |
+| `metadata.name`       | The name of the network attachment definition. Here, it is `external-net`.                               |
 | `metadata.namespace`  | The namespace where the resource is deployed. This is set to `default`.                              |
 | `spec.config`         | The network configuration specified in JSON format.                                                 |
 | **`config` Object**   | **Description of Configuration Fields:**                                                            |
