@@ -481,7 +481,7 @@ traceroute to 10.1.30.101 (10.1.30.101), 30 hops max, 46 byte packets
 #### Appendix A: File reference:
 - [egress.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/egress.yaml)
 - [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
-- [snatpool.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/snatpool.yaml)
+- [red-snat.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-snat.yaml)
 - [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml)
 
 
