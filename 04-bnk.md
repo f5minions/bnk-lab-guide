@@ -141,8 +141,8 @@ spec:
     - name: far-secret
     imagePullPolicy: Always
   networkAttachments:
-  - external
-  - internal
+  - external-net
+  - internal-net
 
   # Features
   # CSRC Egress
