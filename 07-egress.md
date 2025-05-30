@@ -86,6 +86,7 @@ SNAT addresses for each **f5-tmm** pod.
 
 ```bash
 kubectl apply -f red-snat.yaml -n f5-bnk
+kubectl apply -f client-route.yaml -n f5-bnk
 ```
 
 
