@@ -416,6 +416,7 @@ an issue with licensing.
 An alias is configured on the Jumphost to make an API call to the CWC to check the licence server.
 
 ```bash
+bash # restart shell if alias not set
 cwc-status
 ```
 
