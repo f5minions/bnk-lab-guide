@@ -23,7 +23,7 @@ In this lab, we will simulate the DPU cards by deploying additional Ubuntu insta
 
 Run the following Bash script to configure the required networking from the Jumphost. 
 ```bash
-bash ~/udf-cne/bnk-2.0.0-ga/deploy/030-deploy-dpu.sh
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu.sh
 ``` 
 
 
