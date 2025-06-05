@@ -191,18 +191,18 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 
 The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
 
-<details markdown=1><summary>021-deploy-jumphost-conf.sh</summary>
+<details markdown=1><summary>011-deploy-jumphost-conf.sh</summary>
 - pulls secrets (f5 repo key, JWT token, TLS certs) from a private GitLab repo, using the JumpHost SSH key for Authentication. These secrets must be created if using these configurations outside of UDF.
 - adds some aliases to the Jumphost. These are not required for the lab but may be useful when using this UDF deployment for additional testing.
 
 </details>
 
-<details markdown=1><summary>022-deploy-client-conf.sh</summary>
+<details markdown=1><summary>012-deploy-client-conf.sh</summary>
 - Configures Networking on Client instance
 
 </details>
 
-<details markdown=1><summary>023-deploy-router-conf.sh</summary>
+<details markdown=1><summary>013-deploy-router-conf.sh</summary>
 * Configures static routes on the Access Router<br>
 * Traffic foe the "red" namespace (i.e. 172.16.201.0/24) will use self-ip 10.2.201.201 as the next-hop. Typically, this is the TMM in "DPU 1" (i.e. Node 4)<br>
 * Traffic foe the "blue" namespace (i.e. 172.16.202.0/24) will use self-ip 10.2.202.202 as the next-hop. Typically, this is the TMM in "DPU 5" (i.e. Node 5)<br>
@@ -212,7 +212,7 @@ The above script calls multiple bash scripts, shown below. See the links below i
 
 </details>
 
-<details markdown=1><summary>024-deploy-host-conf.sh</summary>
+<details markdown=1><summary>014-deploy-host-conf.sh</summary>
 - Configures NFS (Network File System) on Node 1 to be used for storage by BNK.
 
 </details>
