@@ -27,7 +27,7 @@ kubectl apply -f grafana-dashboard.yaml -n f5-analytics
 ## 9.2 Explore BIG-IP Next telemetry through Prometheus and Grafana
 
 **The Grafana UI is exposed on Port 32000 on Node1 (Control Plane)**  
-**The Prometheus UI is exposed on Port 3000 on Node1 (Control Plane)**
+**The Prometheus UI is exposed on Port 30000 on Node1 (Control Plane)**
 
 It may be necessary to create Access Methods in UDF:
 
