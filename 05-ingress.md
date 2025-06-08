@@ -38,7 +38,8 @@ kubectl create ns red
 Use the red-app.yaml to deploy the application into the red ns.
 
 ```bash
-kubectl create -f red-app.yaml
+kubectl apply -f test-app.yaml -n red
+kubectl apply -f red-app-conf.yaml
 ```
 
 The **red app** Deployment creates pods with an nginx container providing a website.
@@ -406,8 +407,6 @@ tcpdump -s0 -ni internal port 80
 
 Interested inseeing a capture with hostname resolution enabled in tcpdump? You can see the K8s dns names.
 This is the same server-side as above but without the `-n` option.
-
-**Try it:**  
 
 ```bash
 tcpdump -s0 -i  0.0 port 80
