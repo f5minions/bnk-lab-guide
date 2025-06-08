@@ -22,8 +22,11 @@
 First, we will create two applications. We will then use BNK to send traffic to the correct app.
 ```bash
 kubectl create ns blue
-kubectl apply -f blue-app.yaml 
-kubectl apply -f blue-app2.yaml
+kubectl apply -f test-app.yaml -n blue
+kubectl apply -f blue-app-conf.yaml
+
+kubectl apply -f test-app2.yaml -n blue
+kubectl apply -f blue-app2-conf.yaml
 ```
 
 Then create a vlan and a gateway in order to expose the apps externally through BNK:
