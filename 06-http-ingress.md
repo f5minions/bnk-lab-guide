@@ -41,11 +41,11 @@ kubectl apply -f blue-app-http-gateway.yaml
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
 
 ```bash
-ssh client curl -Lskm1 http://blue.demo.net
-ssh client curl -Lskm1 http://blue2.demo.net
+ssh client curl http://blue.demo.net
+ssh client curl http://blue2.demo.net
 
-ssh client curl -Lskm1 http://blue.demo.net/flag
-ssh client curl -Lskm1 http://blue2.demo.net/flag
+ssh client curl http://blue.demo.net/flag
+ssh client curl http://blue2.demo.net/flag
 ```
 
 ![CTF challenge](images/ctf.png)
@@ -82,11 +82,11 @@ Test the HTTP ingress. From the Jumphost, use the following commands to run test
 
 
 ```bash
-ssh client curl -Lskm1 https://blue.secure-demo.net
-ssh client curl -Lskm1 https://red.secure-demo.net
+ssh client curl https://blue.secure-demo.net
+ssh client curl https://red.secure-demo.net
 
-ssh client curl -Lskm1 https://blue.secure-demo.net/flag
-ssh client curl -Lskm1 https://red.secure-demo.net/flag
+ssh client curl https://blue.secure-demo.net/flag
+ssh client curl https://red.secure-demo.net/flag
 ```
 ![CTF challenge](images/ctf.png)
 
