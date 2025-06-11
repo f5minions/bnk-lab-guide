@@ -244,7 +244,7 @@ The CSRC pods (known as the
 **pseudoCNI**) are responsible for creating the proper VXLAN routes on the node of our application deployment. Create a **CSRC** CR, which then will deploy the **f5-spk-csrc** Daemonset.
 
 ```bash
-kubectl create -f csrc.yaml
+kubectl apply -f csrc.yaml -n f5-utils
 ```
 
 **NOTE:** The **f5-node-labeler** DaemonSet is stuck in the `Init` state. This is expected because BNK is running on a VM environment rather than on actual DPU hardware. BNK will remain functional throughout this lab.
