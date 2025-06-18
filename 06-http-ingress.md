@@ -85,7 +85,6 @@ Test the HTTP ingress. From the Jumphost, use the following commands to run test
 ssh client curl https://blue.secure-demo.net
 ssh client curl https://red.secure-demo.net
 
-ssh client curl https://blue.secure-demo.net/flag
 ssh client curl https://red.secure-demo.net/flag
 ```
 ![CTF challenge](images/ctf.png)
