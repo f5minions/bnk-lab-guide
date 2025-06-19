@@ -91,7 +91,7 @@ kubectl patch storageclass nfs -p '{"metadata": {"annotations":{"storageclass.ku
 We will use an open source Certificate Manager for issuing and rotating the certificates used to secure the gRPC communication between the pods.
 
 ```bash
-cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
+cat ~/secrets/cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
 
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.17.0/cert-manager.yaml
 helm pull oci://repo.f5.com/utils/f5-cert-gen --version 0.9.1
