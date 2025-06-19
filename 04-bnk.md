@@ -83,7 +83,7 @@ kubectl apply -f gatewayclass.yaml -n f5-bnk
 <summary>Expand: Before deploying BNK, you should see the following in the `default` and `f5-utils` namespaces</summary>
 
 ```bash
-ubuntu@jumphost:~/my-bnk$ kubectl get pods
+ubuntu@jumphost:~/my-bnk$ kubectl get pods -n f5-bnk
 NAME                                         READY   STATUS     RESTARTS        AGE
 f5-ipam-operator-78d9c9d664-zsmgg            1/1     Running    1 (3h48m ago)   8h
 flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
