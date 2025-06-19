@@ -36,7 +36,7 @@ From the Jumphost, run the following commands:
 bash create-far-secret-repo.sh
 kubectl apply -f far-secret.yaml -n f5-bnk
 kubectl apply -f far-secret.yaml -n f5-utils
-cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
+cat secrets/cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
 
 helm upgrade --install f5-spk-crds-common oci://repo.f5.com/charts/f5-spk-crds-common --version 8.7.4 -f crd-values.yaml
 
