@@ -173,7 +173,7 @@ spec:
 
 
 <details markdown=1>
-<summary>Expand: Details of the **spec** section in the egerss.yaml:</summary>  
+<summary>Expand: Details of the **spec** section in the egress.yaml:</summary>  
 
 
 | **Field**             | **Description**                                                                                     | **Example Value**       |
