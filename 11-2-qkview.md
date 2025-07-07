@@ -1,4 +1,4 @@
-# 10.2 QKview
+# 11.2 QKview
 
 We will cover how to enable QKView functionality, generate a QKview request, collect the output and
 delete the QKView tarball from the kubernetes storage when done.
@@ -17,7 +17,7 @@ we are working with QKView.
 * The endpoint **f5-spk-cwc.f5-utils** is used.
   - An entry is added to `/etc/hosts` so that endpoint resolves to one of the k8s nodes.
 
-## 10.2.1 Request a QKView
+## 11.2.1 Request a QKView
 
 We can collect QKView by using the API. We will be using `curl` in the example here.
 
@@ -281,7 +281,7 @@ collecting the **qkview**, you will see those messages in the response.
     ls qkview/manifest.json                             # The BNK manifest used for deployment
     ```
 
-### 10.1.3 Getting BNK Logs
+### 11.1.3 Getting BNK Logs
 
 Logs from BNK Pods will be located in the toda-fluentd subpackage. We will now untar this subpackage
 to find those logs.
@@ -342,6 +342,6 @@ view the logs.
 [QKView API](https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html)  
 
 #### Navigation
-Up: 10. [Troubleshooting](../10-troubleshooting.md)  
+Up: 10. [Troubleshooting](../11-troubleshooting.md)  
 Lab Guide [Table of Contents](00-overview.md)
 
