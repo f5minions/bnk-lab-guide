@@ -78,6 +78,25 @@ Configure the HTTPS Gateway:
 kubectl apply -f blue-app-https-gateway.yaml
 ```
 
+Note thay for the HTTPS Gateway, we do not define the IP Address in the Gateway CR. Instead, the IP is allocated by the F5 IPAM, using F5BnkGateway. The configuration
+used is shown below. Note, for this lab, we only define one possible IP to simplify testing.
+
+```bash
+apiVersion: k8s.f5net.com/v1
+kind: F5BnkGateway
+metadata:
+  name: my-https-bnkgateway
+  namespace: f5-bnk # this must be IPAM namespace
+spec:
+  ingressConfig:
+    defaultListenerNetworks:
+    - name: default_ipv4
+      ipv4BaseCidr: 172.16.202.0/24
+      startAddress: 172.16.202.101
+      endAddress: 172.16.202.101
+```
+
+
 ### 6.2.2 Test HTTPS Ingress
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
