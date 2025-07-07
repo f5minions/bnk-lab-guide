@@ -29,3 +29,10 @@ kubectl apply -f irule.yaml -n f5-bnk # applied to the gateway namespace
 # test the service with iRule
 ssh client curl blue.demo.net
 ```
+
+
+## Appendix:
+### Reference to YAML files used in this section
+
+- [irule.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/irule.yaml)
+
