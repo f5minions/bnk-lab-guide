@@ -34,7 +34,7 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu-conf.sh
 
 In Kubernetes, NetworkAttachmentDefinition is a Custom Resource Definition (CRD) that is used primarily in the Multus CNI (Container Network Interface) plugin framework to define and manage additional network configurations for pods. It allows containers to have multiple network interfaces, beyond the default network interface provided by Kubernetes.
 
-In this demo we will attach two interfaces: **external** and **internal**.
+In this demo we will attach two interfaces: **external-net** and **internal-net**.
 
 Here is the configuration for the external interface:
 
