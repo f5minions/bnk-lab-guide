@@ -16,12 +16,31 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
+## 9.1 UDF Capacity Work-around
+
+The firwall function deploy a Rules BLOB container within each TMM pod. For testing purposes, we will reduce the size of this container in order for it to run
+within the UDF environment. To do this, we need to switch to Maintenance Mode to avoid FLO automatically reverting this change. **This step is not typically required outside of UDF**.
+
+```bash
+# enter maintenance mode
+kubectl patch bnkgatewayclass.k8s.f5.com my-bnkgatewayclass -n f5-bnk --type=merge -p '{"spec": {"advanced": {"maintenanceMode": {"enabled": true}}}}' 2>&1> /dev/null
+
+# Change blobd from 4G to 500M
+BLOBD_MEMORY_REQUEST="500Mi"
+blobd_c=$(kubectl get daemonset f5-tmm -n f5-bnk -o json 2> /dev/null | jq '.spec.template.spec.containers | map(.name) | index("blobd")')
+blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.template.spec.containers[${blobd_c}].resources.requests.memory" | tr -d '"')"  
+kubectl patch daemonset f5-tmm -n f5-bnk --type=json -p "[{\"op\": \"replace\",\"path\": \"/spec/template/spec/containers/${blobd_c}/resources/requests/memory\",\"value\": \"${BLOBD_MEMORY_REQUEST}\"}]" 2>&1> /dev/null
+```
+
 ## 9.1 Deploy Firewall
 
-First, update the BNK GatewayClass to include Firewall functionality:
+Update the BNK GatewayClass to include Firewall functionality:
 ```bash
 kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
 ```
+
+Because we changed the BNK GatwayClass, it is necssary to update all TMM pods. BNK manages this as a rolling upgrade. View 
+the new TMMs being creates with kubectl get pods -n f5-bnk. Notes that the number of containers within the TMM pods increases.
 
 ### 9.1.2 Test Firewall Policy
 
@@ -42,19 +61,6 @@ Repeat the tests:
 ```bash
 ssh client curl --interface 10.1.30.101 http://red.demo.net
 ssh client curl --interface 10.2.30.101 http://red.demo.net
-```
-
-**NOTE**
-It may be necessary to increase the memory on the Host devices to support the increased requirements for TMM.
-
-Alternatively, enter 'maintenance mode' and reduce the memory required:
-
-```bash
-BLOBD_MEMORY_REQUEST="500Mi"
-blobd_c=$(kubectl get daemonset f5-tmm -n f5-bnk -o json 2> /dev/null | jq '.spec.template.spec.containers | map(.name) | index("blobd")')
-blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.template.spec.containers[${blobd_c}].resources.requests.memory" | tr -d '"')"  
-kubectl patch bnkgatewayclass.k8s.f5.com my-bnkgatewayclass -n f5-bnk --type=merge -p '{"spec": {"advanced": {"maintenanceMode": {"enabled": true}}}}' 2>&1> /dev/null
-kubectl patch daemonset f5-tmm -n f5-bnk --type=json -p "[{\"op\": \"replace\",\"path\": \"/spec/template/spec/containers/${blobd_c}/resources/requests/memory\",\"value\": \"${BLOBD_MEMORY_REQUEST}\"}]" 2>&1> /dev/null
 ```
 
 
