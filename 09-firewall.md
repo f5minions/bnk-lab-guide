@@ -25,7 +25,7 @@ within the UDF environment. To do this, we need to switch to Maintenance Mode to
 # enter maintenance mode
 kubectl patch bnkgatewayclass.k8s.f5.com my-bnkgatewayclass -n f5-bnk --type=merge -p '{"spec": {"advanced": {"maintenanceMode": {"enabled": true}}}}' 2>&1> /dev/null
 
-# Change blobd from 4G to 500M
+# Change blobd container to 500M
 BLOBD_MEMORY_REQUEST="500Mi"
 blobd_c=$(kubectl get daemonset f5-tmm -n f5-bnk -o json 2> /dev/null | jq '.spec.template.spec.containers | map(.name) | index("blobd")')
 blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.template.spec.containers[${blobd_c}].resources.requests.memory" | tr -d '"')"  
