@@ -1,0 +1,31 @@
+## iRules
+
+In BNK, v2.1.0, it will be possible to attach iRules to BNK Gateways. This section uses non-released code to demonstrate the iRules functions.
+
+First, deploy the Egineering Hotfix (EHF) build,
+
+```bash
+# deploy 2.0.0-GA-EHF-1
+kubectl apply -f far-secret-ehf.yaml -n f5-bnk
+kubectl apply -f far-secret-ehf.yaml -n f5-utils
+kubectl cp bnk-gatewayclass-EHF.yaml bnk-gatewayclass.yaml
+kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
+```
+
+Then, restart the existing gateway so that it is deployed with the new configuration:
+
+```bash
+kubectl delete -f blue-app-http-gateway.yaml
+kubectl apply -f blue-app-http-gateway.yaml
+```
+
+The Gateway configuration includes annotations to attach an iRules. The iRule below performs some basic HTTP Header Enrichment.
+```bash
+# test the service without iRule
+ssh client curl blue.demo.net
+
+kubectl apply -f irule.yaml -n f5-bnk # applied to the gateway namespace
+
+# test the service with iRule
+ssh client curl blue.demo.net
+```
