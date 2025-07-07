@@ -101,11 +101,12 @@ kubectl annotate node node2 k8s.ovn.org/node-primary-ifaddr='{"ipv4":"10.1.20.13
 kubectl annotate node node3 k8s.ovn.org/node-primary-ifaddr='{"ipv4":"10.1.20.14/24"}'
 ```
 
-
 **Note:** The **External** interface is attached to interface **ens6** on the "DPU" nodes; the **Internal** interface is attached to interface **br0** on the "DPU"nodes.
 
+## Appendix:
+### Reference to YAML files used in this section
 
-
+- [network-attachments.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/network-attachments.yaml)
 
 #
 #### Navigation
