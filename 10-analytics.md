@@ -27,6 +27,9 @@ kubectl apply -f grafana.yaml -n f5-analytics
 kubectl apply -f grafana-dashboard.yaml -n f5-analytics
 ```
 
+Note: the OTEL certificates should be created before the BNKGatewayClass is instantiated. If it is does later, it may be necessary to restart the CNE Controller 
+(using kubectl delete pod) in order for the new certificate to be applied.
+
 ## 10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana
 
 **The Grafana UI is exposed on Port 32000 on Node1 (Control Plane)**  
