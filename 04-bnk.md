@@ -261,13 +261,31 @@ related to **dssm** so it is okay for now in this lab.
 
 ### Licencing
 
-Licencing is enabled with a JWT token which can be applied by FLO. Check the licence, and if necessary apply a new JWT as shown below.
+Licencing is enabled with a JWT token which can be applied by FLO. Re-start Bash to update the alias commands then check the licence, and if necessary apply a new JWT as shown below.
 
 ```bash
 bash
 cwc-api
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
+
+### Production and Development Licences
+
+In BNK 2.0.0-GA, the licencing process is slightly different depending on whether you are using External Production (customer) or Internal Development (F5) licences.
+You can check the JWT with the following command:
+
+```bash
+cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
+```
+
+If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and the following additional
+configuration is required to update to licencing keys:
+```bash
+helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
+kubectl apply -f cpcl-key.yaml -n f5-utils
+```
+
+Note, this step should not be required in later versions of BNK.
 
 **Wait for all containers (fexcept 5-node-labeler pods) to reach the running state before attempting to configure networking. This may take a few minutes.**
 
