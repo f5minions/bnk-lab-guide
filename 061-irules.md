@@ -1,8 +1,9 @@
 ## iRules
 
-In BNK, v2.1.0, it will be possible to attach iRules to BNK Gateways. This section uses non-released code to demonstrate the iRules functions.
+In BNK, v2.1.0, it will be possible to attach iRules to BNK Gateways. This section uses a preview release to demonstrate the iRules functions 
+and so some additional commands are required to upgrade the BNK deployment. These will not be required in the future.
 
-First, deploy the Egineering Hotfix (EHF) build,
+First, deploy the Engineering Hotfix (EHF) build,
 
 ```bash
 # deploy 2.0.0-GA-EHF-1
@@ -34,5 +35,6 @@ ssh client curl blue.demo.net
 ## Appendix:
 ### Reference to YAML files used in this section
 
+- [blue-app-http-gateway.yaml.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-app-http-gateway.yaml)
 - [irule.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/irule.yaml)
 
