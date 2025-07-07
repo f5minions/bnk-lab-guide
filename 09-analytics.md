@@ -1,4 +1,4 @@
-# 9. Analytics
+# 10. Analytics
 [Home page](00-overview.md)
 <details>
 <summary>Table of Contents</summary>
@@ -14,7 +14,7 @@
 10. Troubleshooting
 </details>
 
-## 9.1 Deploy Prometheus and Grafana
+## 10.1 Deploy Prometheus and Grafana
 
 ```bash
 kubectl create ns f5-analytics
@@ -24,7 +24,7 @@ kubectl apply -f grafana.yaml -n f5-analytics
 kubectl apply -f grafana-dashboard.yaml -n f5-analytics
 ```
 
-## 9.2 Explore BIG-IP Next telemetry through Prometheus and Grafana
+## 10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana
 
 **The Grafana UI is exposed on Port 32000 on Node1 (Control Plane)**  
 **The Prometheus UI is exposed on Port 30000 on Node1 (Control Plane)**
@@ -60,5 +60,5 @@ See if you can use kubectl exec to generate traffic from the ‘red’ and ‘bl
 
 #
 #### Navigation
-Next: 10. [Troubleshooting](10-troubleshooting.md)  
+Next: 11. [Troubleshooting](11-troubleshooting.md)  
 Lab Guide [Table of Contents](00-overview.md)
