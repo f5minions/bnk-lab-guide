@@ -19,7 +19,7 @@
 
 ## 2.1 Configure Kubernetes
 
-The Kubernetes cluster has been created using using Kubespray. A default configuration has been deployed, including the default Calico CNI installational.
+The Kubernetes cluster has been created using using Kubespray. A default configuration has been deployed, including the default Calico CNI installation.
 
 Additionally, Multus has been enabled
 
@@ -72,19 +72,18 @@ kubectl label node node5 app=f5-tmm
 
 ### NFS
 
-BNK uses Network File System (NFS) to store persistent data. In this lab, we will create NFS on the Control Plane node.
+BNK uses Network File System (NFS) to store persistent data. In this lab, we will create NFS within the Kubernetes cluster. Note that this is 
+different from the method shown in the BNK documentation, when NFS is deployed directly on the host.
 
 ```bash
-ssh node1 sudo apt update
-ssh node1 sudo apt install nfs-kernel-server -y
-ssh node1 sudo mkdir -p /mnt/nfs
-ssh node1 sudo chown nobody:nogroup /mnt/nfs
-ssh node1 "echo '/mnt/nfs  *(rw,sync,no_subtree_check,no_root_squash)' | sudo tee -a /etc/exports > /dev/null"
-ssh node1 sudo exportfs -ra
-
 helm repo add csi-driver-nfs https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system --set kubeletDir=/var/lib/kubelet
+
+# use Containerised NFS
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml
+kubectl apply -f nfs.yaml
 kubectl apply -f storageclass.yaml 
+
 kubectl patch storageclass nfs -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
 
@@ -95,24 +94,30 @@ We will use an open source Certificate Manager for issuing and rotating the cert
 
 ```bash
 cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
-
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.17.0/cert-manager.yaml
-helm pull oci://repo.f5.com/utils/f5-cert-gen --version 0.9.1
-tar zxvf f5-cert-gen-0.9.1.tgz
-chmod 755 cert-gen/gen_cert.sh
-cert-gen/gen_cert.sh -s=api-server -a=f5-spk-cwc.f5-utils -n=1
-
-kubectl create ns f5-utils
-kubectl apply -f cwc-license-certs.yaml -n f5-utils
-kubectl apply -f cwc-license-client-certs.yaml -n f5-utils
 ```
 
 Once Certificate Manager is running, create a Cluster Issuer resource. It may take a couple of minutes. Do not continue until this command completes without error.
 
 ```bash
-kubectl apply -f certmgr_cluster_issuer.yaml 
+kubectl apply -f certmgr_cluster_issuer.yaml
 ```
 
+Most certificates will be generated automatically by Certificate Manager. We can also use it to generate the CWC API certificates. (This removes the need for the cert-gen.sh script)
+
+```bash
+kubectl create ns f5-utils
+kubectl apply -f cwc-api-certs.yaml -n f5-utils
+
+kubectl get secret cwc-license-certs-out -n f5-utils -o json | jq '{apiVersion: "v1",kind: "Secret",metadata: {name: "cwc-license-certs",namespace: "f5-utils"},type: "Opaque",data: {"ca-root-cert": .data["ca.crt"],"server-cert": .data["tls.crt"],"server-key": .data["tls.key"]}}' | kubectl apply -f -
+kubectl get secret cwc-license-client-certs-out -n f5-utils -o json | jq '{apiVersion: "v1",kind: "Secret",metadata: {name: "cwc-license-client-certs",namespace: "f5-utils"},type: "Opaque",data: {"ca-root-cert": .data["ca.crt"],"client-cert": .data["tls.crt"],"client-key": .data["tls.key"]}}' | kubectl apply -f -
+```
+
+## Appendix:
+### Reference to YAML files used in this section
+
+- [certmgr_cluster_issuer.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/certmgr_cluster_issuer.yaml)
+- [cwc-api-certs.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/cwc-api-certs.yaml)
 
 
 #
