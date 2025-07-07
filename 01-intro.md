@@ -6,17 +6,17 @@
 
 <details>
 <summary>Table of Contents</summary>
-1. [Lab Introduction](01-intro.md)  
-2. [Kubernetes configuration](02-kubernetes.md)  
-3. [DPU configuration](03-dpu.md)  
-4. [BNK deployment](04-bnk.md)  
-5. [L4 Ingress](05-ingress.md)  
-6. [HTTP Ingress](06-http-ingress.md)  
-7. [Egress](07-egress.md)  
-8. [BGP Routing](08-routing.md)  
-9. [Firewall](09-firewall.md)  
-10. [Analytics](10-analytics.md)  
-11. [Troubleshooting](11-troubleshooting.md)
+1. [Lab Introduction](01-intro.md)<br>  
+2. [Kubernetes configuration](02-kubernetes.md)<br>  
+3. [DPU configuration](03-dpu.md)<br>  
+4. [BNK deployment](04-bnk.md)<br>  
+5. [L4 Ingress](05-ingress.md)<br>  
+6. [HTTP Ingress](06-http-ingress.md)<br>  
+7. [Egress](07-egress.md)<br>  
+8. [BGP Routing](08-routing.md)<br>  
+9. [Firewall](09-firewall.md)<br>  
+10. [Analytics](10-analytics.md)<br>  
+11. [Troubleshooting](11-troubleshooting.md)<br>
 </details>
 
 ## 1.1 Overview
