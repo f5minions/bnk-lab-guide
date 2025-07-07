@@ -110,6 +110,21 @@ ssh client curl https://red.secure-demo.net/flag
 ```
 ![CTF challenge](images/ctf.png)
 
+
+## Appendix:
+### Reference to YAML files used
+
+- [blue-vlan.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-vlan.yaml)
+
+- [test-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/test-app.yaml)
+- [blue-app-conf.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-conf.yaml)
+- [blue-app-http-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-app-http-gateway.yaml)
+
+- [test-app2.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/test-app.yaml)
+- [blue-app2-conf.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-conf.yaml)
+- [blue-app-https-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-app-https-gateway.yaml)
+
+
 #
 #### Navigation
 Next: 7. [Egress](07-egress.md)  
