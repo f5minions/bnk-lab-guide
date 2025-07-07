@@ -557,7 +557,7 @@ kubectl exec  daemonset/f5-tmm  -c debug -n f5-bnk -- tmctl -d blade virtual_ser
 
 
 ## Appendix:
-### Reference to YAML files used in use-case1
+### Reference to YAML files used
 
 - [network-attachments.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/network-attachments.yaml)
 - [bnk-gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/bnk-gatewayclass.yaml)
@@ -565,8 +565,6 @@ kubectl exec  daemonset/f5-tmm  -c debug -n f5-bnk -- tmctl -d blade virtual_ser
 - [red-app-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-gateway.yaml)
 - [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
 
-###  [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
-  - **Great docs!** CloudDocs is the best place to get official details about the BNK flavor of BNK.
 
 
 #
