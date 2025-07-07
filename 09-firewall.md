@@ -39,7 +39,7 @@ Update the BNK GatewayClass to include Firewall functionality:
 kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
 ```
 
-Because we changed the BNK GatwayClass, it is necssary to update all TMM pods. BNK manages this as a rolling upgrade. View 
+Because we changed the BNK GatwayClass, it is necessary to update all TMM pods. BNK manages this as a rolling upgrade. View 
 the new TMMs being creates with kubectl get pods -n f5-bnk. Notes that the number of containers within the TMM pods increases.
 
 ### 9.1.2 Test Firewall Policy
@@ -62,6 +62,12 @@ Repeat the tests:
 ssh client curl --interface 10.1.30.101 http://red.demo.net
 ssh client curl --interface 10.2.30.101 http://red.demo.net
 ```
+
+## Appendix:
+### Reference to YAML files used in this section
+
+- [red-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-fw-policy.yaml)
+
 
 
 #
