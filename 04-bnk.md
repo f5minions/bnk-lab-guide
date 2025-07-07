@@ -293,7 +293,7 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 ```  
 </details>  
 
-#### 3.5.1 Instantiate VLANs
+#### 4.5.1 Instantiate VLANs
 
 Create the VLAN using the provided `internal-vlan.yaml` file:
 
