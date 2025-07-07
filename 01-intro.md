@@ -1,5 +1,27 @@
 # 1. Lab Introduction
 [Home page](00-overview.md)
+
+## 📘 EMEA UDF Lab Guide (BIG-IP Next for Kubernetes)
+
+> 👇 Expand this section to view the full lab guide.
+
+---
+
+### **BIG-IP Next for Kubernetes (BNK)**  
+#### **EMEA UDF Lab Guide**
+
+1. [Lab Introduction](01-intro.md)  
+2. [Kubernetes configuration](02-kubernetes.md)  
+3. [DPU configuration](03-dpu.md)  
+4. [BNK deployment](04-bnk.md)  
+5. [L4 Ingress](05-ingress.md)  
+6. [HTTP Ingress](06-http-ingress.md)  
+7. [Egress](07-egress.md)  
+8. [BGP Routing](08-routing.md)  
+9. [Firewall](09-firewall.md)  
+10. [Analytics](10-analytics.md)  
+11. [Troubleshooting](11-troubleshooting.md)
+
 <details>
 <summary>Table of Contents</summary>
 1. Introduction<br>  
