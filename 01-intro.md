@@ -163,12 +163,13 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 
 **IMPORTANT: If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
 
-The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
+The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script.
 
 ### 1.3.3 Configure the Environment - detailed option
 
 If you do **not** want to use the script above, you can manually perform each step. The following scripts set up the initial configuration of the components in the lab. 
-Details of each script is below - you can refer to the actual script for more details.
+Details of each script is below - view the scripts in ~/my-bnk/scripts/deploy if required.
+
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/011-deploy-jumphost-conf.sh
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/012-deploy-client-conf.sh
