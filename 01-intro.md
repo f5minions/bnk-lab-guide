@@ -1,3 +1,5 @@
+# 1. Lab Introduction
+
 [Home page](00-overview.md)
 
 <details>
@@ -12,10 +14,8 @@
 8. [BGP Routing](08-routing.md)<br>  
 9. [Firewall](09-firewall.md)<br>  
 10. [Analytics](10-analytics.md)<br>  
-11. [Troubleshooting](11-troubleshooting.md)<br>
+11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
-
-# 1. Lab Introduction
 
 ## 1.1 Overview
 

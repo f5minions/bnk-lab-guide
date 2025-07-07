@@ -11,7 +11,7 @@
 1. [BGP Routing](08-routing.md)
 1. [Firewall](09-firewall.md)
 1. [Analytics](10-analytics.md)
-1. [Troubleshooting](11-troubleshooting.md)
+1. [Trouble-shooting](11-troubleshooting.md)
 
 ## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
