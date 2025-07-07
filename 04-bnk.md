@@ -35,7 +35,7 @@ From the Jumphost, run the following commands:
 ```bash
 
 # authentication details for FAR repo
-bash create-far-secret-repo.sh
+bash create-far-secret-repo.sh # creates far-secret.yaml from cne_pull_64.json
 kubectl apply -f far-secret.yaml -n f5-bnk
 kubectl apply -f far-secret.yaml -n f5-utils
 cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
