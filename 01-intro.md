@@ -1,15 +1,11 @@
-# 1. Lab Introduction
-[Home page](00-overview.md)
-
-## 📘 EMEA UDF Lab Guide (BIG-IP Next for Kubernetes)
-
-> 👇 Expand this section to view the full lab guide.
-
----
-
 ### **BIG-IP Next for Kubernetes (BNK)**  
 #### **EMEA UDF Lab Guide**
 
+# 1. Lab Introduction
+[Home page](00-overview.md)
+
+<details>
+<summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)  
 2. [Kubernetes configuration](02-kubernetes.md)  
 3. [DPU configuration](03-dpu.md)  
@@ -21,52 +17,6 @@
 9. [Firewall](09-firewall.md)  
 10. [Analytics](10-analytics.md)  
 11. [Troubleshooting](11-troubleshooting.md)
-
-<details>
-<summary>Table of Contents</summary>
-1. Introduction<br>  
-2. Kubernetes configuration<br>
-3. DPU configuration<br>
-4. BNK deployment<br>
-5. L4 Ingress<br>
-6. HTTP Ingress<br>
-7. Egress<br>
-8. BGP Routing<br>
-9. Analytics<br>
-10. Troubleshooting
-</details>
-
-<details>
-<summary>SECTION SUMMARY</summary>
-1. Introduction<br>
-    - start lab<br><br>  
-    - lab-script.sh - client, router config<br>
-    - bash 010-deploy-jumphost-conf.sh
-    - bash 020-deploy-client-conf.sh
-    - NFS
-2. Kubernetes configuration<br>
-    - label nodes
-    - deploy Cert Manager<br><br> 
-3. DPU configuration<br>
-    030 --> bash ~/udf-cne/bnk-2.0.0-ga/create-internal-links.sh
-    - set up DPU networking<br><br>
-4. BNK deployment<br>
-    - Deploy FLO<br>
-    - Deploy BNKgateway class<br><br>
-5. L4 Ingress<br>
-    - Deploy Red Gateway, App<br><br>
-6. HTTP Ingress<br>
-    - Deploy Blue gateway, App<br><br>
-7. Egress<br>
-    - Deploy egress, SNAT<br><br>
-8. BGP Routing<br>
-    - Deploy Zebos<br><br>
-9. Analytics<br>
-    - Deploy Prometheus, Grafana<br><br>
-10. Troubleshooting<br>
-    - QKView<br>
-    - Logs<br><br>
-
 </details>
 
 ## 1.1 Overview
