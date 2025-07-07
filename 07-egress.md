@@ -480,11 +480,12 @@ traceroute to 10.1.30.101 (10.1.30.101), 30 hops max, 46 byte packets
  - 10.1.1.1 is **vxlan100** interface on **f5-tmm** container
  - 10.1.30.101 is the web server outside of the cluster
 
-### Appendix:
-#### Appendix A: File reference:
+## Appendix:
+### Reference to YAML files used in this section
+
 - [egress.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/egress.yaml)
-- [red-app.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml)
 - [red-snat.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-snat.yaml)
+- [client-route.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/client-route.yaml)
 - [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml)
 
 
