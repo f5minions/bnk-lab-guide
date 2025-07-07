@@ -140,26 +140,41 @@ In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
 su -l ubuntu
 ```
 
-
-
-### 1.3.2 Configure the Environment
-
 Run the following scripts to get the latest configuration files. This pulls updates to files in the udf-cne directory from a public repo in GitLab.
 
 ```bash
 bash ~/udf-cne/reclone-repo.sh
 ```
 
-These labs includes details on configuring the Kubernetes environment to enable BNK to be deployed. If you just want to jump straight to deploying BNK, run the following script to configure the environment. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
+#### Navigate to the lab YAML Files
+The YAML configuration files for the lab are located on Jumphost in the path below:
+```bash
+cd ~/udf-cne/bnk-2.0.0-ga
+```
+
+### 1.3.2 Configure the Environment - scripted option
+
+To jump straight to deployment of BNK, we can use a script to perform all the necessary pre-requistes. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
 
 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 ```
 
-**If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
+**IMPORTANT: If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
 
 The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script. View the scripts in ~/my-bnk/scripts/deploy if required.
+
+### 1.3.3 Configure the Environment - detailed option
+
+If you do **not** want to use the script above, you can manually perform each step. The following scripts set up the initial configuration of the components in the lab. 
+Details of each script is below - you can refer to the actual script for more details.
+```bash
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/011-deploy-jumphost-conf.sh
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/012-deploy-client-conf.sh
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/013-deploy-router-conf.sh
+bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/014-deploy-host-conf.sh
+```
 
 <details markdown=1><summary>011-deploy-jumphost-conf.sh</summary>
 - pulls secrets (f5 repo key, JWT token, TLS certs) from a private GitLab repo, using the JumpHost SSH key for Authentication. These secrets must be created if using these configurations outside of UDF.
@@ -174,8 +189,8 @@ The above script calls multiple bash scripts, shown below. See the links below i
 
 <details markdown=1><summary>013-deploy-router-conf.sh</summary>
 * Configures static routes on the Access Router<br>
-* Traffic foe the "red" namespace (i.e. 172.16.201.0/24) will use self-ip 10.2.201.201 as the next-hop. Typically, this is the TMM in "DPU 1" (i.e. Node 4)<br>
-* Traffic foe the "blue" namespace (i.e. 172.16.202.0/24) will use self-ip 10.2.202.202 as the next-hop. Typically, this is the TMM in "DPU 5" (i.e. Node 5)<br>
+* Traffic for the "red" namespace (i.e. 172.16.201.0/24) will use self-ip 10.2.201.201 as the next-hop. Typically, this is the TMM in "DPU 1" (i.e. Node 4)<br>
+* Traffic for the "blue" namespace (i.e. 172.16.202.0/24) will use self-ip 10.2.202.202 as the next-hop. Typically, this is the TMM in "DPU 5" (i.e. Node 5)<br>
 * Configures BGP and BFD. This uses ECMP to load-balance traffic across all TMMs.<br>
 * BGP will not be used until dynamic routing is configured on the BNK instance<br>
 * **Note:** static routes have priority over routes learned from BGP and need to be deleted when testing dynamic routing.
@@ -187,12 +202,6 @@ The above script calls multiple bash scripts, shown below. See the links below i
 
 </details>
 
-
-#### Navigate to the lab YAML Files
-The YAML configuration files for the lab are located on Jumphost in the path below:
-```bash
-cd ~/udf-cne/bnk-2.0.0-ga
-```
 
 #
 #### Navigation
