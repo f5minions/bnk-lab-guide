@@ -287,7 +287,7 @@ kubectl apply -f cpcl-key.yaml -n f5-utils
 
 Note, this step should not be required in later versions of BNK.
 
-**Wait for all containers (fexcept 5-node-labeler pods) to reach the running state before attempting to configure networking. This may take a few minutes.**
+**Wait for all containers (except f5-node-labeler pods) to reach the running state before attempting to configure networking. This may take a few minutes.**
 
 ### 4.5 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
