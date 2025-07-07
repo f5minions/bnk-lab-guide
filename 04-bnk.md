@@ -476,6 +476,17 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 
 &nbsp;
 
+## Appendix:
+### Reference to YAML files used in this section
+
+- [crd-values.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/crd-values.yaml)
+- [flo-values.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/flo-values.yaml)
+- [gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/gatewayclass.yaml)
+- [bnk-gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/bnk-gatewayclass.yaml)
+- [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml)
+- [internal-vlan.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/internal-vlan.yaml)
+
+
 
 #
 #### Navigation
