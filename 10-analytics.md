@@ -10,8 +10,9 @@
 6. HTTP Ingress<br>
 7. Egress<br>
 8. BGP Routing<br>
-9. Analytics<br>
-10. Troubleshooting
+9. Firewall<br>
+10. Analytics<br>
+11. Troubleshooting
 </details>
 
 ## 10.1 Deploy Prometheus and Grafana
