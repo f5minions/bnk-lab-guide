@@ -1,4 +1,4 @@
-[Home page](00-overview.md)
+<summary>[Home page](00-overview.md)</summary>
 
 <details>
 <summary>Table of Contents</summary>
