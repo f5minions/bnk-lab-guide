@@ -1,7 +1,3 @@
-### **BIG-IP Next for Kubernetes (BNK)**  
-#### **EMEA UDF Lab Guide**
-
-# 1. Lab Introduction
 [Home page](00-overview.md)
 
 <details>
@@ -18,6 +14,8 @@
 10. [Analytics](10-analytics.md)<br>  
 11. [Troubleshooting](11-troubleshooting.md)<br>
 </details>
+
+# 1. Lab Introduction
 
 ## 1.1 Overview
 
