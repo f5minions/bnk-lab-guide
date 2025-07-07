@@ -18,7 +18,7 @@
 
 ## 9.1 UDF Capacity Work-around
 
-The firwall function deploy a Rules BLOB container within each TMM pod. For testing purposes, we will reduce the size of this container in order for it to run
+The firewall function deploy a Rules BLOB container within each TMM pod. For testing purposes, we will reduce the size of this container in order for it to run
 within the UDF environment. To do this, we need to switch to Maintenance Mode to avoid FLO automatically reverting this change. **This step is not typically required outside of UDF**.
 
 ```bash
