@@ -9,8 +9,9 @@
 1. [HTTP Ingress](06-http-ingress.md)
 1. [Egress](07-egress.md)
 1. [BGP Routing](08-routing.md)
-1. [Analytics](09-analytics.md)
-1. [Troubleshooting](10-troubleshooting.md)
+1. [Firewall](09-firewall.md)
+1. [Analytics](10-analytics.md)
+1. [Troubleshooting](11-troubleshooting.md)
 
 ## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
