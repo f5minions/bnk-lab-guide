@@ -16,14 +16,14 @@
 </details>
 
 
-## 10.1 Deploy Firewall
+## 9.1 Deploy Firewall
 
 First, update the BNK GatewayClass to include Firewall functionality:
 ```bash
 kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
 ```
 
-### 10.1.2 Test Firewall Policy
+### 9.1.2 Test Firewall Policy
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
 
