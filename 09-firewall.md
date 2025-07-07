@@ -47,6 +47,17 @@ ssh client curl --interface 10.2.30.101 http://red.demo.net
 **NOTE**
 It may be necessary to increase the memory on the Host devices to support the increased requirements for TMM.
 
+Alternatively, enter 'maintenance mode' and reduce the memory required:
+
+```bash
+BLOBD_MEMORY_REQUEST="500Mi"
+blobd_c=$(kubectl get daemonset f5-tmm -n f5-bnk -o json 2> /dev/null | jq '.spec.template.spec.containers | map(.name) | index("blobd")')
+blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.template.spec.containers[${blobd_c}].resources.requests.memory" | tr -d '"')"  
+kubectl patch bnkgatewayclass.k8s.f5.com my-bnkgatewayclass -n f5-bnk --type=merge -p '{"spec": {"advanced": {"maintenanceMode": {"enabled": true}}}}' 2>&1> /dev/null
+kubectl patch daemonset f5-tmm -n f5-bnk --type=json -p "[{\"op\": \"replace\",\"path\": \"/spec/template/spec/containers/${blobd_c}/resources/requests/memory\",\"value\": \"${BLOBD_MEMORY_REQUEST}\"}]" 2>&1> /dev/null
+```
+
+
 #
 #### Navigation
 Next: 10. [Analytics](10-analytics.md)  
