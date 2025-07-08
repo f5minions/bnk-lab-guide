@@ -18,7 +18,7 @@
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
-**Challenges in this section: 4, 5**
+**Challenges in this section: Challenge 4, 5**
 
 ## 5.1 Ingress overview
 We will deploy and apply a **Layer 4 Gateway** to the **red** namespace and expose it to external connections outside the K8s cluster.
