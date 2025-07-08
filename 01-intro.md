@@ -154,7 +154,7 @@ cd ~/udf-cne/bnk-2.0.0-ga
 
 ### 1.3.2 Configure the Environment - scripted option
 
-To jump straight to deployment of BNK, we can use a script to perform all the necessary pre-requistes. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
+If you just want to go straight to deployment of BNK, we can use a script to perform all the necessary pre-requistes. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
 
 
 ```bash
@@ -163,12 +163,12 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 
 **IMPORTANT: If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
 
-The above script calls multiple bash scripts, shown below. See the links below if more details are required for each script.
+The above script calls the various bash scripts which alternatively can be run individually.
 
 ### 1.3.3 Configure the Environment - detailed option
 
-If you do **not** want to use the script above, you can manually perform each step. The following scripts set up the initial configuration of the components in the lab. 
-Details of each script is below - view the scripts in ~/my-bnk/scripts/deploy if required.
+If you do **not** want to use the script above, you must manually perform each step. Run the following scripts to configure the components in the lab.
+Once these scripts have been run, proceed with the initial [Kubernetes configuration] (02-kubernetes.md) (section 2)**
 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/011-deploy-jumphost-conf.sh
@@ -176,6 +176,8 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/012-deploy-client-conf.sh
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/013-deploy-router-conf.sh
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/014-deploy-host-conf.sh
 ```
+
+Details of each script is below - view the scripts in ~/my-bnk/scripts/deploy if required.
 
 <details markdown=1><summary>011-deploy-jumphost-conf.sh</summary>
 - pulls secrets (f5 repo key, JWT token, TLS certs) from a private GitLab repo, using the JumpHost SSH key for Authentication. These secrets must be created if using these configurations outside of UDF.
