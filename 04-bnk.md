@@ -17,6 +17,9 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
+[![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
+**Challenges in this section: 2,3**
+
 ## 4.1 Deployment
 
 ### 4.1.1 Deploy FLO
