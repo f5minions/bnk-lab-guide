@@ -17,6 +17,9 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
+[![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)
+Challenges in this section: 6, 7, 8
+
 ## 6.1 HTTP Ingress
 
 ### 6.1.1 Configure HTTP Ingress
@@ -49,8 +52,6 @@ ssh client curl http://blue2.demo.net
 ssh client curl http://blue.demo.net/flag
 ssh client curl http://blue2.demo.net/flag
 ```
-
-![CTF challenge](images/ctf.png)
 
 DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
@@ -108,7 +109,6 @@ ssh client curl https://red.secure-demo.net
 
 ssh client curl https://red.secure-demo.net/flag
 ```
-![CTF challenge](images/ctf.png)
 
 
 ## Appendix:
