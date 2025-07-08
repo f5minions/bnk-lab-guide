@@ -17,6 +17,9 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
+[![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
+**Challenges in this section: 4, 5**
+
 ## 5.1 Ingress overview
 We will deploy and apply a **Layer 4 Gateway** to the **red** namespace and expose it to external connections outside the K8s cluster.
 
@@ -342,8 +345,6 @@ to get the flag
 ssh client curl red.demo.net/flag
 ```
 
-![CTF challenge](images/ctf.png)
-
 DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
 ```bash
@@ -372,8 +373,6 @@ In the tmm debug container:
 ```bash
 ssh client curl -Ls red.demo.net
 ```
-
-![CTF challenge](images/ctf.png)
 
 From the `debug` container in the f5-tmm pod, you can watch packets using tcpdump. You can enter
 the debug container from f5-tmm. As we've two tmms you'll have to check which one is showing the packets.
