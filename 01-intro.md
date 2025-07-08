@@ -102,6 +102,9 @@ https://ctf.secure-demo.net
 
 **Please request a user-name and password if you have not been provide with one**
 
+[![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
+**Challenges in this section: 1**
+
 ## 1.3 Lab Environment Configuration
 
 ### 1.3.1 Log into UDF Host Jumphost
