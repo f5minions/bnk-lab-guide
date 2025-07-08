@@ -18,8 +18,9 @@
 
 ## 9.1 Deploy Firewall
 
-Update the BNK GatewayClass to include Firewall functionality:
+Update the BNK GatewayClass to include Firewall functionality. We will create a new configuration file with the firewall enabled.
 ```bash
+sed "s|enabled: .* # firewallACL|enabled: true # firewallACL|" bnk-gatewayclass.yaml > bnk-fw-gatewayclass.yaml
 kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
 ```
 
@@ -62,6 +63,12 @@ Repeat the tests:
 ```bash
 ssh client curl --interface 10.1.30.101 http://red.demo.net
 ssh client curl --interface 10.2.30.101 http://red.demo.net
+```
+
+After testing the firewall, return the BNK instance to the original configuration by re-apply the configuration:
+
+```bash
+kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
 ```
 
 ## Appendix:
