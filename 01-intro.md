@@ -168,7 +168,7 @@ The above script calls the various bash scripts which alternatively can be run i
 ### 1.3.3 Configure the Environment - detailed option
 
 If you do **not** want to use the script above, you must manually perform each step. Run the following scripts to configure the components in the lab.
-Once these scripts have been run, proceed with the initial [Kubernetes configuration](02-kubernetes.md) (section 2).
+After running these scripts, go to the initial [Kubernetes configuration](02-kubernetes.md) (section 2).
 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/011-deploy-jumphost-conf.sh
