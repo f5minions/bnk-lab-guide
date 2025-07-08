@@ -66,9 +66,13 @@ The following commands ensure that the BNK TMMs and no other pods run on the DPU
 ```bash
 kubectl taint node node4 dpu=true:NoSchedule
 kubectl taint node node5 dpu=true:NoSchedule
+kubectl label node node1 app=f5-control
+kubectl label node node2 app=workload
+kubectl label node node3 app=workload
 kubectl label node node4 app=f5-tmm
 kubectl label node node5 app=f5-tmm
 ```
+
 
 ### NFS
 
