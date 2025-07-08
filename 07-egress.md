@@ -18,7 +18,7 @@
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
-**Challenges in this section: 9**
+**Challenges in this section: Challenge 9**
 
 ## 7.1 Egress Overview
 
