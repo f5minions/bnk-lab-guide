@@ -18,7 +18,7 @@
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
-**Challenges in this section: 6, 7, 8**
+**Challenges in this section: Challenge 6, 7, 8**
 
 ## 6.1 HTTP Ingress
 
