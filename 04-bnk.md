@@ -18,7 +18,7 @@
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
-**Challenges in this section: 2,3**
+**Challenges in this section: Challenge 2, 3**
 
 ## 4.1 Deployment
 
