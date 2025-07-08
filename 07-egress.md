@@ -17,6 +17,9 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
+[![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
+**Challenges in this section: 9**
+
 ## 7.1 Egress Overview
 
 In this lab, we will demonstrate an F5SPKEgress configuration that will allow a host inside the Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.
