@@ -16,7 +16,18 @@
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 </details>
 
-## 9.1 UDF Capacity Work-around
+## 9.1 Deploy Firewall
+
+Update the BNK GatewayClass to include Firewall functionality:
+```bash
+kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
+```
+
+Because we changed the BNK GatwayClass, it is necessary to update all TMM pods. BNK manages this as a rolling upgrade. View 
+the new TMMs being creates with kubectl get pods -n f5-bnk. Notes that the number of containers within the TMM pods increases.
+
+
+## 9.1.1 UDF Capacity Work-around
 
 The firewall function deploy a Rules BLOB container within each TMM pod. For testing purposes, we will reduce the size of this container in order for it to run
 within the UDF environment. To do this, we need to switch to Maintenance Mode to avoid FLO automatically reverting this change. **This step is not typically required outside of UDF**.
@@ -32,17 +43,7 @@ blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.templ
 kubectl patch daemonset f5-tmm -n f5-bnk --type=json -p "[{\"op\": \"replace\",\"path\": \"/spec/template/spec/containers/${blobd_c}/resources/requests/memory\",\"value\": \"${BLOBD_MEMORY_REQUEST}\"}]" 2>&1> /dev/null
 ```
 
-## 9.1 Deploy Firewall
-
-Update the BNK GatewayClass to include Firewall functionality:
-```bash
-kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
-```
-
-Because we changed the BNK GatwayClass, it is necessary to update all TMM pods. BNK manages this as a rolling upgrade. View 
-the new TMMs being creates with kubectl get pods -n f5-bnk. Notes that the number of containers within the TMM pods increases.
-
-### 9.1.2 Test Firewall Policy
+### 9.2 Test Firewall Policy
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
 
