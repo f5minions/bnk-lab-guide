@@ -157,20 +157,21 @@ cd ~/udf-cne/bnk-2.0.0-ga
 
 ### 1.3.2 Configure the Environment - scripted option
 
-If you just want to go straight to deployment of BNK, we can use a script to perform all the necessary pre-requistes. <b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>
+We will use a script to perform all the necessary pre-requistes so that you can go straight to deployment of BNK.
+<b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>. 
+This script calls the various bash scripts which _alternatively_ can be run individually - refer below.
 
 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 ```
 
-**IMPORTANT: If using this script, wait for it to complete, then jump directly to [BNK deployment](04-bnk.md) (section 4)**
+**IMPORTANT: If using this script, wait for it to complete, then jump **directly** to [BNK deployment](04-bnk.md) (section 4)**
 
-The above script calls the various bash scripts which alternatively can be run individually.
 
 ### 1.3.3 Configure the Environment - detailed option
 
-If you do **not** want to use the script above, you must manually perform each step. Run the following scripts to configure the components in the lab.
+If you do **not** use the script above, you must manually perform each step. Run the following scripts to configure the components in the lab.
 After running these scripts, go to the initial [Kubernetes configuration](02-kubernetes.md) (section 2).
 
 ```bash
