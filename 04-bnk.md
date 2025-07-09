@@ -282,7 +282,10 @@ cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
 ```
 
 If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and the following additional
-configuration is required to update to licencing keys:
+configuration is required to update to licencing keys.
+
+**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal key - do NOT run these commands**
+
 ```bash
 helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
 kubectl apply -f cpcl-key.yaml -n f5-utils
