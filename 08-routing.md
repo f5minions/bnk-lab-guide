@@ -24,7 +24,7 @@ Deploy a new external VLAN which we will use for BGP peering.
 ```bash
 kubectl apply -f external-vlan.yaml -n f5-bnk
 ```
-
+Apply the routing configuration. Note this command may respond with a warning message - this is expected.
 ```bash
 kubectl apply -f zebos-conf.yaml -n f5-bnk
 ```
