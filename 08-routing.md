@@ -26,7 +26,7 @@ kubectl apply -f external-vlan.yaml -n f5-bnk
 ```
 
 ```bash
-kubectl apply -f zebos-conf.yaml 
+kubectl apply -f zebos-conf.yaml -n f5-bnk
 ```
 
 To view the router configuration, connect to the Access Router
