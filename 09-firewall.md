@@ -90,15 +90,11 @@ the blue namespace).
 kubectl exec deployments/nginx-deployment -c netshoot -n blue -- curl 10.234.71.2:8080
 ```
 
-We can now apply additional firewall policies on BNK. Apply the following policy to the blue namespace:
+We can now apply additional firewall policies on BNK. Apply a policy to the blue namespace and 
+attempt to connect again to the blue2 app. This will now fail because of the firewall policy.
 
 ```bash
-kubectl apply -f blue-fw-policy.yaml -n red
-```
-
-Now attempt to connect again to the blue2 app. This will now fail because of the firewall policy.
-
-```bash
+kubectl apply -f blue-fw-policy.yaml -n blue
 kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue2.demo.net
 ```
 
