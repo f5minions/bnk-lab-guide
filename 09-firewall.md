@@ -98,10 +98,10 @@ kubectl apply -f blue-fw-policy.yaml -n blue
 kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue2.demo.net
 ```
 
-However, we can still access the blue namespace from the red namespace. Only blue2 is blocked - we can connect still to the blue app.
+However, we can still access the blue namespace from the red namespace. We can connect still to other apps running in the blue namespace:
 
 ```bash
-kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue.demo.net
+kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl https://blue.secure-demo.net
 ```
 
 ### 9.4 Removing Firewall
