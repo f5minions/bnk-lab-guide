@@ -65,16 +65,66 @@ ssh client curl --interface 10.1.30.101 http://red.demo.net
 ssh client curl --interface 10.2.30.101 http://red.demo.net
 ```
 
-After testing the firewall, return the BNK instance to the original configuration by re-apply the configuration:
+### 9.3 East-West (Inter-Namespace) Traffic
+
+We used Calico IP Pools to provide separate IP addresses when we created the Blue Namespace. This ensures that it is not possible for pods in different namespaces to
+communicate directly without going via BNK.
+
+From the **red** namespace, we will connect to blue2 app. This suceeds because the traffic is routed via the Red Egress path to the Blue Ingress.
+
+```bash
+kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue2.demo.net
+```
+
+Note the destinatation in the HTTP response, which is the NGINX pod IP and port. In this case it is 10.234.71.2:8080. We will try to connect to
+it directly. This will fail, because there is no direct path between the networks (inter-namespace traffic)
+
+```bash
+kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl 10.234.71.2:8080
+```
+
+If we try the same test from the blue app, it can reach the blue2 app directly (without going through BNK - there is no egress created yet for
+the blue namespace).
+
+```bash
+kubectl exec deployments/nginx-deployment -c netshoot -n blue -- curl 10.234.71.2:8080
+```
+
+We can now apply additional firewall policies on BNK. Apply the following policy to the blue namespace:
+
+```bash
+kubectl apply -f blue-fw-policy.yaml -n red
+```
+
+Now attempt to connect again to the blue2 app. This will now fail because of the firewall policy.
+
+```bash
+kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue2.demo.net
+```
+
+However, we can still access the blue namespace from the red namespace. Only blue2 is blocked - we can connect still to the blue app.
+
+```bash
+kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue.demo.net
+```
+
+### 9.4 Removing Firewall
+
+
+After testing the firewall, return the BNK instance to the original configuration by re-apply the bnk-gatewayclass.yaml configuration:
 
 ```bash
 kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
+watch kubectl get pods -n f5-bnk
 ```
+
+The 'watch' command allows you to see how FLO performs a rolling upgrade, by modifying the TMMs sequentially. Use Control-C to return to the prompt.
 
 ## Appendix:
 ### Reference to YAML files used in this section
 
 - [red-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-fw-policy.yaml)
+- [blue-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-fw-policy.yaml)
 
 
 
