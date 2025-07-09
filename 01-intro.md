@@ -158,15 +158,15 @@ cd ~/udf-cne/bnk-2.0.0-ga
 ### 1.3.2 Configure the Environment - scripted option
 
 We will use a script to perform all the necessary pre-requistes so that you can go straight to deployment of BNK.
-<b>This performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>. 
-This script calls the various bash scripts which _alternatively_ can be run individually - refer below.
+<b>This script performs the configurations detailed in Sections 1, 2 and 3 of this lab guide.</b>. 
+This script calls multiple bash scripts which _alternatively_ can be run individually - refer below.
 
 
 ```bash
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/environment-deploy.sh
 ```
 
-**IMPORTANT: If using this script, wait for it to complete, then jump **directly** to [BNK deployment](04-bnk.md) (section 4)**
+**IMPORTANT: If using this script, wait for it to complete, then jump _directly_ to [BNK deployment](04-bnk.md) (section 4)**
 
 
 ### 1.3.3 Configure the Environment - detailed option
