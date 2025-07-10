@@ -49,8 +49,6 @@ ssh node1 sudo systemctl restart containerd
 
 Check that all nodes are now ready.
 
-![CTF challenge](images/ctf.png)
-
 ### 2.1.2 Verify Multus configuration
 
 Kubespray does not deploy Multus by default. It has been added to the Kubespray inventory. Verify that Multus is running.
