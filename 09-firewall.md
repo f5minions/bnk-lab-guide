@@ -25,7 +25,7 @@ kubectl apply -f bnk-fw-gatewayclass.yaml -n f5-bnk
 ```
 
 Because we changed the BNK GatwayClass, it is necessary to update all TMM pods. BNK manages this as a rolling upgrade. View 
-the new TMMs being creates with kubectl get pods -n f5-bnk. Notes that the number of containers within the TMM pods increases.
+the new TMMs being created with ```kubectl get pods -n f5-bnk```. Note that the number of containers within the TMM pods increases.
 
 
 ## 9.1.1 UDF Capacity Work-around
