@@ -265,20 +265,16 @@ related to **dssm** so it is okay for now in this lab.
 **Wait for all containers (except f5-node-labeler pods) to reach the running state before attempting to configure licencing. This may take a few minutes.**
 
 
-### Licencing
+### 4.2 Licencing
 
 Licencing is enabled with a JWT token which can be applied by FLO. In this lab, we will apply the licence manually using the CWC API.
-For this lab, a Bash function is used to simplify the API call. You can use ```declare -f cwc-api``` to see what this command does.
+For this lab, a Bash function is used to simplify the API call. (You can use ```declare -f cwc-api``` to see what this command does)
 
-If cwc-api does not return anything, CWC is still starting. Wait a minute and try again.
-
-```bash
-cwc-api
-```
-
-The typical output is below:
+Run ```cwc-api``` to check the CWC status. The typical output is below. If it does not return anything, CWC is still starting.
+Wait a minute and try again.
 
 ```bash
+ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ cwc-api
 {
   "InitialRegistrationStatus": {
     "ClusterDetails": {
@@ -304,7 +300,7 @@ You can use ```cwc-api``` to check the progress of the licencing. It will take 3
 Ensure that ```"State": "Telemetry In Progress"``` before proceeding.
 
 
-### Production and Development Licences
+### 4.2.1 Production and Development Licences
 
 In BNK 2.0.0-GA, the licencing process is slightly different depending on whether you are using External Production (customer) or Internal Development (F5) licences.
 You can check the JWT with the following command:
@@ -313,11 +309,10 @@ You can check the JWT with the following command:
 cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
 ```
 
-**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal key - do NOT run the commands below** 
-Proceed directly to VLAN creation.
+**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal JWT - proceed directly to VLAN creation.***
 
-If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and the following additional
-configuration is required to update to licencing keys.
+If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and additional
+configuration is required.
 
 <details markdown=1>
 <summary>Configuration with customer JWT</summary>
@@ -332,8 +327,8 @@ helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8
 kubectl apply -f cpcl-key.yaml -n f5-utils
 ```
 
-Note, if ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
-wrong keys are being used. To change from customer JWT to internal JWT, re-apply the original Helm chart, then perform licencing again, as shown below
+If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
+wrong keys are being used. To change from keys for a customer JWT back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again, as shown below
 
 ```bash
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
@@ -342,7 +337,7 @@ cwc-api reactivate -X POST -d@secrets/latest.jwt
 
 </details>  
 
-### 4.5 Create vlan
+### 4.3 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
 
 Let's first look at the tmm network interface configuration before the SPKVLAN is instantiated.
@@ -365,7 +360,7 @@ eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe
 ```  
 </details>  
 
-#### 4.5.1 Instantiate VLANs
+#### 4.3.1 Instantiate VLANs
 
 Create the VLAN using the provided `internal-vlan.yaml` file:
 
