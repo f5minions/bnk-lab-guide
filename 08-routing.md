@@ -56,7 +56,7 @@ f5-tmm-45cl2[0]>show ip bgp
 f5-tmm-45cl2[0]>show bfd interface 
 ```
 
-Additionally, you can connect view the TMM routing table directly using bdt_cli via the debig container:
+Additionally, you can connect view the TMM routing table directly using bdt_cli via the debug container:
 
 ```bash
 kubectl exec f5-tmm-45cl2  -c debug -n f5-bnk -it -- bdt_cli route
