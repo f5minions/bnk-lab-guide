@@ -63,6 +63,14 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 The lab blueprint includes a 5-node Kubernetes cluster that has been deployed with the default settings, with the addition of Multus.
 
+To view the cluster, use the command below.
+
+```bash
+kubectl get nodes
+```
+
+Do not worry if any nodes are "Not Ready" at this stage - this will be addressed during the deployment.
+
 - Container Network Interface [CNI](https://www.cni.dev/) plugins
     - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
     - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) to allow multiple interfaces to pods
@@ -122,12 +130,6 @@ Run the following scripts to get the latest configuration files. This pulls upda
 
 ```bash
 bash ~/udf-cne/reclone-repo.sh
-```
-
-#### Navigate to the lab YAML Files
-The YAML configuration files for the lab are located on Jumphost in the path below:
-```bash
-cd ~/udf-cne/bnk-2.0.0-ga
 ```
 
 ### 1.3.2 Configure the Environment - scripted option
