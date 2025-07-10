@@ -76,7 +76,7 @@ From the **red** namespace, we will connect to blue2 app. This suceeds because t
 kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl blue2.demo.net
 ```
 
-Note the destinatation in the HTTP response, which is the NGINX pod IP and port. In this case it is 10.234.71.2:8080. We will try to connect to
+Note the destinatation in the HTTP response, which is the NGINX pod IP and port - for example 10.234.71.2:8080. We will try to connect to
 it directly. This will fail, because there is no direct path between the networks (inter-namespace traffic)
 
 ```bash
