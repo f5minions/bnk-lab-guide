@@ -39,7 +39,31 @@ show
 
 **IMPORTANT:** The Access Router is configured with Static Routes for testing. These will have priority over Dynamic Routes, so should be removed if you want to verify the correct forwarding via dynamic routing. This is not necessary if you jusy want to verify that BNK is correctly advertising routes. 
 
-## 8.2 Testing
+## 8.2 Inspecting BNK configuration
+
+Use ```kubectl get pods -n f5-bnk``` to obtain the name of one of the TMM pods, then use this to connect
+to the routing container in one of the TMM pods using IMISH.
+
+```bash
+kubectl exec f5-tmm-45cl2 -c f5-tmm-routing -n f5-bnk -it -- imish
+```
+
+From the IMISH prompt you can run standard ZebOS commands to view the routing on BNK, for example:
+
+```bash
+f5-tmm-45cl2[0]>show ip bgp summary
+f5-tmm-45cl2[0]>show ip bgp
+f5-tmm-45cl2[0]>show bfd interface 
+```
+
+Additionally, you can connect view the TMM routing table directly using bdt_cli via the debig container:
+
+```bash
+kubectl exec f5-tmm-45cl2  -c debug -n f5-bnk -it -- bdt_cli route
+kubectl exec f5-tmm-45cl2  -c debug -n f5-bnk -it -- bdt_cli help
+```
+
+## 8.3 Testing
 
 Connect to the Access Router and inspect the routes learned via BGP from BNK.
 
