@@ -26,10 +26,11 @@
 
 BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR). Also, the CRDs must be separately deployed in the current BNK release.
 
-All configuration is performed on the Jumphost, from the directory below:
+All configuration is performed on the Jumphost, from the directory below. We will restart bash to update the environment.
 
 ```bash
 cd ~/udf-cne/bnk-2.0.0-ga
+bash
 ```
 
 **Note: By default, the BNKGatewayClass CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will create the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace!**
@@ -261,16 +262,47 @@ kubectl apply -f csrc.yaml -n f5-utils
 state. BNK is pushing our CPU resources on our cluster so some can not start. This one here is
 related to **dssm** so it is okay for now in this lab.
 
+**Wait for all containers (except f5-node-labeler pods) to reach the running state before attempting to configure licencing. This may take a few minutes.**
+
 
 ### Licencing
 
-Licencing is enabled with a JWT token which can be applied by FLO. Re-start Bash to update the alias commands then check the licence, and if necessary apply a new JWT as shown below.
+Licencing is enabled with a JWT token which can be applied by FLO. In this lab, we will apply the licence manually using the CWC API.
+For this lab, a Bash function is used to simplify the API call. You can use ```declare -f cwc-api``` to see what this command does.
+
+If cwc-api does not return anything, CWC is still starting. Wait a minute and try again.
 
 ```bash
-bash
 cwc-api
+```
+
+The typical output is below:
+
+```bash
+{
+  "InitialRegistrationStatus": {
+    "ClusterDetails": {
+      "Name": "My Cluster"
+    },
+    "LicenseDetails": {},
+    "LicenseStatus": {
+      "State": "Device Registration Failed",
+      "Error": "Invalid Payload: {\"SignedJwt\":\"SignedJwt is empty\"}",
+      "SuggestedAction": "Please check the payload and reactivate using reactivate/switch API."
+    }
+  },
+  "TelemetryStatus": {}
+}
+```
+
+To activate the licence, use the command below:
+```bash
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
+
+You can use ```cwc-api``` to check the progress of the licencing. It will take 30-60 seconds before the verification is complete. 
+Ensure that ```"State": "Telemetry In Progress"``` before proceeding.
+
 
 ### Production and Development Licences
 
@@ -281,19 +313,34 @@ You can check the JWT with the following command:
 cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
 ```
 
-**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal key - do NOT run the commands below**
+**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal key - do NOT run the commands below** 
+Proceed directly to VLAN creation.
 
 If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and the following additional
 configuration is required to update to licencing keys.
+
+<details markdown=1>
+<summary>Configuration with customer JWT</summary>
+
+If a customer JWT is used for licencing, it is necessary to change to keys the CWC uses to communicate with the F5 licencing server.
+This can be done using the commands below. Note, this step should not be required in later versions of BNK.
+
+**Only** run these commands if the JKU is https://product.apis.f5.com/ee/v1/keys/jwks otherwise the licensing will fail.
 
 ```bash
 helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
 kubectl apply -f cpcl-key.yaml -n f5-utils
 ```
 
-Note, this step should not be required in later versions of BNK.
+Note, if ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
+wrong keys are being used. To change from customer JWT to internal JWT, re-apply the original Helm chart, then perform licencing again, as shown below
 
-**Wait for all containers (except f5-node-labeler pods) to reach the running state before attempting to configure networking. This may take a few minutes.**
+```bash
+helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
+cwc-api reactivate -X POST -d@secrets/latest.jwt
+```
+
+</details>  
 
 ### 4.5 Create vlan
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-LA/spk-custom-resources.html).
@@ -446,14 +493,14 @@ Here is an example output where license was successful from the **f5-spk-cwc** p
 about 3-4 minutes. So if **f5-tmm** configuration isn't showing up past 5 minutes, there might be
 an issue with licensing.
 
-An alias is configured on the Jumphost to make an API call to the CWC to check the licence server.
+An bash function is configured on the Jumphost to make an API call to the CWC to check the licence server.
 
 ```bash
 bash # restart shell if alias not set
-cwc-status
+cwc-api
 ```
 
-You can use ```alias cwc-status``` to get more details on what this alias is doing.
+You can use ```declare -f cwc-api``` to get more details on what this alias is doing.
 
 ```bash
 ubuntu@jumphost:~$ kubectl -n f5-utils logs -f deployments/f5-spk-cwc
