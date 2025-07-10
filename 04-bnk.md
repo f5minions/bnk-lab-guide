@@ -291,7 +291,7 @@ ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$ cwc-api
 }
 ```
 
-To activate the licence, use the command below:
+We need to activate the licence. We use cwc-api to do this as shown below:
 ```bash
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
