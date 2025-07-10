@@ -61,35 +61,11 @@ If you encounter an error saying, **"You don't have deployment resources availab
 
 #### 1.2.2.1 Preinstalled components
 
-The lab includes a pre-build Kubernetes cluster.
-
-Check this cluster is working correctly before proceeding.
-
-```bash
-kubectl get nodes
-```
-
-**If any nodes are 'Not Ready' refer to section 2.1.1 before preceeding**
-
-<details markdown="1">
-<summary>Expand: Expand to see the components of the lab that have bee pre-configured.</summary>
-
-The lab blueprint includes a Kubernetes cluster that has been deployed with the default settings, with the addition of Multus.
+The lab blueprint includes a 5-node Kubernetes cluster that has been deployed with the default settings, with the addition of Multus.
 
 - Container Network Interface [CNI](https://www.cni.dev/) plugins
     - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
-- Container Network Interface (CNI)) - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni/blob/master.md) installed to allow multiple interfaces to pods
-
-
-
-1. Patch `felixconfiguration` to configure Calico CNI to allow VXLAN from **f5-tmm** exposed self-ips:  
-
-    ```bash
-    kubectl patch felixconfiguration default --type='merge' -p='{"spec": {"externalNodesList": ["10.1.20.201"]}}'
-    ```
-
-    - [Calico](https://docs.tigera.io/calico/latest/about) and [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) are installed
-</details>
+    - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) to allow multiple interfaces to pods
 
 
 ### 1.2.3 Capture the Flag
@@ -103,7 +79,6 @@ https://ctf.secure-demo.net
 **Please request a user-name and password if you have not been provide with one**
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
-**Challenges in this section: Challenge 1**
 
 ## 1.3 Lab Environment Configuration
 
