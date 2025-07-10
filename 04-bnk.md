@@ -312,7 +312,7 @@ cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
 **If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal JWT - proceed directly to VLAN creation.***
 
 If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and additional
-configuration is required.
+configuration is required - see below.
 
 <details markdown=1>
 <summary>Configuration with customer JWT</summary>
@@ -328,7 +328,8 @@ kubectl apply -f cpcl-key.yaml -n f5-utils
 ```
 
 If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
-wrong keys are being used. To change from keys for a customer JWT back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again, as shown below
+wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
+as shown below
 
 ```bash
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
