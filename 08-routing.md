@@ -51,7 +51,9 @@ kubectl exec f5-tmm-45cl2 -c f5-tmm-routing -n f5-bnk -it -- imish
 From the IMISH prompt you can run standard ZebOS commands to view the routing on BNK, for example:
 
 ```bash
+f5-tmm-45cl2[0]>show ip route bgp
 f5-tmm-45cl2[0]>show ip bgp summary
+f5-tmm-45cl2[0]>show ip bgp neighbors
 f5-tmm-45cl2[0]>show ip bgp
 f5-tmm-45cl2[0]>show bfd interface 
 ```
