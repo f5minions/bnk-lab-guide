@@ -297,7 +297,7 @@ cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
 You can use ```cwc-api``` to check the progress of the licencing. It will take 30-60 seconds before the verification is complete. 
-Ensure that ```"State": "Telemetry In Progress"``` before proceeding.
+Ensure that ```"State": "Telemetry In Progress"``` before attempting to create VLANs.
 
 
 ### 4.2.1 Production and Development Licences
