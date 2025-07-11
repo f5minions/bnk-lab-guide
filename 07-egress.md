@@ -396,7 +396,7 @@ kubectl -n red exec -it deployments/nginx-deployment -c nginx -- bash
 
 Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.30.0/24)
 ```bash
-curl -Ls 10.1.30.101
+curl 10.1.30.101
 ```
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
