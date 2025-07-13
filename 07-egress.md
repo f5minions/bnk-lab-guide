@@ -195,11 +195,6 @@ This definition is designed to:
 4. Provide overlay connectivity for both IPv4 and IPv6 via self-IPs and peer endpoints.  
 5. Maintain segmentation consistency with VNI `100`.
 
-
-Example of a VXLAN UDP packet encapsulating a TCP packet with an HTTP request in it:
-
-![BNK Egress UDP VxLAN packet](images/VXLAN-demo-UDF-packet.png)
-
 <details markdown=1>
 <summary>Expand: TMM network before vxlan is configured</summary>  
 
