@@ -325,6 +325,8 @@ This can be done using the commands below. Note, this step should not be require
 ```bash
 helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
 kubectl apply -f cpcl-key.yaml -n f5-utils
+
+cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
 If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
@@ -332,6 +334,7 @@ wrong keys are being used. If you need to change back to keys for an internal JW
 as shown below
 
 ```bash
+# ONLY run these commands if you need to revert to an internal JWT
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
