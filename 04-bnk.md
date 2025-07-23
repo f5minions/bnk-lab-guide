@@ -329,6 +329,8 @@ kubectl apply -f cpcl-key.yaml -n f5-utils
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
+If reactivation fails, restart (delete) the CWC pod, and run the reactive command once it is running again.
+
 If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
 wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
 as shown below
