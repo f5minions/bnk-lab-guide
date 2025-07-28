@@ -71,7 +71,7 @@ internal         UNKNOWN        10.1.20.201/24 2001::10:1:20:201/112 fe80::5c4a:
 &nbsp;
 &nbsp; 
 
-> NOTE: Egress traffic must be in different /16 to management. Therefore, CURL to Client must be Destination NAT'd from 10.2.30.101 to 10.1.30.101 in VYOS router
+> NOTE: Egress traffic must be in different /16 to management. Therefore, 10.2.30.101/24 is added as an additional interface on the client.
 
 ### 7.2. Configuration
 Note: YAML files for this are located on Jumphost at `/home/ubuntu/udf-cne/bnk-2.0.0-ga`
@@ -383,7 +383,7 @@ kubectl -n red exec -it deployments/nginx-deployment -c nginx -- bash
 
 Make an egress request to a web server outside of the cluster which is running on the client instance in the **external** subnet (10.2.30.0/24)
 ```bash
-curl 10.1.30.101
+curl 10.2.30.101
 ```
 
 To look for this traffic, go into the f5-tmm debug container and run a `tcpdump` on the `0.0`
@@ -459,16 +459,16 @@ kubectl -n red exec -it deployments/nginx-deployment -c netshoot -- bash
 
 Here is a traceroute showing the egress path:
 ```bash
-nginx-deployment-5d5c868dcd-z9sw8:~# traceroute -n 10.1.30.101
-traceroute to 10.1.30.101 (10.1.30.101), 30 hops max, 46 byte packets
+nginx-deployment-5d5c868dcd-z9sw8:~# traceroute -n 10.2.30.101
+traceroute to 10.2.30.101 (10.2.30.101), 30 hops max, 46 byte packets
  1  10.1.1.11  0.007 ms  0.008 ms  0.004 ms
  2  10.1.1.1  0.195 ms  0.175 ms  0.181 ms
- 3  10.1.30.101  0.690 ms  0.301 ms  0.288 ms
+ 3  10.2.30.101  0.690 ms  0.301 ms  0.288 ms
  ```
 
  - 10.1.1.11 is **ens5** on the node2 node ip 
  - 10.1.1.1 is **vxlan100** interface on **f5-tmm** container
- - 10.1.30.101 is the web server outside of the cluster
+ - 10.2.30.101 is the web server outside of the cluster
 
 ## Appendix:
 ### Reference to YAML files used in this section
