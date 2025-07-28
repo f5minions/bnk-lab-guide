@@ -125,6 +125,7 @@ kubectl logs deployments/flo-f5-lifecycle-operator -n f5-bnk -f
 Use the `bnk-gatewayclass.yaml` file:  
 
 ```bash
+kubectl apply -f cpcl-key.yaml -n f5-utils #required due to BZ1967881
 kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
 ```
 
@@ -320,34 +321,36 @@ You can check the JWT with the following command:
 cat secrets/latest.jwt | cut -d. -f1 | base64  -d | jq .jku
 ```
 
-**If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal JWT - proceed directly to VLAN creation.***
+**If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used - proceed directly to VLAN creation.**
 
-If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used and additional
-configuration is required - see below.
+If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal JWT - see the process below to change the configuration.
+
 
 <details markdown=1>
-<summary>Configuration with customer JWT</summary>
+<summary>Configuration with internal JWT</summary>
 
-If a customer JWT is used for licencing, it is necessary to change to keys the CWC uses to communicate with the F5 licencing server.
-This can be done using the commands below. Note, this step should not be required in later versions of BNK.
+If a internal JWT is used for licencing, it is necessary to change to keys the CWC uses to communicate with the F5 licencing server.
+This can be done using the commands below. Note, in GA 2.0.0, these are the default values.
 
-**Only** run these commands if the JKU is https://product.apis.f5.com/ee/v1/keys/jwks otherwise the licensing will fail.
+**Only** run these commands if the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, otherwise the licensing will fail.
 
 ```bash
-helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
-kubectl apply -f cpcl-key.yaml -n f5-utils
-
-cwc-api reactivate -X POST -d@secrets/latest.jwt
+helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881-internal.yaml -n f5-bnk
+kubectl delete -f cpcl-key.yaml -n f5-utils
 ```
 
-If reactivation fails, restart (delete) the CWC pod, and run the reactive command once it is running again.
+Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.
+
+```bash
+cwc-api reactivate -X POST -d@secrets/latest.jwt
+```
 
 If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
 wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
 as shown below
 
 ```bash
-# ONLY run these commands if you need to revert to an internal JWT
+# ONLY run these commands if you need to revert to Customer JWT
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
