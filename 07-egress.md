@@ -461,13 +461,13 @@ Here is a traceroute showing the egress path:
 ```bash
 nginx-deployment-5d5c868dcd-z9sw8:~# traceroute -n 10.2.30.101
 traceroute to 10.2.30.101 (10.2.30.101), 30 hops max, 46 byte packets
- 1  10.1.1.11  0.007 ms  0.008 ms  0.004 ms
- 2  10.1.1.1  0.195 ms  0.175 ms  0.181 ms
+ 1  10.1.110.13  0.007 ms  0.008 ms  0.004 ms
+ 2  10.0.0.1  0.195 ms  0.175 ms  0.181 ms
  3  10.2.30.101  0.690 ms  0.301 ms  0.288 ms
  ```
 
- - 10.1.1.11 is **ens5** on the node2 node ip 
- - 10.1.1.1 is **vxlan100** interface on **f5-tmm** container
+ - 10.1.110.13 is **ens6** on the node2 node ip 
+ - 10.0.0.1 is **vxlan100** interface on **f5-tmm** container
  - 10.2.30.101 is the web server outside of the cluster
 
 ## Appendix:
