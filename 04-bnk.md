@@ -61,16 +61,6 @@ f5-ipam-operator-78d9c9d664-njkp8            1/1     Running   0          2m32s
 flo-f5-lifecycle-operator-69d64b587d-dng9g   1/1     Running   0          2m32s
 ```
 
-### 4.1.1.1 Modification for Customer JWT
-
-Currently, this lab is configured with a Customer Key. Enter the following commands now, to avoid needing to
-do the trouble-shooting described in 4.2.1 below.
-
-```bash
-helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 --reuse-values -f flo-values-bz1967881.yaml -n f5-bnk
-kubectl apply -f cpcl-key.yaml -n f5-utils
-```
-
 ### 4.1.2 Deploy BNK
 
 BNK follows the GatewayAPI specification to reduce the dependency of vendor-proprietary CRDs. These are complemented with F5-specific CRDs which add additional functionality.
@@ -92,9 +82,7 @@ In this section, we will configure the GatewayClass CRDs. This will cause FLO to
 
 ```bash
 kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
-
 kubectl apply -f gatewayclass.yaml -n f5-bnk
-
 ```
 
 <details markdown=1>
@@ -113,10 +101,7 @@ No resources found in f5-utils namespace.
 </details>  
 
 ### Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation 
-*Optional:* Open a new session on *Jumphost* and follow the FLO logs
-```
-kubectl logs deployments/flo-f5-lifecycle-operator -n f5-bnk -f
-```  
+*Optional:* Open a new session on *Jumphost* and follow the FLO logs using ```kubectl logs deployments/flo-f5-lifecycle-operator -n f5-bnk -f```  
 
 &nbsp;
 
