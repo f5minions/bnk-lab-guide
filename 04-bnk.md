@@ -337,6 +337,12 @@ as shown below
 ```bash
 # ONLY run these commands if you need to revert to Customer JWT
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
+kubectl apply -f cpcl-key.yaml -n f5-utils
+```
+
+Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.
+
+```bash
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
