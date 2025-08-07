@@ -332,10 +332,14 @@ cwc-api reactivate -X POST -d@secrets/latest.jwt
 
 If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed. Error: crypto/rsa: verification error"``` it is likely the
 wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
-as shown below
+as shown below.
+
+_If using a new Evaluation JWT, it will be necessary to additionally delete the existing license details using the script as show. This is because it
+is not possible to 'reactivate' a trial._
 
 ```bash
 # ONLY run these commands if you need to revert to Customer JWT
+bash license-del.sh #required only if using evaluation JWT
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 kubectl apply -f cpcl-key.yaml -n f5-utils
 ```
