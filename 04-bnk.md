@@ -339,9 +339,9 @@ is not possible to 'reactivate' a trial._
 
 ```bash
 # ONLY run these commands if you need to revert to Customer JWT
-bash license-del.sh #required only if using evaluation JWT
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.7.8-0.3.37 -f flo-values.yaml -n f5-bnk
 kubectl apply -f cpcl-key.yaml -n f5-utils
+bash license-del.sh #required only if using evaluation JWT
 ```
 
 Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.
