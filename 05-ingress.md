@@ -345,6 +345,9 @@ to get the flag
 ssh client curl red.demo.net/flag
 ```
 
+**Verify that the HTTP response shows that the source IP is 10.1.20.x.** If the _source_ address is 10.233.x.x, this indicates the request is routed
+via the CNI and not directly from TMM to the pod. In this case, verify the **internal vlan** is correctly applied. Refer to section 4.3.1 if needed.
+
 DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:
 
 ```bash
