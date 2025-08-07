@@ -334,7 +334,7 @@ If ```cwc-api``` returns ```"Error": "Unverifiable JWT: JWT verification failed.
 wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
 as shown below.
 
-_If using a new Evaluation JWT, it will be necessary to additionally delete the existing license details using the script as show. This is because it
+_If using a new Evaluation JWT, it will be necessary to additionally delete the existing license details using the script as shown. This is because it
 is not possible to 'reactivate' a trial._
 
 ```bash
