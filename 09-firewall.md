@@ -125,7 +125,7 @@ kubectl apply -f red-netpol.yaml -n red
 kubectl run test-pod --rm -it --image=nicolaka/netshoot --restart=Never -- curl -sm 2 http://10.233.71.10:8080
 ```
 
-The red namespace can no longer accessed directly.
+The red namespace can no longer be accessed directly, ensuring policies in BNK cannot be bypassed.
 
 
 ### 9.5 Removing Firewall
