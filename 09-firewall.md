@@ -104,7 +104,31 @@ However, we can still access the blue namespace from the red namespace. We can c
 kubectl exec deployments/nginx-deployment -c netshoot -n red -- curl https://blue.secure-demo.net
 ```
 
-### 9.4 Removing Firewall
+### 9.4 East-West (Inter-Namespace) Traffic with Network policies
+
+Using different IP pools is the recommended approach for separation between Namespaces. However, in some cases, this may not be 
+possible - for example if Calico is not used as the CNI. In this case, Kubernetes Network Polices can be configured to enforce isolation.
+
+Create a temporary pod in the **default** namespace, and use this to attempt to directly access a pod in the **red** namespace. 
+Note, use ```kubectl get pods -n red -o wide``` to find out the IP address of a red pod.
+
+```bash
+kubectl run test-pod --rm -it --image=nicolaka/netshoot --restart=Never -- curl -sm 2 http://10.233.71.10:8080
+```
+
+This will take a few seconds, but should be successful as pod the default and red namespaces are using the default IP pool.
+
+Now apply a Network Policy for the red namespace, and repeat the test:
+
+```bash
+kubectl apply -f red-netpol.yaml -n red
+kubectl run test-pod --rm -it --image=nicolaka/netshoot --restart=Never -- curl -sm 2 http://10.233.71.10:8080
+```
+
+The red namespace can no longer accessed directly.
+
+
+### 9.5 Removing Firewall
 
 
 After testing the firewall, return the BNK instance to the original configuration by re-apply the bnk-gatewayclass.yaml configuration:
@@ -121,6 +145,7 @@ The 'watch' command allows you to see how FLO performs a rolling upgrade, by mod
 
 - [red-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-fw-policy.yaml)
 - [blue-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-fw-policy.yaml)
+- [red-netpol.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-netpol.yaml)
 
 
 
