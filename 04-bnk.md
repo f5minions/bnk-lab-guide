@@ -33,7 +33,7 @@ cd ~/udf-cne/bnk-2.0.0-ga
 bash
 ```
 
-**Note: By default, the BNKGatewayClass CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will create the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace!**
+**Note: By default, the BNKGatewayClass CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will use the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace!**
 
 From the Jumphost, run the following commands:
 ```bash
