@@ -124,7 +124,7 @@ In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
 
 **Important:**  If using WebShell, make sure you are logged in as "ubuntu" and not "root". If necessary `su` into the "ubuntu" user:
 ```bash
-su -l ubuntu
+sudo su -l ubuntu
 ```
 
 Run the following scripts to get the latest configuration files. This pulls updates to files in the udf-cne directory from a public repo in GitLab.
