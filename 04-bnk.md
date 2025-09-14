@@ -80,11 +80,6 @@ GatewayClass - a Cluster-wide configuration. In BNK, this comprises the followin
 
 In this section, we will configure the GatewayClass CRDs. This will cause FLO to instantiate all the required BNK components, ready for Services to be deployed. We also need to use the GatewayAPI gateway class to associate BNK with the GatewayAPI resources.
 
-```bash
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
-kubectl apply -f gatewayclass.yaml -n f5-bnk
-```
-
 <details markdown=1>
 <summary>Expand: Before deploying BNK, you should see the following in the `f5-bnk` and `f5-utils` namespaces</summary>
 
@@ -258,6 +253,13 @@ kubectl apply -f csrc.yaml -n f5-utils
 **NOTE:** You may also notice some pods in the **f5-utils** namespace that are in the `Pending`
 state. BNK is pushing our CPU resources on our cluster so some can not start. This one here is
 related to **dssm** so it is okay for now in this lab.
+
+### Instantiate the Gateway API GatewayClass CRD  
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
+kubectl apply -f gatewayclass.yaml -n f5-bnk
+```
 
 **Wait for all containers (except f5-node-labeler pods) to reach the running state before attempting to configure licencing. This may take a few minutes.**
 
