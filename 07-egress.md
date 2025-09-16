@@ -173,13 +173,13 @@ spec:
 <summary>Expand: Details of the **spec** section in the egress.yaml:</summary>  
 
 
-| **Field**             | **Description**                                                                                     | **Example Value**       |
-|------------------------|-----------------------------------------------------------------------------------------------------|-------------------------|
-| `dualStackEnabled`     | Indicates whether dual-stack networking (support for both IPv4 and IPv6) is enabled.                | `true`                 |
-| `snatType`             | Specifies the SNAT type being used.                                                                | `SRC_TRANS_SNATPOOL`   |
-| `egressSnatpool`       | Name of the SNAT pool used for egress traffic.                                                     | `red-snat`             |
-| `pseudoCNIConfig`      | Configuration for pseudo-CNI (Container Network Interface).                                         | N/A                    |
-| `pseudoCNIConfig.namespaces` | List of namespaces part of this https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration.                                       | `red`                  |
+| **Field**             | **Description**                                                                                       | **Example Value**      |
+|------------------------|------------------------------------------------------------------------------------------------------|------------------------|
+| `dualStackEnabled`     | Indicates whether dual-stack networking (support for both IPv4 and IPv6) is enabled.                 | `true`                 |
+| `snatType`             | Specifies the SNAT type being used.                                                                  | `SRC_TRANS_SNATPOOL`   |
+| `egressSnatpool`       | Name of the SNAT pool used for egress traffic.                                                       | `red-snat`             |
+| `pseudoCNIConfig`      | Configuration for pseudo-CNI (Container Network Interface).                                          | N/A                    |
+| `pseudoCNIConfig.namespaces` | List of namespaces part of this configuration.                                                 | `red`                  |
 | `pseudoCNIConfig.appPodInterface` | The default pod interface used for routing (assumed to be eth0 unless additional interfaces exist). | `eth0`                 |
 | `pseudoCNIConfig.vxlan.create`     | Determines if a VXLAN tunnel be created.                                                 | `true`                  |
 | `pseudoCNIConfig.vxlan.tmmInterfaceName`     | Specifies the TMM VLAN interface on which the VXLAN is to be created.          | `internal`              |
@@ -191,7 +191,7 @@ spec:
 This definition is designed to:
 1. Enable egress traffic.  
 2. Facilitate communication between Kubernetes worker and DPU nodes using an overlay network decided by BNK if not defined.  
-3. Associate specific tmm interface (`internal`) with the VXLAN https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/uration.  
+3. Associate specific tmm interface (`internal`) with the VXLAN configuration.  
 4. Provide overlay connectivity for both IPv4 and IPv6 via self-IPs and peer endpoints.  
 5. Maintain segmentation consistency with VNI `100`.
 
