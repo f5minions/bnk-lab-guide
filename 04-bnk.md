@@ -2,6 +2,9 @@
 
 [Home page](00-overview.md)
 
+## BNK 2.1.0-GA update
+If you want to deploy v2.1 instead of v2.0, click here: [BNK 2.1 deployment](04-bnk-2.1.md)<br>
+
 <details>
 <summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)<br>  
