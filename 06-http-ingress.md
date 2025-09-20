@@ -115,6 +115,22 @@ ssh client curl https://red.secure-demo.net
 ssh client curl https://red.secure-demo.net/flag
 ```
 
+### 6.3 iRules
+
+**This section is only applicable to BNK 2.1 and later**
+
+The Gateway configuration includes annotations to attach an iRules. The iRule below performs some basic HTTP Header Enrichment.
+```bash
+# test the service without iRule
+ssh client curl blue.demo.net
+
+kubectl apply -f blue-net-policy.yaml -n blue
+kubectl apply -f irule.yaml -n blue # applied to the gateway namespace
+
+# test the service with iRule
+ssh client curl blue.demo.net
+```
+
 
 ## Appendix:
 ### Reference to YAML files used
@@ -130,6 +146,8 @@ ssh client curl https://red.secure-demo.net/flag
 - [blue-app2-conf.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-app2-conf.yaml)
 - [blue-app-https-gateway.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-app-https-gateway.yaml)
 
+- [blue-net-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/upgrade/2.1.0/blue-net-policy.yaml)
+- [irule.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/irule.yaml)
 
 #
 #### Navigation
