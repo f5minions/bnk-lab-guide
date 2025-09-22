@@ -59,6 +59,8 @@ Now apply a Firewall Policy, which drops traffic from specific source addresses:
 kubectl apply -f red-fw-policy.yaml -n red
 ```
 
+**NOTE:** in v2.1, a **BNKSecPolicy** CR must be configured, in addition to the **F5BigFwPolicy**. This in included in the relevant YAML files.
+
 Repeat the tests:
 ```bash
 ssh client curl --interface 10.1.30.101 http://red.demo.net
@@ -144,9 +146,9 @@ The 'watch' command allows you to see how FLO performs a rolling upgrade, by mod
 ### Reference to YAML files used in this section
 
 - [red-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-fw-policy.yaml)
+- [red-fw-policy.yaml with BNKSecPolicy](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/upgrade/2.1.0/red-fw-policy.yaml)
 - [blue-fw-policy.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/blue-fw-policy.yaml)
-- [red-netpol.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-netpol.yaml)
-
+- [blue-fw-policy.yaml with BNKSecPolicy](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/upgrade/2.1.0/blue-fw-policy.yaml)
 
 
 #
