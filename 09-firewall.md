@@ -59,7 +59,7 @@ Now apply a Firewall Policy, which drops traffic from specific source addresses:
 kubectl apply -f red-fw-policy.yaml -n red
 ```
 
-**NOTE:** in v2.1, a **BNKSecPolicy** CR must be configured, in addition to the **F5BigFwPolicy**. This in included in the relevant YAML files.
+**NOTE:** in v2.1, a **BNKSecPolicy** CR must be configured, in addition to the **F5BigFwPolicy**. This is included in the relevant YAML files.
 
 Repeat the tests:
 ```bash
