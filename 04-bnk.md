@@ -1,4 +1,4 @@
-# 4. Deploy BNK [v2.1]
+# 4. Deploy BNK [v2.1.0]
 
 **Updated for 2.1.0-ga deployment**
 
