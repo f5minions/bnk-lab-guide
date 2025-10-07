@@ -1,6 +1,6 @@
 # 4. Deploy BNK [v2.1]
 
-**Update for 2.1.0-ga deployment**
+**Updated for 2.1.0-ga deployment**
 
 If you want to deploy v2.0 instead of v2.1, click here: [BNK deployment](04-bnk-2.0.md)
 
