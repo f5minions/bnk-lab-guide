@@ -245,7 +245,7 @@ related to **dssm** so it is okay for now in this lab.
 ### Instantiate the Gateway API GatewayClass CR  
 
 ```bash
-kubectl apply -f gatewayclass.yaml -n f5-bnk
+kubectl apply -f gatewayclass.yaml
 ```
 
 **Wait for all containers to reach the running state before attempting to configure licencing. This may take a few minutes.**
