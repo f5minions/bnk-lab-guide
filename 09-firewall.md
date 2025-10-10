@@ -44,6 +44,9 @@ blobd_memory="$(kubectl get daemonset f5-tmm -n f5-bnk -o json | jq ".spec.templ
 kubectl patch daemonset f5-tmm -n f5-bnk --type=json -p "[{\"op\": \"replace\",\"path\": \"/spec/template/spec/containers/${blobd_c}/resources/requests/memory\",\"value\": \"${BLOBD_MEMORY_REQUEST}\"}]" 2>&1> /dev/null
 ```
 
+**HINT:** if you hit memory constraints in UDF when running this blueprint, the memory utilisation of DSSM and Observer pods can be reduced by running the following
+script: ```bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/091-modify-resources.sh```
+
 ### 9.2 Test Firewall Policy
 
 Test the HTTP ingress. From the Jumphost, use the following commands to run tests from the Client instance.
