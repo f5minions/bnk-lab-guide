@@ -1,5 +1,5 @@
-# BIG-IP Next for Kubernetes (BNK)
-## EMEA UDF Lab Guide
+# BIG-IP for Kubernetes (BNK)
+## Configuration Guide
  
 1. [Lab Introduction](01-intro.md)  
 1. [Kubernetes configuration](02-kubernetes.md)
