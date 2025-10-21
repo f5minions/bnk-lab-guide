@@ -19,7 +19,7 @@
 
 ## 1.1 Overview
 
-In these labs, we will demonstrate how to configure **Big-IP for Kubernetes 2.0.0 GA** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
+In these labs, we will demonstrate how to configure **Big-IP for Kubernetes (2.0.0 GA or 2.1.0 GA) ** to handle ingress and egress traffic. BNK will be configured to behave as a full proxy, load-balancing traffic from external clients to services within the Kubernetes cluster.
 
 ## 1.2 Prerequisites for labs
 
