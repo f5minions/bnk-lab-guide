@@ -12,16 +12,19 @@
 1. [Firewall](09-firewall.md)
 1. [Analytics](10-analytics.md)
 1. [Trouble-shooting](11-troubleshooting.md)
+1. [Additional Tools](12-tools.md)<br>
+
 
 ## Reference
 * BNK in CloudDocs(*Recommended*): [BNK on Nvidia BlueField-3 DPU Documentation](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/)  
     - **Great docs!** This is the best place to get official details about BNK.
 
 ## Acknowlegements
-The content for much of this lab and this guide has been adapted from several previous F5 UDF labs:
+The content for much of this lab and this guide has been adapted from other F5 content:
 
 * [AppWorld 2025 BNK v2.0.0 LA lab](https://udf.f5.com/b/8e3c029b-104a-42cf-8ed4-0a0e4dcc41e2#documentation) maintained by John Gruber/Chad Wise
 * [SDE UDF Titan lab-base](https://udf.f5.com/b/a3b09330-04c3-4799-9fb4-5dd7d6ee65a5#documentation) maintained by Tim Thomas
+* [BNKboard UI](https://github.com/pdiliberto/bnkboard.git) created Paolo Di Liberto
 
 ## BIG-IP Next for Kubernetes, v2.0.0 GA 
 
