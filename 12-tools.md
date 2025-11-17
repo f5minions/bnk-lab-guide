@@ -101,5 +101,4 @@ Login to BNKboard with the credentials _admin/ilovebnk_ and the explore the inte
 
 
 #### Navigation
-Next: 9. [Analytics](09-analytics.md)  
 Lab Guide [Table of Contents](00-overview.md)
