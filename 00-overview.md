@@ -26,7 +26,7 @@ The content for much of this lab and this guide has been adapted from other F5 c
 * [SDE UDF Titan lab-base](https://udf.f5.com/b/a3b09330-04c3-4799-9fb4-5dd7d6ee65a5#documentation) maintained by Tim Thomas
 * [BNKboard UI](https://github.com/pdiliberto/bnkboard.git) created Paolo Di Liberto
 
-## BIG-IP Next for Kubernetes, v2.0.0 GA 
+## BIG-IP Next for Kubernetes
 
 BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code-bases: SPK, CNF, and BNK. They plan to merge into one common code-base known as BIG-IP Next for Kubernetes (BNK). The internal F5 code-name 'Titan' refers explicitly to the ARM flavor of BNK, intended to run on Nvidia BlueField-3 DPU systems.
 
