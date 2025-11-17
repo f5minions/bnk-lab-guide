@@ -47,7 +47,7 @@ Command examples:
 
 ## 12.2 Install BNK Board
 
-BNK-board is a comprehensive web-based GUI dashboard designed to monitor F5 BNK Gateway/Listeners, 
+BNK-board is a comprehensive web-based GUI dashboard created by Paolo Di Liberto. It is designed to monitor F5 BNK Gateway/Listeners, 
 Egress and associated FW Policies. It provides an intuitive interface to show BNK configurations, 
 Gateway resources, and security policies without needing to interact directly with kubectl commands.
 
