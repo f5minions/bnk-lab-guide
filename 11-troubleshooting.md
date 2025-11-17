@@ -15,6 +15,7 @@
 9. [Firewall](09-firewall.md)<br>  
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
+12. [Additional Tools](12-tools.md)<br>
 </details>
 
 Section 1: [Logs](11-1-logs.md)  
@@ -23,5 +24,5 @@ Section 2: [Qkview](11-2-qkview.md)
 Top Page: [BIG-IP NEXT for Kubernetes, V2.0.0 UDF Lab Introduction-Overview](00-overview.md)  
 
 #### Navigation
-Next: 11.1. [Trobleshooting - Logs](11-1-logs.md)  
+Next: 12. [Additional Tools](12-tools.md)
 Lab Guide [Table of Contents](00-overview.md)
