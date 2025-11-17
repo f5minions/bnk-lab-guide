@@ -15,6 +15,7 @@
 9. [Firewall](09-firewall.md)<br>  
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
+12. [Additional Tools](12-tools.md)<br>
 </details>
 
 ## 8.1 Configure eBGP
