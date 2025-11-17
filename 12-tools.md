@@ -18,6 +18,9 @@
 12. [Additional Tools](12-tools.md)<br>
 </details>
 
+* CNE-tools
+* BNKboard
+
 ## 12.1 Install CNE-Tools
 
 CNE-tools is a collection of scripts which can simplify basic operations when using BNK. 
@@ -71,21 +74,21 @@ docker compose up --build -d
 
 ### 12.2.1 Add UDF Access Method
 
-From the UDF UI, add an *Access Method* to the *Jumphost* to allow access via a web browser.
+From the UDF UI, add an _Access Method_ to the _Jumphost_ to allow access via a web browser.
 
 ![BNKboard Access Method](images/bnkboard-access.png)
 
 Use the following configuration:
-* Name: *BNKboard*
-* Protocol: *HTTPS*
-* Instance: *10.1.1.6*
-* Port: *8080*
+* Name: _BNKboard_
+* Protocol: _HTTPS_
+* Instance: _10.1.1.6_
+* Port: _8080_
 
 Save the configuration, then access BNKboard using the button in UDF.
 
 ### 12.2.2 Explore BNK Board
 
-Login to BNKboard with the credentials *admin/ilovebnk* and the explore the interface.
+Login to BNKboard with the credentials _admin/ilovebnk_ and the explore the interface.
 
 ![BNKboard](images/bnkboard-overview.png)
 
