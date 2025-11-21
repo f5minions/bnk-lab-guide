@@ -68,7 +68,7 @@ Then install BNK Board with docker:
 ```bash
 cd ~/bnkboard
 docker compose version # check docker is installed
-docker compose up --build -d
+sudo docker compose up --build -d
 ```
 
 
