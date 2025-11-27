@@ -312,10 +312,12 @@ This can be done using the commands below. Note, in 2.1, there are **NO** defaul
 ```bash
 helm upgrade flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.198.4-0.1.36 --reuse-values -f flo-values-cpcl-internal.yaml -n f5-bnk
 ```
+**Note:** if using a different version, use ```helm list -A``` to get the version information.
 
 Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.
 
 ```bash
+kubectl rollout restart deployment f5-spk-cwc -n f5-utils
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
@@ -331,10 +333,12 @@ is not possible to 'reactivate' a trial._
 helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.198.4-0.1.36 -f flo-values-cpcl.yaml -n f5-bnk
 bash license-del.sh #required only if using evaluation JWT
 ```
+**Note:** if using a different version, use ```helm list -A``` to get the version information.
 
 Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.
 
 ```bash
+kubectl rollout restart deployment f5-spk-cwc -n f5-utils
 cwc-api reactivate -X POST -d@secrets/latest.jwt
 ```
 
