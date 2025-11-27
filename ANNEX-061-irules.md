@@ -1,4 +1,4 @@
-## iRules
+## ANNEX: iRules in 2.0.0-GA-EHF-1
 
 In BNK, v2.1.0, it will be possible to attach iRules to BNK Gateways. This section uses a preview release to demonstrate the iRules functions 
 and so some additional commands are required to upgrade the BNK deployment. These will not be required in the future.
