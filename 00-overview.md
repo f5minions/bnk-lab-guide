@@ -12,8 +12,8 @@
 1. [Firewall](09-firewall.md)
 1. [Analytics](10-analytics.md)
 1. [Trouble-shooting](11-troubleshooting.md)
-1. [Additional Tools](12-tools.md)
-ANNEX [Specific configurations](ANNEX-00-index.md)  <br>
+1. [Additional Tools](12-tools.md)<br>
+ANNEX [Specific configurations](ANNEX-00-index.md)<br>
 
 
 ## Reference
