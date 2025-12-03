@@ -45,20 +45,19 @@ and remote nodes.
 Verify the external server can be reached from red app pods on workload nodes:
 
 ```bash
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl exec nginx-deployment-7784db4457-9sxtt -n red -c netshoot -it -- curl 10.2.30.101 # node 3
+ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl exec nginx-deployment-7784db4457-9b7j5 -n red -c netshoot -it -- curl 10.2.30.101 # node 2
 External App 
-172.16.201.223:48675-->10.2.30.101:80
+172.16.201.221:37016-->10.2.30.101:80
 ```
 
 Also verify the external server can be reached from red app pods on TMM nodes:
-
 ```bash
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl exec nginx-deployment-7784db4457-v28qs -n red -c netshoot -it -- curl 10.2.30.101 # node 5
+ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl exec nginx-deployment-7784db4457-ndgj6 -n red -c netshoot -it -- curl 10.2.30.101 # node 4
 External App 
-172.16.201.223:55807-->10.2.30.101:80
+172.16.201.221:2833-->10.2.30.101:80
 ```
 
-Use ```kubectl exec f5-tmm-fp7ng -n f5-bnk -c debug -it -- tcpdump -nnni 0.0:nnn host 10.2.30.101 # node5``` to verify the traffic is
+Use ```kubectl exec f5-tmm-fp7ng -n f5-bnk -c debug -it -- tcpdump -nnni 0.0:nnn host 10.2.30.101 # node4``` to verify the traffic is
 arriving correctly via the VXLAN tunnel.
 
 ## Appendix:
