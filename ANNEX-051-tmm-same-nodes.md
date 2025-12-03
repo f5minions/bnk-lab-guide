@@ -5,8 +5,14 @@ TMM pods are typically deployed on different nodes to the application workloads 
 
 It is possible to deploy workloads on the same node as TMM. In this case, connectivity must be
 provisioned to allow the TMM internal interface to reach the host networking. This can be done
-using an external switch. Alternatively, an additional **macvlan-host** interface can be created
+using an external switch. 
+
+![BNK Egress with external networking](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/images/egress-samenode.png)
+
+Alternatively, an additional **macvlan-host** interface can be created
 on the host.
+
+![BNK Egress with macvlan-host](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/images/egress-samenode-macvlan.png)
 
 The networking configuration can be found at
 [030-deploy-dpu-conf.sh](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu-conf.sh)
@@ -41,7 +47,7 @@ External App
 172.16.201.223:48675-->10.2.30.101:80
 ```
 
-Also verify the external server can be reached from red app pods on workload nodes:
+Also verify the external server can be reached from red app pods on TMM nodes:
 
 ```bash
 ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl exec nginx-deployment-7784db4457-v28qs -n red -c netshoot -it -- curl 10.2.30.101 # node 5
@@ -49,6 +55,8 @@ External App
 172.16.201.223:55807-->10.2.30.101:80
 ```
 
+Use ```kubectl exec f5-tmm-fp7ng -n f5-bnk -c debug -it -- tcpdump -nnni 0.0:nnn host 10.2.30.101 # node5``` to verify the traffic is
+arriving correctly via the VXLAN tunnel.
 
 ## Appendix:
 ### Reference to files used in this section
