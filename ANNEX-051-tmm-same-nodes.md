@@ -18,11 +18,11 @@ The networking configuration can be found at
 
 [030-deploy-dpu-conf.sh](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu-conf.sh33#)
 
-##Pre-requistes
+## Pre-requistes
 
 Deploy BNK v2.1.0 [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/04-bnk.md)] with L4 Ingress [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/05-ingress.md)] and Egress [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/07-egress.md)].
 
-##Configuration
+## Configuration
 
 ```bash
 # enable CRSC on all nodes
@@ -33,14 +33,14 @@ kubectl patch daemonset f5-spk-csrc -n f5-utils --type merge -p '{"spec":{"templ
 kubectl apply -f ~/udf-cne/bnk-2.1.0-ga/test-app-dpu.yaml -n red
 ```
 
-###Test Ingress
+### Test Ingress
 
 Use ```kubectl get pods -n red -o wide``` to confirm red application is now running on the TMM nodes.
 
 Use ```ssh client curl red.demo.net``` several times to verify the application is accessible via TMM on both local
 and remote nodes.
 
-###Test Egress
+### Test Egress
 
 Verify the external server can be reached from red app pods on workload nodes:
 
