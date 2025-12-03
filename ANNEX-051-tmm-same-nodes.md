@@ -19,7 +19,7 @@ and Egress [[link](see https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/07-e
 
 ```bash
 # enable CRSC on all nodes
-kubectl set env daemonset -n f5-utils f5-spk-csrc DISABLE_CHECKSUM_OFFLOAD=false # important
+kubectl set env daemonset -n f5-utils f5-spk-csrc DISABLE_CHECKSUM_OFFLOAD=true # important
 kubectl patch daemonset f5-spk-csrc -n f5-utils --type merge -p '{"spec":{"template":{"spec":{"tolerations":[{"key":"dpu","operator":"Equal","value":"true","effect":"NoSchedule"}],"affinity":null,"nodeSelector":null}}}}'
 
 #move red app to TMM nodes
