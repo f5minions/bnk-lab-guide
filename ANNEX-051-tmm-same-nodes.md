@@ -6,14 +6,10 @@ TMM pods are typically deployed on different nodes to the application workloads 
 It is possible to deploy workloads on the same node as TMM. In this case, connectivity must be
 provisioned to allow the TMM internal interface to reach the host networking. This can be done
 using an external switch. 
-
 ![BNK Egress with external networking](images/egress-samenode.png)
-
 Alternatively, an additional **macvlan-host** interface can be created
 on the host. This is the configuration used in this lab.
-
 ![BNK Egress with macvlan-host](images/egress-samenode-macvlan.png)
-
 The networking configuration can be found at
 [030-deploy-dpu-conf.sh](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu-conf.sh)
 
