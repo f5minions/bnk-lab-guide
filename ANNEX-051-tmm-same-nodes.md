@@ -19,7 +19,7 @@ The networking configuration can be found at
 [030-deploy-dpu-conf.sh](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/scripts/deploy/030-deploy-dpu-conf.sh)
 
 **Pre-requistes:** Deploy BNK v2.1.0 [link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/04-bnk.md)
- with L4 [link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/05-ingress.md) Ingress 
+ with L4 Ingress [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/05-ingress.md)]  
 and Egress [link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/07-egress.md).
 
 ```bash
