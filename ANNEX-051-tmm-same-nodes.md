@@ -10,7 +10,7 @@ using an external switch.
 ![BNK Egress with external networking](images/egress-samenode.png)
 
 Alternatively, an additional **macvlan-host** interface can be created
-on the host.
+on the host. This is the configuration used in this lab.
 
 ![BNK Egress with macvlan-host](images/egress-samenode-macvlan.png)
 
