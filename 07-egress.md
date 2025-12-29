@@ -346,8 +346,8 @@ tries to also exclude the mgmt node traffic from being processed by **f5-tmm**. 
 find the netmask so it will always use `/16`. Our node mgmt network is `10.1.1.0/24`. And since it
 can not find the netmask, it uses `10.1.0.0/16` as an entry. This became a problem if your
 **external** SelfIP falls under the 10.1.0.0/16 entry. That was the case for us in this lab and
-that is the reason why we had to use a completely different network.
-**Notice the new entry `32276:  from 10.233.118.154 lookup defaultredipv4276`.** 
+that is the reason why we had to use a completely different network. (Note: this behaviour is fixed with BZ 2122957)
+**Notice the new entry `32276:  from 10.233.118.154 lookup default_red_ipv4_276`.** 
 
 We can look deeper into the new table:
 ```bash
