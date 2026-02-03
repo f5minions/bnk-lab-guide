@@ -154,6 +154,7 @@ If you do **not** use the script above, you must manually perform each step. Run
 After running these scripts, go to the initial [Kubernetes configuration](02-kubernetes.md) (section 2).
 
 ```bash
+# DO NOT RUN THESE SCRIPTS IF YOU COMPLETED SECTION 1.3.2 - GO DIRECTLY TO BNK DEPLOYMENT
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/011-deploy-jumphost-conf.sh
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/012-deploy-client-conf.sh
 bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/013-deploy-router-conf.sh
