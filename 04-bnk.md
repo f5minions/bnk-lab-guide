@@ -2,7 +2,8 @@
 
 **Updated for 2.1.0-ga deployment**
 
-If you want to deploy v2.0 instead of v2.1, click here: [BNK v2.0 deployment](04-bnk-2.0.md)
+If you want to deploy v2.0 instead of v2.1, click here: [BNK v2.0 deployment](04-bnk-2.0.md)<br>
+If you want to deploy v2.2 instead of v2.1, click here: [BNK v2.2 deployment](04-bnk-2.2.md)
 
 [Home page](00-overview.md)
 
