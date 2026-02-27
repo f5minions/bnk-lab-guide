@@ -73,6 +73,8 @@ kubectl get nodes
 Do not worry if any nodes are "Not Ready" at this stage - this will be addressed during the initial deployment. If any nodes are still nodes are still not 
 ready when starting section 4, then they can be manually restarted as shown in section 2.
 
+NOTE: if this command fails at this stage, do not worry - try again after the environment has been configured as shown below.
+
 - Container Network Interface [CNI](https://www.cni.dev/) plugins
     - [Calico](https://docs.tigera.io/calico/latest/about) to handle the default k8s networking
     - [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) to allow multiple interfaces to pods
