@@ -1,9 +1,9 @@
-# 4. Deploy BNK [v2.1.0]
+# 4. Deploy BNK [v2.2.0]
 
-**Updated for 2.1.0-ga deployment**
+**Updated for 2.2.0-ga deployment**
 
-If you want to deploy v2.0 instead of v2.1, click here: [BNK v2.0 deployment](04-bnk-2.0.md)<br>
-If you want to deploy v2.2 instead of v2.1, click here: [BNK v2.2 deployment](04-bnk-2.2.md)
+If you want to deploy v2.0 instead of v2.2, click here: [BNK v2.0 deployment](04-bnk-2.0.md)<br>
+If you want to deploy v2.1 instead of v2.2, click here: [BNK v2.1 deployment](04-bnk.md)
 
 [Home page](00-overview.md)
 
@@ -32,14 +32,14 @@ If you want to deploy v2.2 instead of v2.1, click here: [BNK v2.2 deployment](04
 
 BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR).
 
-All configuration is performed on the Jumphost, from the ~/udf-cne/bnk-2.1.0-ga/ directory. We will create a new directory for v2.1 and 
+All configuration is performed on the Jumphost, from the ~/udf-cne/bnk-2.2.0-ga/ directory. We will create a new directory for v2.2 and 
 restart bash to update the environment.
 
 ```bash
-source ~/udf-cne/bnk-2.0.0-ga/scripts/upgrade/2.1.0/update-environment.sh
+source ~/udf-cne/bnk-2.0.0-ga/scripts/upgrade/2.2.0/update-environment.sh
 ```
 
-**Note: By default, the BNKGatewayClass CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will use the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace!**
+**Note: By default, the CNEinstance CR deployment will install the product in the ```default``` namespace. However, this approach is not recommended. Therefore, we will use the ```f5-bnk``` for BNK deployment. Ensure you configure resources in the correct namespace!**
 
 From the Jumphost, run the following commands:
 ```bash
@@ -51,13 +51,13 @@ kubectl apply -f far-secret.yaml -n f5-utils
 cat cne_pull_64.json | helm registry login -u _json_key_base64 --password-stdin repo.f5.com
 
 # Deploy F5 Lifecycle Operator (FLO)
-helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v1.198.4-0.1.36 -f flo-values.yaml -n f5-bnk
+helm upgrade --install flo oci://repo.f5.com/charts/f5-lifecycle-operator --version v2.9.27-0.2.10 -f flo-values.yaml -n f5-bnk
 ```
 
 check the operator pod is running
 
 ```bash
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl get pods -n f5-bnk
+ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$ kubectl get pods -n f5-bnk
 NAME                                         READY   STATUS    RESTARTS   AGE
 flo-f5-lifecycle-operator-69d64b587d-dng9g   1/1     Running   0          2m32s
 ```
@@ -66,15 +66,15 @@ flo-f5-lifecycle-operator-69d64b587d-dng9g   1/1     Running   0          2m32s
 
 BNK follows the GatewayAPI specification to reduce the dependency of vendor-proprietary CRDs. These are complemented with F5-specific CRDs which add additional functionality.
 
-**Note:** In BNK 2.1, FLO automatically installs the required CRDs. However, if there are previous CRDs that have been manually deployed, they will not be updated.
-The script ~/udf-cne/bnk-2.1.0-ga/scripts/upgrade/2.1.0/delete-crds.sh can be used to delete the existing CRDs.
+**Note:** In BNK 2.2, FLO automatically installs the required CRDs. However, if there are previous CRDs that have been manually deployed, they will not be updated.
+The script ~/udf-cne/bnk-2.2.0-ga/scripts/upgrade/2.2.0/delete-crds.sh can be used to delete the existing CRDs.
 
 Deployment of Gateways is performed at two levels:
 
 GatewayClass - a Cluster-wide configuration. In BNK, this comprises the following objects:
 
 **GatewayClass**
-- BNKGatewayClass (F5 CRD)
+- CNEinstance (F5 CRD)
 - GatewayClass (GatewayAPI CRD)<br>
 
 **Gateways**
@@ -86,11 +86,11 @@ In this section, we will configure the GatewayClasses. This will cause FLO to in
 <summary>Expand: Before deploying BNK, you should see the following in the `f5-bnk` and `f5-utils` namespaces</summary>
 
 ```bash
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl get pods -n f5-bnk
+ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$ kubectl get pods -n f5-bnk
 NAME                                         READY   STATUS     RESTARTS        AGE
 flo-f5-lifecycle-operator-5db565fc76-pnwsr   2/2     Running    0               8h
 
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ kubectl -n f5-utils get pods
+ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$ kubectl -n f5-utils get pods
 No resources found in f5-utils namespace.
 ```
 
@@ -101,15 +101,17 @@ No resources found in f5-utils namespace.
 
 &nbsp;
 
-### Instantiate the BNKGatewayClass  
+### Instantiate the CNEinstance 
 
-Use the `bnk-gatewayclass.yaml` file:  
+**Note from v2.2.0, the BNKgatewayclass CR is replaced by the more general CNEinstance CR**
+
+Use the `cne-instance.yaml` file:  
 
 ```bash
-kubectl apply -f bnk-gatewayclass.yaml -n f5-bnk
+kubectl apply -f cne-instance.yaml -n f5-bnk
 ```
 
-The YAML configuration below describes a Custom Resource (CR) for a Kubernetes cluster with the `BNKGatewayClass`
+The YAML configuration below describes a Custom Resource (CR) for a Kubernetes cluster with the `CNEinstance`
 resource type. The resource is defined within the Kubernetes ecosystem under the `k8s.f5.com/v1`
 API group and is used by FLO to deploy BNK.
 
@@ -119,14 +121,20 @@ Let’s look at the spec section of the YAML:
 
 ```yaml
 apiVersion: k8s.f5.com/v1
-kind: BNKGatewayClass
+kind: CNEInstance
 metadata:
-  labels:
-    app.kubernetes.io/name: f5-lifecycle-operator
-  name: my-bnkgatewayclass
+  name: "f5-cne-controller"
+  namespace: f5-bnk
 spec:
-  manifestVersion: "2.1.0-3.1736.1-0.1.27"
-  containerPlatform: Generic
+  product:
+    gatewayAPI: true
+    type: BNK
+  manifestVersion: 2.2.0-3.2226.0-0.0.385
+  wholeCluster: true
+  storageClassName: nfs
+  dpu:
+    enabled: false
+  # containerPlatform: Generic # moved to flo-values in v2.2.0
   # Disable telemetry
   telemetry:
     loggingSubsystem:
@@ -136,8 +144,8 @@ spec:
   certificate:
     clusterIssuer: bnk-ca-cluster-issuer
   deploymentSize: "Small"
-  image:
-    repository: "repo.f5.com/images"
+  registry:
+    uri: "repo.f5.com"
     imagePullSecrets:
     - name: far-secret
     imagePullPolicy: Always
@@ -149,32 +157,47 @@ spec:
   # CSRC Egress
   pseudoCNI:
     enabled: true
-  # BGP: Disable
+  # BGP
   dynamicRouting:
     enabled: true
   # Core dump files
   coreCollection:
     enabled: false
-  # AFM: Disable
+  
+  # AFM
+  # for testing, reduce resources required by pod
   firewallACL:
-    enabled: false
+    enabled: false # firewallACL
 
   advanced:
+  # use demo mode for deployment in UDF
     demoMode:
       enabled: true
+  # enable maintenanceMode using kubectl patch
     maintenanceMode:
       enabled: false
     pseudoCNI:
       env:
+      - name: "DISABLE_CHECKSUM_OFFLOAD" # required for smae-node egress in VM environment
+        value: "true"
       - name: "EXCLUDE_CIDR"
-        value: "10.233.64.0/18,10.233.0.0/18"
+        value: "100.96.8.0/11,100.96.0.0/11"
     tmm:
       env:
       - name: "TMM_CALICO_ROUTER"
         value: "default"
-      # Below is specific to VM environments only, like the one here in UDF.
       - name: "TMM_MAPRES_ADDL_VETHS_ON_DP"
         value: "true"
+      - name: "TMM_K8S_ROUTES"
+        value: "169.254.0.0/16,10.233.0.0/16"
+        
+    envDiscovery: # added for CNE v2.2.0
+      enabled: false
+      stopOnFail: true
+      runAfterSuccess: true
+      disableCheckVFs: true
+      disableCheckSFConfig: false
+      disableCheckTaints: false
 ```
 
 ##### **What Does This YAML Configuration Achieve?**
@@ -182,7 +205,6 @@ spec:
 | **Field**                                | **Details**                                                                                                    |
 |------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | **`manifestVersion`**                    | Specifies the BNK Version to use, also known as the manifest version. It has versions all containers when BNK is deployed. |
-| **`containerPlatform`**                  | Specifies the platform where BNK is deployed on, in the case it is a generic k8s cluster.                                 |
 | **`telemetry.loggingSubsystem.enabled`** | Enable/Disable the FluentBit Sidecar         |
 | **`telemetry.metricSubsystem.enabled`**  | Enable/Disable Toda Stats in the f5-tmm pod         |
 | **`certificate`**                        | Specifies the name of your ClusterIssuer from Cert Manager     |
@@ -200,11 +222,11 @@ spec:
 **NOTE:** We are adding the `TMM_MAPRES_ADDL_VETHS_ON_DP` variable to **f5-tmm** because this is a
 VM specific environment.
 
-Take a look at the [BNKGatewayClass CR](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.1.0-GA/bnk-gatewayclass-parameters.html?highlight=bnkgatewayclass)
+Take a look at the [CNEinstance CR](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.2.0-GA/bnk-gatewayclass-parameters.html?highlight=bnkgatewayclass)
 and the [Install BIG-IP Next for Kubernetes](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.1.0-GA/bnk-install-bnk.html)
 pages for additional details.
 
-This YAML file creates an `BNKGatewayClass` custom resource which BNK will get deployed though FLO.
+This YAML file creates an `CNEinstance` custom resource which BNK will get deployed though FLO.
 Ensure that:
 - The `networkAttachment` names (`external-net`, `internal-net`) correspond to valid
 NetworkAttachmentDefinitions in the cluster.
@@ -265,7 +287,7 @@ Run ```cwc-api``` to check the CWC status. The typical output is below. If it do
 Wait a minute and try again.
 
 ```bash
-ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$ cwc-api
+ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$ cwc-api
 {
   "InitialRegistrationStatus": {
     "ClusterDetails": {
@@ -293,7 +315,7 @@ Ensure that ```"State": "Telemetry In Progress"``` before attempting to create V
 
 ### 4.2.1 Production and Development Licences
 
-In BNK 2.1.0, the licencing process is slightly different depending on whether you are using External Production (customer) or Internal Development (F5) licences.
+In BNK 2.2.0, the licencing process is slightly different depending on whether you are using External Production (customer) or Internal Development (F5) licences.
 You can check the JWT with the following command:
 
 ```bash
@@ -309,7 +331,7 @@ If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are u
 <summary>Configuration with internal JWT</summary>
 
 If a internal JWT is used for licencing, it is necessary to change to keys the CWC uses to communicate with the F5 licencing server.
-This can be done using the commands below. Note, in 2.1, there are **NO** default values.
+This can be done using the commands below. Note, in 2.2, there are **NO** default values.
 
 **Only** run these commands if the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, otherwise the licensing will fail.
 
@@ -349,7 +371,7 @@ cwc-api reactivate -X POST -d@secrets/latest.jwt
 </details>  
 
 ### 4.3 Create vlan
-The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.1.0-GA/spk-custom-resources.html).
+The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the [BIG-IP Next for Kubernetes CRs](https://clouddocs.f5.com/bigip-next-for-kubernetes/2.2.0-GA/spk-custom-resources.html).
 
 Let's first look at the tmm network interface configuration before the SPKVLAN is instantiated.
 You can run the following command below to view interface details.  
@@ -538,11 +560,11 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 ## Appendix:
 ### Reference to YAML files used in this section
 
-- [flo-values.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.1.0-ga/flo-values.yaml) [not in repo]
-- [gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/gatewayclass.yaml)
-- [bnk-gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.1.0-ga/bnk-gatewayclass.yaml) [not in repo]
-- [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml)
-- [internal-vlan.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/internal-vlan.yaml)
+- [flo-values.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/flo-values.yaml)
+- [gatewayclass.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/gatewayclass.yaml)
+- [cne-instance.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/cne-instance.yaml)
+- [csrc.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/csrc.yaml)
+- [internal-vlan.yaml](https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/internal-vlan.yaml)
 
 
 
@@ -550,3 +572,4 @@ ubuntu@jumphost:~$ kubectl -n f5-utils get secrets licensestatus --template={{.d
 #### Navigation
 Next: 5. [L4 Ingress](05-ingress.md)  
 Lab Guide [Table of Contents](00-overview.md)
+
