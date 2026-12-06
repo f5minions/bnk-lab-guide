@@ -1,0 +1,8 @@
+site_name: BNK Lab Guide
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+theme:
+  name: material
+  language: ko
+nav:
+  - 개요: index.md
+  - 1. 환경 준비: 01-xxx.md
