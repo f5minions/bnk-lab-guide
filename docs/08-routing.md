@@ -2,7 +2,7 @@
 
 [Home page](00-overview.md)
 
-<details>
+<details markdown="1">
 <summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
@@ -86,5 +86,5 @@ show bfd peers brief
 
 
 #### Navigation
-Next: 9. [Analytics](09-analytics.md)  
+Next: 9. [Firewall](09-firewall.md)  
 Lab Guide [Table of Contents](00-overview.md)

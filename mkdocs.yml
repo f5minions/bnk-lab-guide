@@ -1,8 +1,74 @@
-site_name: BNK Lab Guide
-site_url: !ENV READTHEDOCS_CANONICAL_URL
+site_name: BIG-IP Next for Kubernetes (BNK) Lab Guide
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "http://127.0.0.1:8000/"]
+repo_url: https://github.com/f5minions/bnk-lab-guide
+edit_uri: edit/main/docs/
+docs_dir: docs
+
 theme:
   name: material
   language: ko
+  logo: assets/f5-logo-white.png
+  favicon: assets/f5-logo-red.png
+  palette:
+    - scheme: default
+      primary: red
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드
+    - scheme: slate
+      primary: red
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        index.md: 00-overview.md
+
+exclude_docs: |
+  *.pptx
+  images/*.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
 nav:
-  - 개요: index.md
-  - 1. 환경 준비: 01-xxx.md
+  - 개요: 00-overview.md
+  - 실습 가이드:
+      - 1. Lab Introduction: 01-intro.md
+      - 2. Kubernetes 구성: 02-kubernetes.md
+      - 3. DPU 구성: 03-dpu.md
+      - 4. BNK 배포: 04-bnk.md
+      - 5. L4 Ingress: 05-ingress.md
+      - 6. HTTP Ingress: 06-http-ingress.md
+      - 7. Egress: 07-egress.md
+      - 8. BGP Routing: 08-routing.md
+      - 9. Firewall: 09-firewall.md
+      - 10. Analytics: 10-analytics.md
+      - 11. Trouble-shooting:
+          - 11-troubleshooting.md
+          - 11.1 Logs: 11-1-logs.md
+          - 11.2 Qkview: 11-2-qkview.md
+      - 12. Additional Tools: 12-tools.md
+  - ANNEX:
+      - ANNEX-00-index.md
+      - TMM 노드에 워크로드 배포: ANNEX-051-tmm-same-nodes.md
+      - iRules (2.0.0-GA-EHF-1): ANNEX-061-irules.md

@@ -2,7 +2,7 @@
 
 [Home page](00-overview.md)
 
-<details>
+<details markdown="1">
 <summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
@@ -140,7 +140,7 @@ kubectl apply -f egress.yaml -n f5-bnk
 
 **It may take a few minutes for the egress routing to be configured. If this does not happen, delete and re-apply the egress CR to ensure BNK is correctly configured**
 
-<details>
+<details markdown="1">
 <summary>Expand: The contents of `egress.yaml`:</summary>    
 
 **Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.**

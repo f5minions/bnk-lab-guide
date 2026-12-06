@@ -7,7 +7,7 @@ If you want to deploy v2.1 instead of v2.2, click here: [BNK v2.1 deployment](04
 
 [Home page](00-overview.md)
 
-<details>
+<details markdown="1">
 <summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  

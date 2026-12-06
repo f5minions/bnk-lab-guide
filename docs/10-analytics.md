@@ -2,7 +2,7 @@
 
 [Home page](00-overview.md)
 
-<details>
+<details markdown="1">
 <summary>Table of Contents</summary>
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  

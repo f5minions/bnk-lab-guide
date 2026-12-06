@@ -20,7 +20,7 @@ The networking configuration can be found at
 
 ## Pre-requistes
 
-Deploy BNK v2.1.0 [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/04-bnk.md)] with L4 Ingress [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/05-ingress.md)] and Egress [[link](https://gitlab.com/etlawby/bnk-lab-guide/-/blob/main/07-egress.md)].
+Deploy BNK v2.1.0 [[link](04-bnk.md)] with L4 Ingress [[link](05-ingress.md)] and Egress [[link](07-egress.md)].
 
 ## Configuration
 
