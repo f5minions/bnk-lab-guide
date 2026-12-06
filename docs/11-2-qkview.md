@@ -108,7 +108,8 @@ The certificates required are:
     }
     ```
 
-    </details>
+    
+</details>
 
 1. Now lets go ahead and create a QKView via the API.
     ```bash
@@ -253,7 +254,8 @@ collecting the **qkview**, you will see those messages in the response.
       }
     }
     ```
-    </details>
+    
+</details>
 
 1. We can now download this qkview.
 
@@ -331,7 +333,8 @@ will untar this file.
     drwxrwxr-x  3 ubuntu ubuntu 4096 Apr 22 07:28 f5-tmm
     drwxrwxr-x  3 ubuntu ubuntu 4096 Apr 22 07:28 flo-f5-lifecycle-operator
     ```
-    </details>
+    
+</details>
 
 1. Within each of the folders are log files. You can use your tool of choice, such as `less`, to
 view the logs.

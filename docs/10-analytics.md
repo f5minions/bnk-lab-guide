@@ -4,6 +4,7 @@
 
 <details markdown="1">
 <summary>Table of Contents</summary>
+
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
 3. [DPU configuration](03-dpu.md)<br>  
@@ -16,6 +17,7 @@
 10. [Analytics](10-analytics.md)<br>  
 11. [Troubleshooting](11-troubleshooting.md)<br>
 12. [Additional Tools](12-tools.md)<br>
+
 </details>
 
 ## 10.1 Deploy Prometheus and Grafana

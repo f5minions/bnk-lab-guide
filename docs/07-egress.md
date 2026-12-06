@@ -4,6 +4,7 @@
 
 <details markdown="1">
 <summary>Table of Contents</summary>
+
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
 3. [DPU configuration](03-dpu.md)<br>  
@@ -16,6 +17,7 @@
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 12. [Additional Tools](12-tools.md)<br>
+
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
@@ -167,6 +169,7 @@ spec:
       key: 100
 
 ```
+
 </details>
 
 
@@ -216,6 +219,7 @@ net1.201@net1    DOWN
 blue-vlan        UNKNOWN        10.2.202.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe80::4062:70ff:fe00:a35c/64 
 net1.202@net1    DOWN           
 ```  
+
 </details>  
 
 <details markdown=1>
@@ -239,6 +243,7 @@ blue-vlan        UNKNOWN        10.2.202.202/24 fe80::bc68:8eff:fe78:ceb8/64 fe8
 net1.202@net1    DOWN           
 vxlan100         UNKNOWN        10.0.0.2/17 fd00::2/113 fe80::2cf5:aff:fe00:2/64 fe80::7c3f:4aff:fecb:593/64 
 ```
+
 </details>
 
 

@@ -1,0 +1,955 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Deploy BNK [v2.2.0] &mdash; BNK Lab Guide  문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/f5-logo-red.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8e72191d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=afa94a99"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="5. Configure L4 Ingress" href="05-ingress.html" />
+    <link rel="prev" title="3. Configure DPU Networking" href="03-dpu.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BNK Lab Guide
+              <img src="_static/f5-logo-white.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">개요</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="00-overview.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#configuration-guide">Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes">BIG-IP Next for Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-software-images">BIG-IP Next for Kubernetes Software Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#labels-and-taints">Labels and taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cert-manager">Cert Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cluster-wide-controller">Cluster Wide Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#storage-class">Storage Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-license">BIG-IP Next for Kubernetes License</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#f5-lifecycle-operator-flo">F5 Lifecycle Operator (FLO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#custom-resource-definitions">Custom Resource Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#gateway-api-crd">Gateway API CRD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#id1">BIG-IP Next for Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#how-does-this-do-what-it-does">How does this do what it does?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">실습 가이드</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html">1. Lab Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#overview">1.1 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#prerequisites-for-labs">1.2 Prerequisites for labs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#start-the-udf">1.2.1 Start the UDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#udf-environment">1.2.2 UDF Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#capture-the-flag">1.2.3 Capture the Flag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#lab-environment-configuration">1.3 Lab Environment Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#log-into-udf-host-jumphost">1.3.1 Log into UDF Host Jumphost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-scripted-option">1.3.2 Configure the Environment - scripted option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-detailed-option">1.3.3 Configure the Environment - detailed option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html">2.Kubernetes Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#configure-kubernetes">2.1 Configure Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-kubernetes-infrastructure">2.1.1 Verify Kubernetes infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-multus-configuration">2.1.2 Verify Multus configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#node-labels-and-taints">Node Labels and Taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#nfs">NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#certificate-manager">Certificate Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html">3. Configure DPU Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#dpu-deployment">3.1 DPU Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#configure-dpu-connectivity">3.1.1 Configure DPU connectivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#create-network-attachments">3.1.2 Create network-attachments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Deploy BNK [v2.2.0]</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#deployment">4.1 Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#deploy-flo">4.1.1 Deploy FLO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deploy-bnk">4.1.2 Deploy BNK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#instantiate-the-cneinstance">Instantiate the CNEinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#instantiate-the-gateway-api-gatewayclass-cr">Instantiate the Gateway API GatewayClass CR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#licencing">4.2 Licencing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#production-and-development-licences">4.2.1 Production and Development Licences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-vlan">4.3 Create vlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#purpose-of-the-spkvlan-yaml">Purpose of the <strong>SPKVLAN</strong> YAML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html">5. Configure L4 Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#ingress-overview">5.1 Ingress overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#deploy-app-in-red-namespace">5.2 Deploy app in red namespace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-namespace-red-to-be-used-by-the-application">5.2.1 Create namespace “red” to be used by the application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#instantiate-the-red-application">5.2.2 Instantiate the red application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-gateway-to-listen-for-172-16-201-100-80">5.2.3 Create Gateway to listen for 172.16.201.100:80</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#detailed-breakdown">Detailed Breakdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#test-with-traffic-from-client">5.2.4 Test with traffic from client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#tcpdump-tmm-pod-debug-container">Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#use-bdt-cli-route-to-view-route-changes-related-to-application-pods">Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watch-f5-cne-controller-logs-during-application-scale">Watch f5-cne-controller logs during application scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watching-stats-using-large-amount-of-requests">Watching stats using large amount of requests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html">6. Configure HTTP Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#http-ingress">6.1 HTTP Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#id1">6.1.1 Configure HTTP Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-http-ingress">6.1.2 Test HTTP Ingress</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#https-ingress">6.2 HTTPS Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#configure-https-ingress">6.2.1 Configure HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-https-ingress">6.2.2 Test HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#irules">6.3 iRules</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html#id2"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html">7. Configure Egress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#egress-overview">7.1 Egress Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#main-egress-lab-configuration-objects">Main egress lab configuration Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#configuration">7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#create-snatpool">7.2.1 Create snatpool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#deploy-egress">7.2.2 Deploy Egress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#examine-routing-for-application-in-the-red-namespace">7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#testing-egress">7.2.4 Testing egress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08-routing.html">8. Dynamic Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#configure-ebgp">8.1 Configure eBGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#inspecting-bnk-configuration">8.2 Inspecting BNK configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#testing">8.3 Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="08-routing.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html">9. Configure Firewall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#deploy-firewall">9.1 Deploy Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#udf-capacity-work-around">9.1.1 UDF Capacity Work-around</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#test-firewall-policy">9.2 Test Firewall Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic">9.3 East-West (Inter-Namespace) Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic-with-network-policies">9.4 East-West (Inter-Namespace) Traffic with Network policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#removing-firewall">9.5 Removing Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html">10. Analytics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#deploy-prometheus-and-grafana">10.1 Deploy Prometheus and Grafana</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#explore-big-ip-next-telemetry-through-prometheus-and-grafana">10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-troubleshooting.html">Trouble-shooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-troubleshooting.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-1-logs.html">11.1 Logs and Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-1-logs.html#logs">11.1.1 Logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#systemd-logs">Systemd logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#kubernetes-events">11.1.2 Kubernetes Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#configuration-files">11.1.3 Configuration files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-2-qkview.html">11.2 QKview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#request-a-qkview">11.2.1 Request a QKView</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#getting-bnk-logs">11.1.3 Getting BNK Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12-tools.html">12. Additional Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-cne-tools">12.1 Install CNE-Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-cne-tools">12.1.1 Explore CNE-Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-bnk-board">12.2 Install BNK Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#add-udf-access-method">12.2.1 Add UDF Access Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-bnk-board">12.2.2 Explore BNK Board</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ANNEX</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-00-index.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-00-index.html#annex">ANNEX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ANNEX-00-index.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html">ANNEX: Deploying Workloads on TMM nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#pre-requistes">Pre-requistes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#configuration">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-ingress">Test Ingress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-egress">Test Egress</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html">ANNEX: iRules in 2.0.0-GA-EHF-1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BNK Lab Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">4. Deploy BNK [v2.2.0]</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/04-bnk.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="deploy-bnk-v2-2-0">
+<span id="4-deploy-bnk-v220"></span><h1>4. Deploy BNK [v2.2.0]<a class="headerlink" href="#deploy-bnk-v2-2-0" title="Link to this heading"></a></h1>
+<p><strong>Updated for 2.2.0-ga deployment</strong></p>
+<p>If you want to deploy v2.0 instead of v2.2, click here: <a class="reference internal" href="#04-bnk-2.0.md"><span class="xref myst">BNK v2.0 deployment</span></a><br>
+If you want to deploy v2.1 instead of v2.2, click here: <a class="reference internal" href="#"><span class="std std-doc">BNK v2.1 deployment</span></a></p>
+<p><a class="reference internal" href="00-overview.html"><span class="std std-doc">Home page</span></a></p>
+<details markdown="1">
+<summary>Table of Contents</summary>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="01-intro.html"><span class="std std-doc">Lab Introduction</span></a><br></p></li>
+<li><p><a class="reference internal" href="02-kubernetes.html"><span class="std std-doc">Kubernetes configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="03-dpu.html"><span class="std std-doc">DPU configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="#"><span class="std std-doc">BNK deployment</span></a><br></p></li>
+<li><p><a class="reference internal" href="05-ingress.html"><span class="std std-doc">L4 Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="06-http-ingress.html"><span class="std std-doc">HTTP Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="07-egress.html"><span class="std std-doc">Egress</span></a><br></p></li>
+<li><p><a class="reference internal" href="08-routing.html"><span class="std std-doc">BGP Routing</span></a><br></p></li>
+<li><p><a class="reference internal" href="09-firewall.html"><span class="std std-doc">Firewall</span></a><br></p></li>
+<li><p><a class="reference internal" href="10-analytics.html"><span class="std std-doc">Analytics</span></a><br></p></li>
+<li><p><a class="reference internal" href="11-troubleshooting.html"><span class="std std-doc">Trouble-shooting</span></a><br></p></li>
+<li><p><a class="reference internal" href="12-tools.html"><span class="std std-doc">Additional Tools</span></a><br></p></li>
+</ol>
+</details>
+<p><a class="reference external" href="https://ctf.secure-demo.net"><img alt="CTF challenge" src="_images/ctf.png" /></a><br>
+<strong>Challenges in this section: Challenge 2, 3</strong></p>
+<section id="deployment">
+<span id="41-deployment"></span><h2>4.1 Deployment<a class="headerlink" href="#deployment" title="Link to this heading"></a></h2>
+<section id="deploy-flo">
+<span id="411-deploy-flo"></span><h3>4.1.1 Deploy FLO<a class="headerlink" href="#deploy-flo" title="Link to this heading"></a></h3>
+<p>BNK deployments are orchestrated by the F5 Lifecycle Operator (FLO). FLO is deployed using HELM. Prior to deploying FLO, we need to configure a secret to allow HELM to access the F5 Repo (FAR).</p>
+<p>All configuration is performed on the Jumphost, from the ~/udf-cne/bnk-2.2.0-ga/ directory. We will create a new directory for v2.2 and
+restart bash to update the environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/udf-cne/bnk-2.0.0-ga/scripts/upgrade/2.2.0/update-environment.sh
+</pre></div>
+</div>
+<p><strong>Note: By default, the CNEinstance CR deployment will install the product in the <code class="docutils literal notranslate"><span class="pre">default</span></code> namespace. However, this approach is not recommended. Therefore, we will use the <code class="docutils literal notranslate"><span class="pre">f5-bnk</span></code> for BNK deployment. Ensure you configure resources in the correct namespace!</strong></p>
+<p>From the Jumphost, run the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># authentication details for FAR repo</span>
+bash<span class="w"> </span>create-far-secret-repo.sh<span class="w"> </span><span class="c1"># creates far-secret.yaml from cne_pull_64.json</span>
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>far-secret.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>far-secret.yaml<span class="w"> </span>-n<span class="w"> </span>f5-utils
+cat<span class="w"> </span>cne_pull_64.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>helm<span class="w"> </span>registry<span class="w"> </span>login<span class="w"> </span>-u<span class="w"> </span>_json_key_base64<span class="w"> </span>--password-stdin<span class="w"> </span>repo.f5.com
+
+<span class="c1"># Deploy F5 Lifecycle Operator (FLO)</span>
+helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>flo<span class="w"> </span>oci://repo.f5.com/charts/f5-lifecycle-operator<span class="w"> </span>--version<span class="w"> </span>v2.9.27-0.2.10<span class="w"> </span>-f<span class="w"> </span>flo-values.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+</pre></div>
+</div>
+<p>check the operator pod is running</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+NAME<span class="w">                                         </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">   </span>AGE
+flo-f5-lifecycle-operator-69d64b587d-dng9g<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">          </span>2m32s
+</pre></div>
+</div>
+</section>
+<section id="deploy-bnk">
+<span id="412-deploy-bnk"></span><h3>4.1.2 Deploy BNK<a class="headerlink" href="#deploy-bnk" title="Link to this heading"></a></h3>
+<p>BNK follows the GatewayAPI specification to reduce the dependency of vendor-proprietary CRDs. These are complemented with F5-specific CRDs which add additional functionality.</p>
+<p><strong>Note:</strong> In BNK 2.2, FLO automatically installs the required CRDs. However, if there are previous CRDs that have been manually deployed, they will not be updated.
+The script ~/udf-cne/bnk-2.2.0-ga/scripts/upgrade/2.2.0/delete-crds.sh can be used to delete the existing CRDs.</p>
+<p>Deployment of Gateways is performed at two levels:</p>
+<p>GatewayClass - a Cluster-wide configuration. In BNK, this comprises the following objects:</p>
+<p><strong>GatewayClass</strong></p>
+<ul class="simple">
+<li><p>CNEinstance (F5 CRD)</p></li>
+<li><p>GatewayClass (GatewayAPI CRD)<br></p></li>
+</ul>
+<p><strong>Gateways</strong></p>
+<ul class="simple">
+<li><p>Gateway (GatewayAPI CRD)</p></li>
+</ul>
+<p>In this section, we will configure the GatewayClasses. This will cause FLO to instantiate all the required BNK components, ready for Services to be deployed. We also need to use the GatewayAPI gateway class to associate BNK with the GatewayAPI resources.</p>
+<details markdown=1>
+<summary>Expand: Before deploying BNK, you should see the following in the `f5-bnk` and `f5-utils` namespaces</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+NAME<span class="w">                                         </span>READY<span class="w">   </span>STATUS<span class="w">     </span>RESTARTS<span class="w">        </span>AGE
+flo-f5-lifecycle-operator-5db565fc76-pnwsr<span class="w">   </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">    </span><span class="m">0</span><span class="w">               </span>8h
+
+ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$<span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>get<span class="w"> </span>pods
+No<span class="w"> </span>resources<span class="w"> </span>found<span class="w"> </span><span class="k">in</span><span class="w"> </span>f5-utils<span class="w"> </span>namespace.
+</pre></div>
+</div>
+</details>  
+</section>
+<section id="follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">
+<h3>Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation<a class="headerlink" href="#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation" title="Link to this heading"></a></h3>
+<p><em>Optional:</em> Open a new session on <em>Jumphost</em> and follow the FLO logs using <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">logs</span> <span class="pre">deployments/flo-f5-lifecycle-operator</span> <span class="pre">-n</span> <span class="pre">f5-bnk</span> <span class="pre">-f</span></code></p>
+<p> </p>
+</section>
+<section id="instantiate-the-cneinstance">
+<h3>Instantiate the CNEinstance<a class="headerlink" href="#instantiate-the-cneinstance" title="Link to this heading"></a></h3>
+<p><strong>Note from v2.2.0, the BNKgatewayclass CR is replaced by the more general CNEinstance CR</strong></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">cne-instance.yaml</span></code> file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>cne-instance.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+</pre></div>
+</div>
+<p>The YAML configuration below describes a Custom Resource (CR) for a Kubernetes cluster with the <code class="docutils literal notranslate"><span class="pre">CNEinstance</span></code>
+resource type. The resource is defined within the Kubernetes ecosystem under the <code class="docutils literal notranslate"><span class="pre">k8s.f5.com/v1</span></code>
+API group and is used by FLO to deploy BNK.</p>
+<p>Let’s look at the spec section of the YAML:</p>
+<section id="general-structure">
+<h4><strong>General Structure</strong><a class="headerlink" href="#general-structure" title="Link to this heading"></a></h4>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.f5.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CNEInstance</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"f5-cne-controller"</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-bnk</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">product</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gatewayAPI</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BNK</span>
+<span class="w">  </span><span class="nt">manifestVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.2.0-3.2226.0-0.0.385</span>
+<span class="w">  </span><span class="nt">wholeCluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nfs</span>
+<span class="w">  </span><span class="nt">dpu</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="c1"># containerPlatform: Generic # moved to flo-values in v2.2.0</span>
+<span class="w">  </span><span class="c1"># Disable telemetry</span>
+<span class="w">  </span><span class="nt">telemetry</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">loggingSubsystem</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">metricSubsystem</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">certificate</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">clusterIssuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bnk-ca-cluster-issuer</span>
+<span class="w">  </span><span class="nt">deploymentSize</span><span class="p">:</span><span class="w"> </span><span class="s">"Small"</span>
+<span class="w">  </span><span class="nt">registry</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">uri</span><span class="p">:</span><span class="w"> </span><span class="s">"repo.f5.com"</span>
+<span class="w">    </span><span class="nt">imagePullSecrets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">far-secret</span>
+<span class="w">    </span><span class="nt">imagePullPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Always</span>
+<span class="w">  </span><span class="nt">networkAttachments</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">external-net</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal-net</span>
+
+<span class="w">  </span><span class="c1"># Features</span>
+<span class="w">  </span><span class="c1"># CSRC Egress</span>
+<span class="w">  </span><span class="nt">pseudoCNI</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="c1"># BGP</span>
+<span class="w">  </span><span class="nt">dynamicRouting</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="c1"># Core dump files</span>
+<span class="w">  </span><span class="nt">coreCollection</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span>
+<span class="w">  </span><span class="c1"># AFM</span>
+<span class="w">  </span><span class="c1"># for testing, reduce resources required by pod</span>
+<span class="w">  </span><span class="nt">firewallACL</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w"> </span><span class="c1"># firewallACL</span>
+
+<span class="w">  </span><span class="nt">advanced</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># use demo mode for deployment in UDF</span>
+<span class="w">    </span><span class="nt">demoMode</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="c1"># enable maintenanceMode using kubectl patch</span>
+<span class="w">    </span><span class="nt">maintenanceMode</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">pseudoCNI</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"DISABLE_CHECKSUM_OFFLOAD"</span><span class="w"> </span><span class="c1"># required for smae-node egress in VM environment</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"EXCLUDE_CIDR"</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"100.96.8.0/11,100.96.0.0/11"</span>
+<span class="w">    </span><span class="nt">tmm</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"TMM_CALICO_ROUTER"</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"default"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"TMM_MAPRES_ADDL_VETHS_ON_DP"</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"TMM_K8S_ROUTES"</span>
+<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"169.254.0.0/16,10.233.0.0/16"</span>
+<span class="w">        </span>
+<span class="w">    </span><span class="nt">envDiscovery</span><span class="p">:</span><span class="w"> </span><span class="c1"># added for CNE v2.2.0</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">stopOnFail</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">runAfterSuccess</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">disableCheckVFs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">disableCheckSFConfig</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">      </span><span class="nt">disableCheckTaints</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+</section>
+<section id="what-does-this-yaml-configuration-achieve">
+<h4><strong>What Does This YAML Configuration Achieve?</strong><a class="headerlink" href="#what-does-this-yaml-configuration-achieve" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Field</strong></p></th>
+<th class="head"><p><strong>Details</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">manifestVersion</span></code></strong></p></td>
+<td><p>Specifies the BNK Version to use, also known as the manifest version. It has versions all containers when BNK is deployed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">telemetry.loggingSubsystem.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable the FluentBit Sidecar</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">telemetry.metricSubsystem.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable Toda Stats in the f5-tmm pod</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">certificate</span></code></strong></p></td>
+<td><p>Specifies the name of your ClusterIssuer from Cert Manager</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">deploymentSize</span></code></strong></p></td>
+<td><p>Specifies the size of f5-tmm.<br>- Small uses 2 threads<br> - Medium uses 4 threads<br> - Large uses 8 threads<br> - Max uses 16 thread<br> * 1 thread requires about 1.5 GB Hugepages</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">image</span></code></strong></p></td>
+<td><p>Specifies the container image repository to use when deploying BNK</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">pseudoCNI.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable the CSRC DaemonSet</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">dynamicRouting.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable BGP</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">coreCollection.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable collecting Core dumps from f5-tmm</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">firewallACL.enabled</span></code></strong></p></td>
+<td><p>Enable/Disable ACL firewall features</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">advanced.DemoMode.enabled</span></code></strong></p></td>
+<td><p>If enabled, f5-tmm will use minimal resources, which is single thread without HugePages and SR-IOV resources</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">advanced.MaintenanceMode.enabled</span></code></strong></p></td>
+<td><p>If disabled, allows modifying BNK resources such as Deployments, DaemonSet, Pods, etc. Otherwise you will not be able to change them.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">advanced.pseudoCNI.env</span></code></strong></p></td>
+<td><p>You can add additional environment variables to CSRC. Setting <code class="docutils literal notranslate"><span class="pre">EXCLUDE_CIDR</span></code> with your k8s cluster’s Pod and Service CIDR is recommended if you are using generic k8s<br> If you do not know your cluster CIDR, try finding it from <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">get</span> <span class="pre">cm</span> <span class="pre">kubeadm-config</span> <span class="pre">-n</span> <span class="pre">kube-system</span> <span class="pre">-o</span> <span class="pre">yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">advanced.tmm.env</span></code></strong></p></td>
+<td><p>You can add additional environment variables to f5-tmm:<br>- “TMM_CALICO_ROUTER” : “default” <br>- “TMM_MAPRES_ADDL_VETHS_ON_DP” : “true”</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>NOTE:</strong> We are adding the <code class="docutils literal notranslate"><span class="pre">TMM_MAPRES_ADDL_VETHS_ON_DP</span></code> variable to <strong>f5-tmm</strong> because this is a
+VM specific environment.</p>
+<p>Take a look at the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.2.0-GA/bnk-gatewayclass-parameters.html?highlight=bnkgatewayclass">CNEinstance CR</a>
+and the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.1.0-GA/bnk-install-bnk.html">Install BIG-IP Next for Kubernetes</a>
+pages for additional details.</p>
+<p>This YAML file creates an <code class="docutils literal notranslate"><span class="pre">CNEinstance</span></code> custom resource which BNK will get deployed though FLO.
+Ensure that:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">networkAttachment</span></code> names (<code class="docutils literal notranslate"><span class="pre">external-net</span></code>, <code class="docutils literal notranslate"><span class="pre">internal-net</span></code>) correspond to valid
+NetworkAttachmentDefinitions in the cluster.</p></li>
+</ul>
+<p>After waiting a few minutes you should see BNK is now installed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+NAME<span class="w">                                         </span>READY<span class="w">   </span>STATUS<span class="w">     </span>RESTARTS<span class="w">        </span>AGE
+f5-cne-controller-7d896cff88-tfqtm<span class="w">           </span><span class="m">3</span>/3<span class="w">     </span>Running<span class="w">    </span><span class="m">0</span><span class="w">               </span>8h
+f5-tmm-5kw2g<span class="w">                                 </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">    </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>3h48m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+flo-f5-lifecycle-operator-5db565fc76-pnwsr<span class="w">   </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">    </span><span class="m">0</span><span class="w">               </span>8h
+
+ubuntu@jumphost:~/udf-cne/bnk-2.1.0-ga$<span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>get<span class="w"> </span>pods
+NAME<span class="w">                                </span>READY<span class="w">   </span>STATUS<span class="w">    </span>RESTARTS<span class="w">        </span>AGE
+f5-coremond-l84f8<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>3h48m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-coremond-p4rhs<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>8h<span class="w"> </span>ago<span class="o">)</span><span class="w">      </span>8h
+f5-coremond-qvtgf<span class="w">                   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>3h48m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-crdconversion-7d6b7f5f64-8vc5l<span class="w">   </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">               </span>8h
+f5-dssm-db-0<span class="w">                        </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>3h23m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>3h48m
+f5-dssm-db-1<span class="w">                        </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>3h23m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-dssm-db-2<span class="w">                        </span><span class="m">0</span>/2<span class="w">     </span>Pending<span class="w">   </span><span class="m">0</span><span class="w">               </span>3h22m
+f5-dssm-sentinel-0<span class="w">                  </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">4</span><span class="w"> </span><span class="o">(</span>3h27m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-dssm-sentinel-1<span class="w">                  </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">               </span>3h22m
+f5-dssm-sentinel-2<span class="w">                  </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>3h27m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-ipam-ctlr-6df47f8c4d-tz9wk<span class="w">       </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>3h48m<span class="w"> </span>ago<span class="o">)</span><span class="w">   </span>8h
+f5-rabbit-67d6fc6f-kfvl2<span class="w">            </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">               </span>8h
+f5-spk-cwc-59cf778696-9hcvc<span class="w">         </span><span class="m">2</span>/2<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">               </span>8h
+f5-toda-fluentd-799ff854c4-zwhq5<span class="w">    </span><span class="m">1</span>/1<span class="w">     </span>Running<span class="w">   </span><span class="m">0</span><span class="w">               </span>8h
+</pre></div>
+</div>
+<p>The CSRC pods (known as the
+<strong>pseudoCNI</strong>) are responsible for creating the proper VXLAN routes on the node of our application deployment. The <strong>f5-spk-csrc</strong> Daemonset is deployed automatically in 2.1.</p>
+<p><strong>NOTE:</strong> You may also notice some pods in the <strong>f5-utils</strong> namespace that are in the <code class="docutils literal notranslate"><span class="pre">Pending</span></code>
+state. BNK is pushing our CPU resources on our cluster so some can not start. This one here is
+related to <strong>dssm</strong> so it is okay for now in this lab.</p>
+</section>
+</section>
+<section id="instantiate-the-gateway-api-gatewayclass-cr">
+<h3>Instantiate the Gateway API GatewayClass CR<a class="headerlink" href="#instantiate-the-gateway-api-gatewayclass-cr" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>gatewayclass.yaml
+</pre></div>
+</div>
+<p><strong>Wait for all containers to reach the running state before attempting to configure licencing. This may take a few minutes.</strong></p>
+</section>
+<section id="licencing">
+<span id="42-licencing"></span><h3>4.2 Licencing<a class="headerlink" href="#licencing" title="Link to this heading"></a></h3>
+<p>Licencing is enabled with a JWT token which can be applied by FLO. In this lab, we will apply the licence manually using the CWC API.
+For this lab, a Bash function is used to simplify the API call. (You can use <code class="docutils literal notranslate"><span class="pre">declare</span> <span class="pre">-f</span> <span class="pre">cwc-api</span></code> to see what this command does)</p>
+<p>If you are not using the UDF Blueprint, you can still use <code class="docutils literal notranslate"><span class="pre">cwc-api</span></code> by installing <strong>cne-tools</strong>. Refer
+to <a class="reference internal" href="12-tools.html"><span class="std std-doc">Additional Tools</span></a> for details.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">cwc-api</span></code> to check the CWC status. The typical output is below. If it does not return anything, CWC is still starting.
+Wait a minute and try again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.2.0-ga$<span class="w"> </span>cwc-api
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"InitialRegistrationStatus"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"ClusterDetails"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"Name"</span>:<span class="w"> </span><span class="s2">"My Cluster"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"LicenseDetails"</span>:<span class="w"> </span><span class="o">{}</span>,
+<span class="w">    </span><span class="s2">"LicenseStatus"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"State"</span>:<span class="w"> </span><span class="s2">"Device Registration Failed"</span>,
+<span class="w">      </span><span class="s2">"Error"</span>:<span class="w"> </span><span class="s2">"Invalid Payload: {\"SignedJwt\":\"SignedJwt is empty\"}"</span>,
+<span class="w">      </span><span class="s2">"SuggestedAction"</span>:<span class="w"> </span><span class="s2">"Please check the payload and reactivate using reactivate/switch API."</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="w">  </span><span class="o">}</span>,
+<span class="w">  </span><span class="s2">"TelemetryStatus"</span>:<span class="w"> </span><span class="o">{}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>We need to activate the licence. We use cwc-api to do this as shown below:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cwc-api<span class="w"> </span>reactivate<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-d@secrets/latest.jwt
+</pre></div>
+</div>
+<p>You can use <code class="docutils literal notranslate"><span class="pre">cwc-api</span></code> to check the progress of the licencing. It will take 30-60 seconds before the verification is complete.
+Ensure that <code class="docutils literal notranslate"><span class="pre">&quot;State&quot;:</span> <span class="pre">&quot;Telemetry</span> <span class="pre">In</span> <span class="pre">Progress&quot;</span></code> before attempting to create VLANs.</p>
+</section>
+<section id="production-and-development-licences">
+<span id="421-production-and-development-licences"></span><h3>4.2.1 Production and Development Licences<a class="headerlink" href="#production-and-development-licences" title="Link to this heading"></a></h3>
+<p>In BNK 2.2.0, the licencing process is slightly different depending on whether you are using External Production (customer) or Internal Development (F5) licences.
+You can check the JWT with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>secrets/latest.jwt<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d.<span class="w"> </span>-f1<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w">  </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.jku
+</pre></div>
+</div>
+<p><strong>If the JKU in the JWT is https://product.apis.f5.com/ee/v1/keys/jwks, this means a customer JWT is being used - proceed directly to VLAN creation.</strong></p>
+<p>If the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, you are using an internal JWT - see the process below to change the configuration.</p>
+<details markdown=1>
+<summary>Configuration with internal JWT</summary>
+<p>If a internal JWT is used for licencing, it is necessary to change to keys the CWC uses to communicate with the F5 licencing server.
+This can be done using the commands below. Note, in 2.2, there are <strong>NO</strong> default values.</p>
+<p><strong>Only</strong> run these commands if the JKU is https://product-tst.apis.f5networks.net/ee/v1/keys/jwks, otherwise the licensing will fail.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>helm<span class="w"> </span>upgrade<span class="w"> </span>flo<span class="w"> </span>oci://repo.f5.com/charts/f5-lifecycle-operator<span class="w"> </span>--version<span class="w"> </span>v1.198.4-0.1.36<span class="w"> </span>--reuse-values<span class="w"> </span>-f<span class="w"> </span>flo-values-cpcl-internal.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+</pre></div>
+</div>
+<p><strong>Note:</strong> if using a different version, use <code class="docutils literal notranslate"><span class="pre">helm</span> <span class="pre">list</span> <span class="pre">-A</span></code> to get the version information.</p>
+<p>Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment<span class="w"> </span>f5-spk-cwc<span class="w"> </span>-n<span class="w"> </span>f5-utils
+cwc-api<span class="w"> </span>reactivate<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-d@secrets/latest.jwt
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">cwc-api</span></code> returns <code class="docutils literal notranslate"><span class="pre">&quot;Error&quot;:</span> <span class="pre">&quot;Unverifiable</span> <span class="pre">JWT:</span> <span class="pre">JWT</span> <span class="pre">verification</span> <span class="pre">failed.</span> <span class="pre">Error:</span> <span class="pre">crypto/rsa:</span> <span class="pre">verification</span> <span class="pre">error&quot;</span></code> it is likely the
+wrong keys are being used. If you need to change back to keys for an internal JWT, re-apply the original Helm chart, then perform licencing again,
+as shown below.</p>
+<p><em>If using a new Evaluation JWT, it will be necessary to additionally delete the existing license details using the script as shown. This is because it
+is not possible to ‘reactivate’ a trial.</em></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ONLY run these commands if you need to revert to Customer JWT</span>
+helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>flo<span class="w"> </span>oci://repo.f5.com/charts/f5-lifecycle-operator<span class="w"> </span>--version<span class="w"> </span>v1.198.4-0.1.36<span class="w"> </span>-f<span class="w"> </span>flo-values-cpcl.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+bash<span class="w"> </span>license-del.sh<span class="w"> </span><span class="c1">#required only if using evaluation JWT</span>
+</pre></div>
+</div>
+<p><strong>Note:</strong> if using a different version, use <code class="docutils literal notranslate"><span class="pre">helm</span> <span class="pre">list</span> <span class="pre">-A</span></code> to get the version information.</p>
+<p>Restart (delete) the CWC pod, and run the reactive command once all containers in the CWC are running again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment<span class="w"> </span>f5-spk-cwc<span class="w"> </span>-n<span class="w"> </span>f5-utils
+cwc-api<span class="w"> </span>reactivate<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-d@secrets/latest.jwt
+</pre></div>
+</div>
+</details>  
+</section>
+<section id="create-vlan">
+<span id="43-create-vlan"></span><h3>4.3 Create vlan<a class="headerlink" href="#create-vlan" title="Link to this heading"></a></h3>
+<p>The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms. For the full list of CRs, refer to the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.2.0-GA/spk-custom-resources.html">BIG-IP Next for Kubernetes CRs</a>.</p>
+<p>Let’s first look at the tmm network interface configuration before the SPKVLAN is instantiated.
+You can run the following command below to view interface details.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example: TMM interfaces **before** **internal-vlan** exists:</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128
+xeth0@if12<span class="w">       </span>UP
+net1@if3<span class="w">         </span>UP
+net2@if4<span class="w">         </span>UP
+tmm<span class="w">              </span>UP<span class="w">             </span><span class="m">169</span>.254.0.253/24<span class="w"> </span>fc00:f5::1/64<span class="w"> </span>fe80::201:23ff:fe45:6700/64<span class="w"> </span>fe80::298:76ff:fe54:3210/64
+eth0<span class="w">             </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.92.167/32<span class="w"> </span>fe80::cca4:f7ff:fe94:79fb/64<span class="w"> </span>fe80::70c8:50ff:fef6:d6c1/64
+</pre></div>
+</div>
+</details>  
+<section id="instantiate-vlans">
+<h4>4.3.1 Instantiate VLANs<a class="headerlink" href="#instantiate-vlans" title="Link to this heading"></a></h4>
+<p>Create the VLAN using the provided <code class="docutils literal notranslate"><span class="pre">internal-vlan.yaml</span></code> file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>internal-vlan.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+</pre></div>
+</div>
+<p>The yaml file contains definitions for a VLAN named “internal”. This is used to connect to the internal CNI. Note that this vlan (and only this vlan) is configured with the <code class="docutils literal notranslate"><span class="pre">internal:</span> <span class="pre">true</span></code> setting.</p>
+<p>We will create additional vlans on the external interface as we add services to BNK.</p>
+<p>It is helpful to name the VLANs xxxx-vlan to avoid confusing them with interfaces and network-attachments.</p>
+<p><strong>Note:</strong> VLAN deployment will fail if the f5-tmm pod is not ready. Try again after f5-tmm is fully ready</p>
+<details markdown=1>
+<summary>Example error when f5-tmm pod not ready</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf/uc-files/uc1-ingress$<span class="w"> </span>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>vlan.yaml
+
+Error<span class="w"> </span>from<span class="w"> </span>server<span class="w"> </span><span class="o">(</span>InternalError<span class="o">)</span>:<span class="w"> </span>error<span class="w"> </span>when<span class="w"> </span>creating<span class="w"> </span><span class="s2">"vlan.yaml"</span>:
+Internal<span class="w"> </span>error<span class="w"> </span>occurred:<span class="w"> </span>failed<span class="w"> </span>calling<span class="w"> </span>webhook<span class="w"> </span><span class="s2">"f5validate.f5net.com"</span>:
+failed<span class="w"> </span>to<span class="w"> </span>call<span class="w"> </span>webhook:<span class="w"> </span>Post<span class="w"> </span><span class="s2">"https://f5-validation-svc.f5-bnk.svc:5000/f5-validator?timeout=10s"</span>:
+tls:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>certificate:<span class="w"> </span>x509:<span class="w"> </span>certificate<span class="w"> </span>has<span class="w"> </span>expired<span class="w"> </span>or<span class="w"> </span>is<span class="w"> </span>not<span class="w"> </span>yet<span class="w"> </span>valid:
+current<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="m">2025</span>-03-24T21:28:44Z<span class="w"> </span>is<span class="w"> </span>after<span class="w"> </span><span class="m">2025</span>-02-25T22:49:36Z
+
+Error<span class="w"> </span>from<span class="w"> </span>server<span class="w"> </span><span class="o">(</span>InternalError<span class="o">)</span>:<span class="w"> </span>error<span class="w"> </span>when<span class="w"> </span>creating<span class="w"> </span><span class="s2">"vlan.yaml"</span>:
+Internal<span class="w"> </span>error<span class="w"> </span>occurred:<span class="w"> </span>failed<span class="w"> </span>calling<span class="w"> </span>webhook<span class="w"> </span><span class="s2">"f5validate.f5net.com"</span>:
+failed<span class="w"> </span>to<span class="w"> </span>call<span class="w"> </span>webhook:<span class="w"> </span>Post<span class="w"> </span><span class="s2">"https://f5-validation-svc.f5-bnk.svc:5000/f5-validator?timeout=10s"</span>:
+tls:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>certificate:<span class="w"> </span>x509:<span class="w"> </span>certificate<span class="w"> </span>has<span class="w"> </span>expired<span class="w"> </span>or<span class="w"> </span>is<span class="w"> </span>not<span class="w"> </span>yet<span class="w"> </span>valid:
+current<span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="m">2025</span>-03-24T21:28:44Z<span class="w"> </span>is<span class="w"> </span>after<span class="w"> </span><span class="m">2025</span>-02-25T22:49:36Z
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>internal-vlan.yaml file contents</summary>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"k8s.f5net.com/v1"</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">F5SPKVlan</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">internal-vlan</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-bnk</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">internal-vlan</span>
+<span class="w">  </span><span class="nt">interfaces</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"1.2"</span>
+<span class="w">  </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">selfip_v4s</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1.20.201</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1.20.202</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.1.20.203</span>
+<span class="w">  </span><span class="nt">prefixlen_v4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
+<span class="w">  </span><span class="nt">selfip_v6s</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001::10:1:20:201</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001::10:1:20:202</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001::10:1:20:203</span>
+<span class="w">  </span><span class="nt">prefixlen_v6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">112</span>
+<span class="w">  </span><span class="nt">auto_lasthop</span><span class="p">:</span><span class="w"> </span><span class="s">"AUTO_LASTHOP_ENABLED"</span>
+<span class="w">  </span><span class="nt">internal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>Details about the F5SPKVLAN definition</summary>
+<p>The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
+Here’s a breakdown of each section of the YAML:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Field</strong></p></th>
+<th class="head"><p><strong>Details</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">apiVersion</span></code></strong></p></td>
+<td><p>Specifies the API group and version for the custom resource.<br> Indicates that the resource is managed by the F5SPK system and conforms to version <code class="docutils literal notranslate"><span class="pre">v1</span></code> of <code class="docutils literal notranslate"><span class="pre">k8s.f5net.com</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">kind</span></code></strong></p></td>
+<td><p>Specifies the type of resource being defined.<br> In this case, it is <code class="docutils literal notranslate"><span class="pre">F5SPKVlan</span></code>, representing a VLAN configuration for an F5 BIG-IP system.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">metadata</span></code></strong></p></td>
+<td><p>Contains metadata about the resource:<br>   - <strong>name</strong>: The name assigned to the VLAN resource (<code class="docutils literal notranslate"><span class="pre">outside</span></code>, <code class="docutils literal notranslate"><span class="pre">inside</span></code>).<br>   - <strong>namespace</strong>: The Kubernetes namespace where the resource resides (<code class="docutils literal notranslate"><span class="pre">f5-bnk</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">spec</span></code></strong></p></td>
+<td><p>Specifies the desired state and settings for the VLAN, including:</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">name</span></code></strong></p></td>
+<td><p>Specifies the name of the VLAN (<code class="docutils literal notranslate"><span class="pre">outside</span></code>, <code class="docutils literal notranslate"><span class="pre">inside</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">interfaces</span></code></strong></p></td>
+<td><p>A list of physical or logical interfaces.<br> Examples: <code class="docutils literal notranslate"><span class="pre">1.1</span></code> for <code class="docutils literal notranslate"><span class="pre">outside</span></code> and <code class="docutils literal notranslate"><span class="pre">1.2</span></code> for <code class="docutils literal notranslate"><span class="pre">inside</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">tag</span></code></strong></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">tag</span></code> value of <code class="docutils literal notranslate"><span class="pre">0</span></code>, which typically means the traffic is untagged.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">selfip_v4s</span></code></strong></p></td>
+<td><p>A list of IPv4 self IP addresses assigned to the VLAN.<br> Examples: <code class="docutils literal notranslate"><span class="pre">10.1.10.201</span></code> for <code class="docutils literal notranslate"><span class="pre">outside</span></code> and <code class="docutils literal notranslate"><span class="pre">10.1.20.201</span></code> for <code class="docutils literal notranslate"><span class="pre">inside</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">prefixlen_v4</span></code></strong></p></td>
+<td><p>The subnet prefix length for the IPv4 self IP.<br> Examples: <code class="docutils literal notranslate"><span class="pre">24</span></code> (equivalent to a subnet mask of <code class="docutils literal notranslate"><span class="pre">255.255.255.0</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">selfip_v6s</span></code></strong></p></td>
+<td><p>A list of IPv6 self IP addresses assigned to the VLAN.<br> Examples: <code class="docutils literal notranslate"><span class="pre">2001::10:1:10:201</span></code> for <code class="docutils literal notranslate"><span class="pre">outside</span></code> and <code class="docutils literal notranslate"><span class="pre">2001::10:1:20:201</span></code> for <code class="docutils literal notranslate"><span class="pre">inside</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">prefixlen_v6</span></code></strong></p></td>
+<td><p>The subnet prefix length for the IPv6 self IP.<br> Examples: <code class="docutils literal notranslate"><span class="pre">112</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">auto_lasthop</span></code></strong></p></td>
+<td><p>Controls the Auto Last Hop feature of the BIG-IP system.<br> Set to <code class="docutils literal notranslate"><span class="pre">AUTO_LASTHOP_ENABLED</span></code>, ensuring the system automatically tracks the last hop (return traffic path).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">internal</span></code></strong></p></td>
+<td><p>Indicates whether the VLAN is for internal use.<br> This field exists only for the <code class="docutils literal notranslate"><span class="pre">inside</span></code> VLAN and is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="purpose-of-the-spkvlan-yaml">
+<h3>Purpose of the <strong>SPKVLAN</strong> YAML<a class="headerlink" href="#purpose-of-the-spkvlan-yaml" title="Link to this heading"></a></h3>
+<p>This YAML file configures a VLAN named <code class="docutils literal notranslate"><span class="pre">internal-vlan</span></code>, associating it with interfaces <code class="docutils literal notranslate"><span class="pre">1.2</span></code>, respectively. It also configures the IPv4 and IPv6 self-IP addresses with their respective subnet prefixes. The <code class="docutils literal notranslate"><span class="pre">tag:</span> <span class="pre">0</span></code> configuration allows traffic to remain untagged.</p>
+</details>
+<p>At this point, you should see the “internal” interface on the tmm</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example: tmm interfaces after SPKVlan</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+.<span class="w"> </span>.<span class="w"> </span>.
+internal-vlan<span class="w">    </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.1.20.202/24<span class="w"> </span>fe80::10c1:cdff:feea:467b/64<span class="w"> </span>fe80::a8bd:17ff:fed1:aa1c/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>  
+<details markdown=1>
+<summary>Expand: Not seeing the vlans being populated?</summary>  
+<p>This is typically related to licensing but if you are doing this for the first time on the UDF
+environment, it will take about 3-4 minutes for this process to complete.</p>
+<p>There are a few areas where you can follow logs related to licensing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>logs<span class="w"> </span>deployments/f5-spk-cwc
+kubectl<span class="w"> </span>logs<span class="w"> </span>deployments/f5-cne-controller<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>f5-lic-helper
+</pre></div>
+</div>
+<p>A license created for this session expires during <strong>July 2025</strong>. So if your vlans are not appearing and we are past this date obtain a renewed license.</p>
+<p>Here is an example output where license was successful from the <strong>f5-spk-cwc</strong> pod. This takes
+about 3-4 minutes. So if <strong>f5-tmm</strong> configuration isn’t showing up past 5 minutes, there might be
+an issue with licensing.</p>
+<p>An bash function is configured on the Jumphost to make an API call to the CWC to check the licence server.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span><span class="c1"># restart shell if alias not set</span>
+cwc-api
+</pre></div>
+</div>
+<p>You can use <code class="docutils literal notranslate"><span class="pre">declare</span> <span class="pre">-f</span> <span class="pre">cwc-api</span></code> to get more details on what this alias is doing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~$<span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>deployments/f5-spk-cwc
+.<span class="w"> </span>.<span class="w"> </span>.
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:24.658"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Mode is configured"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000088"</span><span class="p">|</span><span class="s2">"mode"</span><span class="o">=</span><span class="s2">"connected"</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:24.658"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Signature verification successful"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000106"</span><span class="p">|</span><span class="s2">"status"</span><span class="o">=</span><span class="s2">""</span><span class="p">|</span><span class="s2">"payload"</span><span class="o">=</span><span class="s2">"{\"reportType\":\"initialize\",\"reportName\":\"BNK-6e59333c-1199-4119-bd39-c0245c11ad7d\",\"observationStartTime\":\"2025-04-16T16:15:32Z\",\"observationEndTime\":\"2025-04-16T16:15:32Z\",\"telemetryRecords\":[{\"metricName\":\"cluster_kru\",\"timestamp\":\"2025-04-16T16:15:33Z\",\"modeValue\":16},{\"metricName\":\"crd_cluster\",\"timestamp\":\"2025-04-16T16:15:41Z\",\"crdUsageRecords\":[]},{\"metricName\":\"crd_ns\",\"timestamp\":\"2025-04-16T16:16:01Z\",\"crdUsageRecords\":[{\"crdPerNS\":[],\"namespace\":\"f5-bnk\",\"tmm\":[{\"maxValue\":1,\"metricName\":\"tmm_replicas\"},{\"maxValue\":1,\"metricName\":\"tmm_cpus\"}]}]}],\"entitledFeature\":[{\"featureFlag\":\"spk_cluster_kru\",\"featureValueType\":\"integral\",\"featureUnlimited\":false,\"featurePermitted\":1000,\"featureUsed\":480,\"featureRemain\":520,\"uomTerm\":\"\",\"uomTermStart\":0,\"entitledFeatureId\":\"8facf8cc-c9cc-4747-85a4-3fc780e25ac8\"}],\"operatingEnvironment\":\"{\\\"clusterName\\\":\\\"My Cluster\\\",\\\"clusterWideControllerVersion\\\":\\\"\\\",\\\"containerRuntime\\\":\\\"containerd://1.7.24\\\",\\\"kubernetesVersion\\\":\\\"v1.32.0\\\",\\\"productVersion\\\":\\\"\\\"}\",\"signedAck\":\"eyJhbGciOiJSUzUxMiIsImtpZCI6InYxIiwiamt1IjoiaHR0cHM6Ly9wcm9kdWN0LXRzdC5hcGlzLmY1bmV0d29ya3MubmV0L2VlL3YxL2tleXMvandrcyJ9.eyJkb2N1bWVudFR5cGUiOiJDbG91ZC1OYXRpdmUgVGVsZW1ldHJ5IiwiZG9jdW1lbnRWZXJzaW9uIjoiMSIsInJlcG9ydE5hbWUiOiJCTkstNmU1OTMzM2MtMTE5OS00MTE5LWJkMzktYzAyNDVjMTFhZDdkIiwicmVwb3J0VHlwZSI6ImluaXRpYWxpemUiLCJkaWdpdGFsQXNzZXRJZCI6Ijk5NjcwMDhhLWU4YzItNDUxNy1hNDQ3LWJmYWQzNmU2YzViOCIsImRpZ2l0YWxBc3NldE5hbWUiOiJDTkUiLCJkaWdpdGFsQXNzZXRWZXJzaW9uIjoiMS4yLjAiLCJjdXN0b21lclByb3ZpZGVkSWQiOiJNeSBDbHVzdGVyIiwiZXBvY2hUaW1lIjoxNzQ0ODIwMTMyLCJvYnNlcnZhdGlvblN0YXJ0VGltZSI6IjIwMjUtMDQtMTZUMTY6MTU6MzJaIiwib2JzZXJ2YXRpb25FbmRUaW1lIjoiMjAyNS0wNC0xNlQxNjoxNTozMloiLCJ0ZWxlbWV0cnlSZWNvcmRzIjpbeyJtZXRyaWNOYW1lIjoiY2x1c3Rlcl9rcnUiLCJ0aW1lc3RhbXAiOiIyMDI1LTA0LTE2VDE2OjE1OjMzWiIsIm1vZGVWYWx1ZSI6MTZ9LHsibWV0cmljTmFtZSI6ImNyZF9jbHVzdGVyIiwidGltZXN0YW1wIjoiMjAyNS0wNC0xNlQxNjoxNTo0MVoiLCJjcmRVc2FnZVJlY29yZHMiOltdfSx7Im1ldHJpY05hbWUiOiJjcmRfbnMiLCJ0aW1lc3RhbXAiOiIyMDI1LTA0LTE2VDE2OjE2OjAxWiIsImNyZFVzYWdlUmVjb3JkcyI6W3sibmFtZXNwYWNlIjoiZGVmYXVsdCIsInRtbSI6W3sibWV0cmljTmFtZSI6InRtbV9yZXBsaWNhcyIsIm1heFZhbHVlIjoxfSx7Im1ldHJpY05hbWUiOiJ0bW1fY3B1cyIsIm1heFZhbHVlIjoxfV0sImNyZFBlck5TIjpbXX1dfV0sImVuYWJsZWRGZWF0dXJlcyI6bnVsbCwib3BlcmF0aW5nRW52aXJvbm1lbnQiOnsiY2x1c3Rlck5hbWUiOiJNeSBDbHVzdGVyIiwia3ViZXJuZXRlc1ZlcnNpb24iOiJ2MS4zMi4wIiwiY29udGFpbmVyUnVudGltZSI6ImNvbnRhaW5lcmQ6Ly8xLjcuMjQiLCJjbHVzdGVyV2lkZUNvbnRyb2xsZXJWZXJzaW9uIjoiIiwicHJvZHVjdFZlcnNpb24iOiIifSwiandrcyI6eyJrZXlzIjpbeyJraWQiOiJ2MSIsImFsZyI6IlJTNTEyIiwia3R5IjoiUlNBIiwibiI6IjI2RmNBMTI2OVJDNldOZ1JnaElCN1g3NzJ6VFR0czAyTnNxcU4tX2tlU3o1RlZxMUVrZzE1MU5GdV81M1RnejFGR3NVaVg0T1VqLWZPbXVoSzl1emtRdjB6WVpnWFk2em1Sb185UC1RZ2l5Y3VGbzdEV3F1RHdFeDRyWmlNeFh3bEE5RVI1NnM4UERkYlh5ZmkzY2VNVi1hVVFaRnFNaVU2Z09UbDVkN3VNZnNrb2NQRjRqYThaUnJMbFhBenpSSVI2MlZnYlFhLTNzVDBfU1o0dzFNRTRlTHpPMXliLUV4OXZhNEpud1RvVkxTS2ZzWnA2allzOW52QUdqWjhhTjJfbHpCeDh1aVoxSFFvekdxY2YwQUVqVS1GRVk3M1Vtdm15dnpkNHdvUUxRbGJ2eXJSdEw5X0lrTDJ5U2RROVpuaDJsWEJkc21BOWNMejRaQVlQZG12Y2pzeUJhWm1oMTVFT2tjenBWVmFuMV9WVkQ0bzI4dUxEcHpRVkRrX0dOVVlvWklSc3VPenVLdnppaDBna3YtU3RIMjl1bUhiZEtYclVobE1XTTF6eWF4ejhna0hhdG4tZzV1aDcwV3dWd3FQdGZIYU5yUTBmRmlXb3lHVk9BXy1YcXNKV0E5TkxKb3Jld3A5SE9WbHlGOHF6dTVzOWNGTzRVR1FhczBmRjJRUjlRdmhnQ3ltSzdpV2JFRkYzUFhxVVFUTGZGc0lUZ2l4M21tZVhWWUMzT0RzUEt2Y0ZoTkJxUXhtZVhNMDROMlhNTGx1ejJxcDU4MU5VSnlnV0FBZnE3bGEweWxESjFNdGVmeUVTRDhTQnMxYXQyYThrU0VCSkNkQ3RBdU5YMnEzM0pqeFFQM0FpR3ZIY0tFQWpkMXVhTmVTZ2RIQzkzQnpUM3UwZ2JoMk9rIiwiZSI6IkFRQUIiLCJ4NWMiOlsiTUlJRnFEQ0NCSkNnQXdJQkFnSVJBSytMYnJTMmdrYUpTZW9VUXBNSzBMc3dEUVlKS29aSWh2Y05BUUVMQlFBd2dhY3hDekFKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJREFwWFlYTm9hVzVuZEc5dU1Sb3dHQVlEVlFRS0RCRkdOU0JPWlhSM2IzSnJjeXdnU1c1akxqRWVNQndHQTFVRUN3d1ZRMlZ5ZEdsbWFXTmhkR1VnUVhWMGFHOXlhWFI1TVRVd013WURWUVFEREN4R05TQlRWRWNnU1hOemRXbHVaeUJEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhrZ1ZFVkZUU0JXTVRFUU1BNEdBMVVFQnd3SFUyVmhkSFJzWlRBZUZ3MHlNVEV3TVRFeU16STBOVEZhRncweU5qRXdNVEV3TURJME5URmFNSUdCTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNBd0tWMkZ6YUdsdVozUnZiakVRTUE0R0ExVUVCd3dIVTJWaGRIUnNaVEVhTUJnR0ExVUVDZ3dSUmpVZ1RtVjBkMjl5YTNNc0lFbHVZeTR4RFRBTEJnTlZCQXNNQkZSRlJVMHhJREFlQmdOVkJBTU1GMFkxSUZOVVJ5QlVSVVZOSUVwWFZDQkJkWFJvSUhZeE1JSUNJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBZzhBTUlJQ0NnS0NBZ0VBMjZGY0ExMjY5UkM2V05nUmdoSUI3WDc3MnpUVHRzMDJOc3FxTisva2VTejVGVnExRWtnMTUxTkZ1LzUzVGd6MUZHc1VpWDRPVWorZk9tdWhLOXV6a1F2MHpZWmdYWTZ6bVJvLzlQK1FnaXljdUZvN0RXcXVEd0V4NHJaaU14WHdsQTlFUjU2czhQRGRiWHlmaTNjZU1WK2FVUVpGcU1pVTZnT1RsNWQ3dU1mc2tvY1BGNGphOFpSckxsWEF6elJJUjYyVmdiUWErM3NUMC9TWjR3MU1FNGVMek8xeWIrRXg5dmE0Sm53VG9WTFNLZnNacDZqWXM5bnZBR2paOGFOMi9sekJ4OHVpWjFIUW96R3FjZjBBRWpVK0ZFWTczVW12bXl2emQ0d29RTFFsYnZ5clJ0TDkvSWtMMnlTZFE5Wm5oMmxYQmRzbUE5Y0x6NFpBWVBkbXZjanN5QmFabWgxNUVPa2N6cFZWYW4xL1ZWRDRvMjh1TERwelFWRGsvR05VWW9aSVJzdU96dUt2emloMGdrditTdEgyOXVtSGJkS1hyVWhsTVdNMXp5YXh6OGdrSGF0bitnNXVoNzBXd1Z3cVB0ZkhhTnJRMGZGaVdveUdWT0EvK1hxc0pXQTlOTEpvcmV3cDlIT1ZseUY4cXp1NXM5Y0ZPNFVHUWFzMGZGMlFSOVF2aGdDeW1LN2lXYkVGRjNQWHFVUVRMZkZzSVRnaXgzbW1lWFZZQzNPRHNQS3ZjRmhOQnFReG1lWE0wNE4yWE1MbHV6MnFwNTgxTlVKeWdXQUFmcTdsYTB5bERKMU10ZWZ5RVNEOFNCczFhdDJhOGtTRUJKQ2RDdEF1TlgycTMzSmp4UVAzQWlHdkhjS0VBamQxdWFOZVNnZEhDOTNCelQzdTBnYmgyT2tDQXdFQUFhT0I4akNCN3pBSkJnTlZIUk1FQWpBQU1COEdBMVVkSXdRWU1CYUFGTERkSzMzUUQ5RmRMbnJWRncrWkFrUVVheXhDTUIwR0ExVWREZ1FXQkJRdy9oTmdmMkFvSkFGMDg2TlY3SkdRaitCMk56QU9CZ05WSFE4QkFmOEVCQU1DQmFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNSE1HQTFVZEh3UnNNR293YUtCbW9HU0dZbWgwZEhBNkx5OWpjbXd0ZEdWbGJTMXpkR2N0YjNKbExXWTFMbk16TG5WekxYZGxjM1F0TWk1aGJXRjZiMjVoZDNNdVkyOXRMMk55YkM4NVpHRm1OR1ZsTnkxaU9HTmtMVFJpT0RFdE9XRTBNQzAwWWpVM01HWTBOMlZoWVdVdVkzSnNNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUFwemtTbnNmdU5TTUh4Vm1MNzhwT1ErUnhrejF1WVNWVDBrMVc0NWl1ZlZtUDBpeGQ4aEZQY2ZiOHUxUm9IWi81OEdsNTJKUEN1ZEFCMnNjNGsvbEhOVDljS0w0dzVGOEx5YkI4dU5KWGlrQXF6dTRIRm9iUllNaVB0VlE3TThjRno1U2d2R2NseHpCQWJaeks1dTV4WnVHU2tJNnRHOWwrRDVKaFcyTGVzUnVRU0JRbmlCZ1JobXRBSkI3U1h1WjJzTktzcTA0aDdEV2NwZGpDU2ZlcnltZUNPTFFjZ3k1RjNyYWdLTUw4enl1TmVLcXR2Wm5VekpFbEtvVThHK09vN01RWE83UDVuNkhYME5MZnFxaXN2OENmU0pVWlRhMUlSY2ZGVURKcmNIdENnemluZ2FsekxMS3p5ZWxxUitZZVkrajIxandWZG5EVlpJa0ZpZDJIZSIsIk1JSUZEakNDQXZhZ0F3SUJBZ0lCQlRBTkJna3Foa2lHOXcwQkFRc0ZBRENCaERFTE1Ba0dBMVVFQmhNQ1ZWTXhDekFKQmdOVkJBZ1RBbGRCTVJnd0ZnWURWUVFLRXc5R05TQk9aWFIzYjNKcmN5QkpibU14SGpBY0JnTlZCQXNURlVObGNuUnBabWxqWVhSbElFRjFkR2h2Y21sMGVURXVNQ3dHQTFVRUF4TWxSalVnU1c1MFpYSnRaV1JwWVhSbElFTmxjblJwWm1sallYUmxJRUYxZEdodmNtbDBlVEFlRncweE9ERXlNVE14T1RVM05EbGFGdzB5T0RFeU1UQXhPVFUzTkRsYU1JR25NUXN3Q1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0F3S1YyRnphR2x1WjNSdmJqRWFNQmdHQTFVRUNnd1JSalVnVG1WMGQyOXlhM01zSUVsdVl5NHhIakFjQmdOVkJBc01GVU5sY25ScFptbGpZWFJsSUVGMWRHaHZjbWwwZVRFMU1ETUdBMVVFQXd3c1JqVWdVMVJISUVsemMzVnBibWNnUTJWeWRHbG1hV05oZEdVZ1FYVjBhRzl5YVhSNUlGUkZSVTBnVmpFeEVEQU9CZ05WQkFjTUIxTmxZWFIwYkdVd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUMxelFWekZBa3pKZERNaytibGNtUTUwNitHaFdaT29lMzJyU1dwa3p0ZEg3bllIdEU2SVR4NDRuSEVyUkxPWFhjWXNmOG5RWnlWMlJpRTVHeXh3dmRnM0NsQzlYcWZUNzAyRnhGV0xQcEQvSTUzY1JaYXNZSDNkRmZkdkR6dEVPbFRzVXJNZm83QnpmaDdaTWFNa0JjekhubzBEZFA2MWxwNnBmenNRUkxTZmRhV3hMS2tDeGMzUDJ4RFV5eDlGN3VYM2xYc1QwNDJPdWlacG9Dck11bU81M2htdnc2WnRQNm1IN2Q2ZE03bmhZaFRJR3hSTVlyekVBSEtsK0pNMEpuYWFid3h3NFVCTWt4b3p4UCtrTHZEWHJ3TEFEak1zbEV1VmVxMXI3V3dOYTMzeThhWGZCVVpwRENnSktmWXZ2UFFJVUQ1ZDZ1aTB2N3Z3QVFSZ1gvZkFnTUJBQUdqWmpCa01CMEdBMVVkRGdRV0JCU3czU3Q5MEEvUlhTNTYxUmNQbVFKRUZHc3NRakFmQmdOVkhTTUVHREFXZ0JSejF1VkZ2UU1OMFNXWjh6akdmUUxaK3ZydDZUQVNCZ05WSFJNQkFmOEVDREFHQVFIL0FnRUJNQTRHQTFVZER3RUIvd1FFQXdJQmhqQU5CZ2txaGtpRzl3MEJBUXNGQUFPQ0FnRUFCQjh5Z3NmdnBJZDJPUE1oM2puVHRFcGZjSnk4MHl1N3ZGVlNNRFEvNHhLVEJTUjBpRmNDTm1NSjhpNFBMMEU4UnFGemNzVWFHOVJxMnV5aVc3MVkvK1FpQzAveE44cFhUdWE5ekgxYVlQTEtUYTYySUI1RG5mYXgrUWNjTkNlaENBb0ovVzR5VmVZOS9uSGJTbFl0OCtlT01TZFVKZi9oY2FQdUhiTHM2ckpJOUdIbzlDTmVCdFdIMHErWHczclJBWFNyTlhNZytDUkU1NUpPVmFEZHpSVU9FZGY5NjJQZC9NUk43K1N5cHlqMmRSOXJDSi9TS3hmMEhRcjZOT0dTQWMzUWJMdW4wYnpldy8wTmx3dzhVcENYVi9BQmlCRlVCRHZJaGFwTVFxb0VyTXVQbTBDdnFCZFZDV2FmT2E4cXlsSEhPQ2tFVXhUbHh0azNXVHdFSTRSY3JIbkhWTzRlSWtzdExlOCs0SHZLdkN3WHdvRGxjbXM0NGxJelFwb1B2VmNsa1lZS0gwZDlHalkxZERTWHhZZUltN2FQZUE2VnV0UW9UZDhvektxWkZqdWVFU0pCN0pBVEMxcTVQU2lPaE5JVXIxZDlZN0NiVHBMV0FsN2t0SnQ1eVpsY0pCZDMrNXd6dHVDdHdmUW5jakVSUmw4U2V5M1V1Q2pEODM2RTdkNFpQbGRLVWFKcERLcGR6WElpaXdEV0NUTDNHMWlQQnorTzFZeVBBb1F6Nk5GVXNpSERudUlhR01mWUxvdWYwbHR1SFRCd3pjUWJrRnRIN1BlWTVRd3RzNjE3QVFCeTVsQ0ozSExkSjlIZzNDd1RYbEJxRlIrVC84dkYwbjYrQXVFMFpGam1iSllKczBtNEVPYmswSU9jZXg0ZnQzM2ZQREVGV1JKcEhJcz0iLCJNSUlHRnpDQ0EvK2dBd0lCQWdJQkFqQU5CZ2txaGtpRzl3MEJBUXNGQURDQnNERVlNQllHQTFVRUNoTVBSalVnVG1WMGQyOXlhM01nU1c1ak1TRXdId1lEVlFRTEV4aEdOU0JEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhreEhUQWJCZ2txaGtpRzl3MEJDUUVXRG5KdmIzUkFiRzlqWVd4b2IzTjBNUkF3RGdZRFZRUUhFd2RUWldGMGRHeGxNUXN3Q1FZRFZRUUlFd0pYUVRFTE1Ba0dBMVVFQmhNQ1ZWTXhKakFrQmdOVkJBTVRIVVkxSUZKdmIzUWdRMlZ5ZEdsbWFXTmhkR1VnUVhWMGFHOXlhWFI1TUI0WERUSXlNRGN5TVRJeE1UUXhPVm9YRFRNeU1EY3hPREl4TVRReE9Wb3dnWVF4Q3pBSkJnTlZCQVlUQWxWVE1Rc3dDUVlEVlFRSUV3SlhRVEVZTUJZR0ExVUVDaE1QUmpVZ1RtVjBkMjl5YTNNZ1NXNWpNUjR3SEFZRFZRUUxFeFZEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhreExqQXNCZ05WQkFNVEpVWTFJRWx1ZEdWeWJXVmthV0YwWlNCRFpYSjBhV1pwWTJGMFpTQkJkWFJvYjNKcGRIa3dnZ0lpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElDRHdBd2dnSUtBb0lDQVFDZy91TGl1NkJieklmWm5laG9hQmVwTFZWUUllRWdDVVB4ZzZpSE5BTnZsUkMzRlRFbHJpTElETEozekFrdGRkM0IxQ1N0dEc4c1M0ejNUS21OMStDMUdYSlJVWjJUbFBSU2FQQkloUHMzeEdGUmd3QlRKcFRrblkyb1pJVHBmb0RlZ0FJdVpjdmZGNXJ3YmN2bmRvMlNpQ2JOSEZ5dEQvdElqV09KKzJhOGs0VCs4dEJqYUJ4UnlnUFNReWNSNmRjaUZvMUFSSktmZVdRVjdKa2MwbnpPZDBUNkpZaDJGamt5engyRUpjYTF6eDg4ZXRJaGZSZzdYTW8zU1dMRjZYSkVvTUJHb1RlQUFuRTNvbys3S2JCbWNNWWZjV0drd2EvYk9yQkw0R0NFL3UzT1M5ejB3SW9aOC9FeGRJdnd2WGZZQ3JITzdRN21XL1RMOVZiblhRanFRaVV1NktVYXc3U25QMlZucU9tV3haeWVLR01QbnAxQ0ROemxqbzk3TlVxK1lCWFdOVU1yZEcvYWhlbWNLb0xRajZYOVZOWHJ2NXBFMnU0SGRzVEhzWExFK2JmNGd2aFdTUE9vSlIwNmQ3N0MwZXBwTUdtc2VZVElwaHZyRlliT2t5VXFKM1FQZWgwYWx5UkVSUHdabzdLV1hiaVd3d1RzMllhMElQNG5kVnhmblBKQ0FkeUxzNWRaY0NQd2FTWmNxS1MrcnVHcS9OQ2RwdjljNHFRbG9nNGNnUEphTGpkdnloZ3R0SHhLRmI4Z0x3ZW5zRTJSNWoyRUtrL2VEVlNNWkg3RE14QU1WQ093QVhDN3lVLy9qenhiTTc5b0xYSkt0R1VPcUk1THFvMTRvQlE5R045ak1hZEg3UUlmOThXVUt4b0k5akcyYjdSVlRhVkk2M3hVdVFJREFRQUJvMll3WkRBZEJnTlZIUTRFRmdRVWM5YmxSYjBERGRFbG1mTTR4bjBDMmZyNjdla3dId1lEVlIwakJCZ3dGb0FVdnQzLzc2cE5aMUlxa3VqeTFhV1lFbVpzNGJvd0VnWURWUjBUQVFIL0JBZ3dCZ0VCL3dJQkFUQU9CZ05WSFE4QkFmOEVCQU1DQVlZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dJQkFGOEVtRXIwNkxlZ2ppMDQxZGkyTmJHNDJvUTBKZ2FhNGR1L1Y5amxvVXAvTjRRbzV0MXVwRHJTUWNFR2RrTENndkdCRFVLSGFaV2RKU1J0b1c0T3hsTlVmT2VVMEhFa3QyNFRqd3JXMDhlWERqbW1EbnFZamhQaGVlVkpOTVAyZTArS2o1bDNuY1RXUEQvYVM4SHRaVWRnZ3BVOEw5WTh2ZzZUbDE0M2RaYWVQUUVqK0ZIZ2htUmVJa1JvSjJHVC9oWEZwMTdwMGxUVGxjamRSdi96VS9ZdnRwN0YwSkw4dGprTXF5MUFsNXhaWURXWnpuYW1LZE1VVDcxaWtNRlZIT1ZSZ0s0TCttZkxHakEzckhUL2hUV1E2RWVudFFtV3d2MSt3RzhmdlNoQkw0OFl3SUZDVzAyVnhEL3FkSmpnY0xHSjNLQjl4eE8ySUJHbzk5YlQyRDF4TFhnbnU1b2RMV01JQjNyVVIyaEtKV1JKSStoYU9EWGdFOHgrdnpIak1wUWprdjBVZDBUZEwxL1VMbkxrVzBySWlrc1JRdnRXTlhmSmUzM01uTXgrUCtjUTh3dnBDYnRjTFpWVmxucHFSbWZpTitZSzlzdHZaUzBSS09pMTBXZFIydEpwWU9VaS90SjRkUS91N2VyWVVybXUvb25WYmUwTThQOHc0Q3VEeGh5RUMzczFHazR3cHBlOVNxWmdNMk9wNEZhUkJ6dm03b3hNZzI3Um5nWjZCZEs1SkJsRFk0U1ZYbTVZeEdrS011cFRqWE1vOThwU240bXhscjVvNE1VMFlLc3JVV0VOQk0rTVBVS2IyclJScTB5eXkweHNudnIzM2hyOU9JbFJqWVlyMDZNaUdITTVZTEt4c0ptNzNZaXZPaFpLQXdoV0VIU0E2dVo3ZEN2QSIsIk1JSUdGekNDQS8rZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBRENCc0RFWU1CWUdBMVVFQ2hNUFJqVWdUbVYwZDI5eWEzTWdTVzVqTVNFd0h3WURWUVFMRXhoR05TQkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnBkSGt4SFRBYkJna3Foa2lHOXcwQkNRRVdEbkp2YjNSQWJHOWpZV3hvYjNOME1SQXdEZ1lEVlFRSEV3ZFRaV0YwZEd4bE1Rc3dDUVlEVlFRSUV3SlhRVEVMTUFrR0ExVUVCaE1DVlZNeEpqQWtCZ05WQkFNVEhVWTFJRkp2YjNRZ1EyVnlkR2xtYVdOaGRHVWdRWFYwYUc5eWFYUjVNQjRYRFRFM01UQXpNVEl5TVRRMU9Wb1hEVEkzTVRBeU9USXlNVFExT1Zvd2dZUXhDekFKQmdOVkJBWVRBbFZUTVFzd0NRWURWUVFJRXdKWFFURVlNQllHQTFVRUNoTVBSalVnVG1WMGQyOXlhM01nU1c1ak1SNHdIQVlEVlFRTEV4VkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnBkSGt4TGpBc0JnTlZCQU1USlVZMUlFbHVkR1Z5YldWa2FXRjBaU0JEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhrd2dnSWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUNEd0F3Z2dJS0FvSUNBUUNnL3VMaXU2QmJ6SWZabmVob2FCZXBMVlZRSWVFZ0NVUHhnNmlITkFOdmxSQzNGVEVscmlMSURMSjN6QWt0ZGQzQjFDU3R0RzhzUzR6M1RLbU4xK0MxR1hKUlVaMlRsUFJTYVBCSWhQczN4R0ZSZ3dCVEpwVGtuWTJvWklUcGZvRGVnQUl1WmN2ZkY1cndiY3ZuZG8yU2lDYk5IRnl0RC90SWpXT0orMmE4azRUKzh0QmphQnhSeWdQU1F5Y1I2ZGNpRm8xQVJKS2ZlV1FWN0prYzBuek9kMFQ2SlloMkZqa3l6eDJFSmNhMXp4ODhldEloZlJnN1hNbzNTV0xGNlhKRW9NQkdvVGVBQW5FM29vKzdLYkJtY01ZZmNXR2t3YS9iT3JCTDRHQ0UvdTNPUzl6MHdJb1o4L0V4ZEl2d3ZYZllDckhPN1E3bVcvVEw5VmJuWFFqcVFpVXU2S1VhdzdTblAyVm5xT21XeFp5ZUtHTVBucDFDRE56bGpvOTdOVXErWUJYV05VTXJkRy9haGVtY0tvTFFqNlg5Vk5YcnY1cEUydTRIZHNUSHNYTEUrYmY0Z3ZoV1NQT29KUjA2ZDc3QzBlcHBNR21zZVlUSXBodnJGWWJPa3lVcUozUVBlaDBhbHlSRVJQd1pvN0tXWGJpV3d3VHMyWWEwSVA0bmRWeGZuUEpDQWR5THM1ZFpjQ1B3YVNaY3FLUytydUdxL05DZHB2OWM0cVFsb2c0Y2dQSmFMamR2eWhndHRIeEtGYjhnTHdlbnNFMlI1ajJFS2svZURWU01aSDdETXhBTVZDT3dBWEM3eVUvL2p6eGJNNzlvTFhKS3RHVU9xSTVMcW8xNG9CUTlHTjlqTWFkSDdRSWY5OFdVS3hvSTlqRzJiN1JWVGFWSTYzeFV1UUlEQVFBQm8yWXdaREFkQmdOVkhRNEVGZ1FVYzlibFJiMEREZEVsbWZNNHhuMEMyZnI2N2Vrd0h3WURWUjBqQkJnd0ZvQVV2dDMvNzZwTloxSXFrdWp5MWFXWUVtWnM0Ym93RWdZRFZSMFRBUUgvQkFnd0JnRUIvd0lCQVRBT0JnTlZIUThCQWY4RUJBTUNBWVl3RFFZSktvWklodmNOQVFFTEJRQURnZ0lCQUdnWGhkRmFMdnFZeXpCVHNjMmpyZkpXdm53d1F6dHdraysrUjJ2UjVTa3doeTFrZTUrZnljbWFpd0VSdE91cXFqcTBwSnBGSmlPNjFUMHdsbS92RjJIcXNNTWlidk5nclNDdkd1ckd5Q2RWVEthaFlOS3FIV3NldmhobnFqb0dXU2xtN2hnVno1d3RHUW95SW1KTWEzK3FGdk10T1pTRnBIelNsdGVpbkx1Y1ByQTRFRXVUTmgxUmpSTm1xN0owb0FsMytQRzViSzVEcHlTT2g0algxMTlHN1A5VmhYK2FMVmFuZ1lpOVprQkpnbXg0dG1zZzdDYXFnN1JGMHRJc25UZGFkOXVJK1dLdHkvdnNYRG50Yjh6em9uVGc1OUJoVzN6TWNUMXA2WHV0ejRXeUMwQkhlY3VscSs4THRMTzBHMkR4eHplaWsvVjlaMDNtT1c4YnNjamtQaDVHY1h0d1RkU1ppeWgxZXdHdHlSMEpjajZ2WXFCTGtYUXRmWDVKRVJ1Q3VGY2IxNU5FMU1yM1Y5MWtkSnMxV1BQWTdmY3dnUFZFZEJDYTRZby9Gcnd6b0t1WXFRSUU4am5MRVgrWU9BY1M4VlMxZXVyUFJsN3Y1WlpTTVUyUm5hY3ZYTDlUSi9XazMyS2dVQ09MankyTzNNbWFQWkxuYXNnRFZRR1hPZFA0UTJwcDdUUndqdlIzR0p2TENGUXR2S0JPWk8zNUVodkYwQXdBeGk1UG1Ud1NMM2szemRZbFlBREl5eW8xWU1oaVMvRlF1ZW8wNmR0eVNoc29TUHRtbzdKdGh1czl4S3hveVFWaWgxMVVkRGllUjlaZGlrTlJYODA1dzFqYzVPMERXRmtxOUFLRHhMWUtVa0UvTXh1dlh6WGxzOVJGSFN3S012emZ4YTByIl0sInVzZSI6InNpZyJ9XX0sImVudGl0bGVtZW50Ijp7ImNvbXBsaWFuY2UiOnsiZGlnaXRhbEFzc2V0Q29tcGxpYW5jZVN0YXR1cyI6InZhbGlkIiwiZGlnaXRhbEFzc2V0RXhwaXJpbmdTb29uIjpmYWxzZSwiZGlnaXRhbEFzc2V0T3V0T2ZDb21wbGlhbmNlRGF0ZSI6IiIsImRpZ2l0YWxBc3NldERheXNSZW1haW5pbmdJblN0YXRlIjpudWxsLCJlbnRpdGxlbWVudEV4cGlyeVN0YXR1cyI6InZhbGlkIiwiZW50aXRsZW1lbnRDaGVja1N0YXR1cyI6InZhbGlkIiwidGVsZW1ldHJ5U3RhdHVzIjoidmFsaWQiLCJ1c2FnZUV4Y2VlZGVkU3RhdHVzIjoidmFsaWQifSwiZW50aXRsZWRGZWF0dXJlcyI6W3siZmVhdHVyZVJlbWFpbiI6NTIwLCJmZWF0dXJlVXNlZCI6NDgwLCJlbnRpdGxlZEZlYXR1cmVJZCI6IjhmYWNmOGNjLWM5Y2MtNDc0Ny04NWE0LTNmYzc4MGUyNWFjOCIsImZlYXR1cmVGbGFnIjoic3BrX2NsdXN0ZXJfa3J1IiwiZmVhdHVyZVBlcm1pdHRlZCI6MTAwMCwiZmVhdHVyZVZhbHVlVHlwZSI6ImludGVncmFsIiwiZmVhdHVyZVVubGltaXRlZCI6ZmFsc2V9XSwiZW50aXRsZW1lbnRNZXRhZGF0YSI6eyJlbnRpdGxlbWVudEV4cGlyeURhdGUiOiIyMDI1LTA1LTEyVDAwOjAwOjAwLjAwMFoiLCJlbmZvcmNlbWVudEJlaGF2aW9yIjoidmlzaWJpbGl0eSIsIm9yZGVyVHlwZSI6InBhaWQiLCJlbnRpdGxlbWVudE1vZGVsIjoiYWdncmVnYXRlZCIsImV4cGlyaW5nU29vbk5vdGlmaWNhdGlvbkRheXMiOjUsIm5vbkNvbnRhY3RQZXJpb2RIb3VycyI6MC4xLCJncmFjZVBlcmlvZERheXMiOjAuMDAxLCJlbmZvcmNlbWVudFBlcmlvZERheXMiOjAuMDAxLCJub25GdW5jdGlvbmFsUGVyaW9kRGF5cyI6MC4wMDEsInRlbGVtZXRyeUZyZXF1ZW5jeSI6MSwiY29tcGxpYW5jZUVuZm9yY2VtZW50cyI6WyJlbnRpdGxlbWVudCJdLCJjb21wbGlhbmNlU3RhdGVzIjp7ImRldmljZS10d2luIjpbImluLWdyYWNlLXBlcmlvZCIsImluLWVuZm9yY2VtZW50LXBlcmlvZCIsIm5vbi1mdW5jdGlvbmFsIl0sImVudGl0bGVtZW50IjpbImluLWdyYWNlLXBlcmlvZCIsImluLWVuZm9yY2VtZW50LXBlcmlvZCIsIm5vbi1mdW5jdGlvbmFsIl0sInRlbGVtZXRyeSI6WyJpbi1ncmFjZS1wZXJpb2QiLCJpbi1lbmZvcmNlbWVudC1wZXJpb2QiLCJub24tZnVuY3Rpb25hbCJdLCJ1c2FnZSI6WyJpbi1ncmFjZS1wZXJpb2QiLCJpbi1lbmZvcmNlbWVudC1wZXJpb2QiXX19LCJzdWJzY3JpcHRpb25NZXRhZGF0YSI6eyJwcm9ncmFtTmFtZSI6ImxpbWl0LWVuZm9yY2UiLCJwcm9ncmFtVHlwZURlc2NyaXB0aW9uIjoibGltaXQtZW5mb3JjZSIsInN1YnNjcmlwdGlvbklkIjoiU1VCLTcyZGEyZjJlLWM1ZGUtNDJiZC05MTZlLTQ2ZDg1YjI3N2FmYyIsInN1YnNjcmlwdGlvbkV4cGlyeURhdGUiOiIyMDI1LTA1LTEyVDAwOjAwOjAwLjAwMFoiLCJzdWJzY3JpcHRpb25Ob3RpZnlEYXlzIjoiMzAifSwidGVuYW50TWV0YWRhdGEiOnsiZW50aXRsZW1lbnRJZCI6IjU4YTdmMTg1LTZjYzItNGVlNC1iOWM3LTBlZTVjZGY4MWZkNSJ9fX0.NsauuG6K-ERh40lZEkUuDnP6lGJbCWVhzBxBRwAmiVDmmBPdsT_WrtVZFQsbB9Tx1QgRbu8N1Ojtc7qAel82QWqXQODk4CRVmuqQ_isoSboZ5e1wOgr-Koj6UFpNeLJ5ee4wkdumVBGqIZkrHmLCzZqPey2c7eM_xTMGC2I7GhaPBoOYVaypYfSWcPB4amekrhvso6VMAa3nc6dp3lWNrHQbK6U1RA4MKBXMmUuWfCuSc36do_7wVJIUQAEMsdlwiLV1XbEtVy9b2uLInioaMNMTjTCzsoHdlwm0oIO6gkurK6Qh_rzXUM1c3e23lboM_be6LgpcncS_4BTJ7FmrtdxbaOMDFNHA0GZgldmOScFAczhDf6gwI-5CMTAGxCN-xnhrx9SmfZNRIVYubDBDUjj1Kh2NuhF4oEQjTsUnNDDYwHBBn_mUu8xsJmOf48opqW9DF_J4qlg0jMbyZXOsCWmoD_7HQTOnnt01PDCQ42vjVsYFN2H9h0cWfjGHXF0J_jPbrIvjsnOSgVUy8qX6ZgM-E9T5feZTMoyc11LSPfWLx5LbbCluAQTXaSI1EigVEGFfKkReVuVWkXB1yQ_gm2cPnq35c9IxecG4I49euWkp2-49JqS45BMUvdH-sPnIDuwETUj1FS6JNTzQfv4bfYYB_vTTwhstLkxJcSH1Hlo\",\"digitalAssetId\":\"9967008a-e8c2-4517-a447-bfad36e6c5b8\"}"</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:26.054"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Storing license status to secret"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000132"</span><span class="p">|</span><span class="s2">"licenseStatusSecret"</span><span class="o">=</span><span class="s2">"{\"Name\":\"\",\"State\":3,\"ErrCode\":0,\"ErrString\":\"\",\"OperatorAction\":\"\",\"DigitalAssetId\":\"9967008a-e8c2-4517-a447-bfad36e6c5b8\",\"LicenseExpiryDate\":\"2025-05-12T00:00:00Z\",\"EntitlementType\":\"paid\",\"IsActive\":true}"</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:26.455"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Status copied to ContextNone"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000160"</span><span class="p">|</span><span class="s2">"status"</span><span class="o">=</span><span class="s2">"&amp;{context:0 Name: DigitalAssetID: EntitlementType: LicenseExpiryDate: state:{st:1 stString: ch:0xc000c3a120} err:{errCode:0 errString: operatorAction:} isActive:false}"</span><span class="p">|</span><span class="s2">"context"</span><span class="o">=</span><span class="s2">"Initial Registration"</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:26.456"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Changing the error"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000090"</span><span class="p">|</span><span class="s2">"to"</span><span class="o">=</span><span class="s2">""</span><span class="p">|</span><span class="s2">"from"</span><span class="o">=</span><span class="s2">""</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:26.456"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Changing error message"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000091"</span><span class="p">|</span><span class="s2">"to"</span><span class="o">=</span><span class="s2">""</span><span class="p">|</span><span class="s2">"from"</span><span class="o">=</span><span class="s2">""</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+<span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-16 16:16:26.456"</span><span class="p">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"info"</span><span class="p">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Storing license status to secret"</span><span class="p">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="p">|</span><span class="s2">"id"</span><span class="o">=</span><span class="s2">"18030-000132"</span><span class="p">|</span><span class="s2">"licenseStatusSecret"</span><span class="o">=</span><span class="s2">"{\"Name\":\"\",\"State\":0,\"ErrCode\":0,\"ErrString\":\"\",\"OperatorAction\":\"\",\"DigitalAssetId\":\"\",\"LicenseExpiryDate\":\"\",\"EntitlementType\":\"\",\"IsActive\":false}"</span><span class="p">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"spkcwc"</span><span class="p">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+</pre></div>
+</div>
+<p>Below are statuses that may be good to check as well. The output below is what you will see when
+licensing is successful. The <code class="docutils literal notranslate"><span class="pre">licensestatus</span></code> ConfigMap will also show you</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~$<span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>activationstatus<span class="w"> </span>--template<span class="o">={{</span>.data.activationstatus<span class="o">}}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d
+ACK_VERIFICATION_COMPLETE
+
+ubuntu@jumphost:~$<span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>licensestatus<span class="w"> </span>--template<span class="o">={{</span>.data.licensestatus<span class="o">}}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+<span class="o">{</span><span class="s2">"Name"</span>:<span class="s2">""</span>,<span class="s2">"State"</span>:12,<span class="s2">"ErrCode"</span>:0,<span class="s2">"ErrString"</span>:<span class="s2">""</span>,<span class="s2">"OperatorAction"</span>:<span class="s2">""</span>,<span class="s2">"DigitalAssetId"</span>:<span class="s2">"9967008a-e8c2-4517-a447-bfad36e6c5b8"</span>,<span class="s2">"LicenseExpiryDate"</span>:<span class="s2">"2025-05-12T00:00:00Z"</span>,<span class="s2">"EntitlementType"</span>:<span class="s2">"paid"</span>,<span class="s2">"IsActive"</span>:true<span class="o">}</span>
+</pre></div>
+</div>
+</details>  
+<p> </p>
+</section>
+</section>
+<section id="appendix">
+<h2>Appendix:<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="reference-to-yaml-files-used-in-this-section">
+<h3>Reference to YAML files used in this section<a class="headerlink" href="#reference-to-yaml-files-used-in-this-section" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/flo-values.yaml">flo-values.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/gatewayclass.yaml">gatewayclass.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/cne-instance.yaml">cne-instance.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/csrc.yaml">csrc.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.2.0-ga/internal-vlan.yaml">internal-vlan.yaml</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="id1">
+<h1><a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="navigation">
+<h2>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"></a></h2>
+<p>Next: 5. <a class="reference internal" href="05-ingress.html"><span class="std std-doc">L4 Ingress</span></a><br />
+Lab Guide <a class="reference internal" href="00-overview.html"><span class="std std-doc">Table of Contents</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="03-dpu.html" class="btn btn-neutral float-left" title="3. Configure DPU Networking" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="05-ingress.html" class="btn btn-neutral float-right" title="5. Configure L4 Ingress" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, F5 Korea.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

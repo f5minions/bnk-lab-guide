@@ -4,6 +4,7 @@
 
 <details markdown="1">
 <summary>Table of Contents</summary>
+
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
 3. [DPU configuration](03-dpu.md)<br>  
@@ -16,6 +17,7 @@
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 12. [Additional Tools](12-tools.md)<br>
+
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
@@ -297,6 +299,7 @@ spec:
 
 ### Summary
 This YAML defines a complete configuration for routing external TCP traffic to an internal Kubernetes service (`nginx-app-svc`) using the F5BNK as the gateway. The setup includes a `GatewayClass` for the F5 controller, a specific `Gateway` bound to an external IP and configured for TCP traffic on port 80, and a `L4Route` to match rules for forwarding traffic to the backend service. The resources are all scoped within the `red` namespace.
+
 </details>
 
 </details>
@@ -484,13 +487,15 @@ kubectl -n red scale deployment nginx-deployment --replicas 0
 Go back to the **Jumphost** session one, and observe what is logged relating to the IP address of the pod that got removed when scaling to zero.
 
 <details markdown=1>
-<summary>Example removing 10.233.118.154</summary>  
+<summary>Example removing 10.233.118.154</summary>
+
 The first message related to the IP of the removed pod is a error message:
 
 ```
 "ts"="2025-04-13 18:06:02.108"|"l"="error"|"m"="Error getting vtep IP: Vxlan manager could not get VtepMac for 10.233.118.154's node."|"lt"="A"|"pod"="f5-cne-controller-7d896cff88-btwp2"|"ct"="f5-controller"|"v"="1.0"
 
 ```
+
 </details>  
 
 Scale up and see new logs:
@@ -527,12 +532,14 @@ kubectl logs deployments/f5-cne-controller -n f5-bnk | grep "$pod_ip"
 ```  
 
 <details markdown=1>
-<summary>Example adding 10.233.118.156</summary>  
+<summary>Example adding 10.233.118.156</summary>
+
 The first message related to the IP of the removed pod is a error message, same as removing the pod:
 
 ```
 "ts"="2025-04-13 19:09:16.336"|"l"="error"|"m"="Error getting vtep IP: Vxlan manager could not get VtepMac for 10.233.118.156's node."|"lt"="A"|"pod"="f5-cne-controller-7d896cff88-btwp2"|"ct"="f5-controller"|"v"="1.0"
 ```
+
 </details>  
 
 
@@ -553,6 +560,7 @@ ssh client ab -n 99999 -c 300 http://red.demo.net/
 ```bash
 kubectl exec  daemonset/f5-tmm  -c debug -n f5-bnk -- tmctl -d blade virtual_server_stat -s name,clientside.max_conns,clientside.tot_conns,serverside.tot_conns -w 100
 ```
+
 </details>
 
 

@@ -9,6 +9,7 @@ If you want to deploy v2.1 instead of v2.2, click here: [BNK v2.1 deployment](04
 
 <details markdown="1">
 <summary>Table of Contents</summary>
+
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
 3. [DPU configuration](03-dpu.md)<br>  
@@ -21,6 +22,7 @@ If you want to deploy v2.1 instead of v2.2, click here: [BNK v2.1 deployment](04
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 12. [Additional Tools](12-tools.md)<br>
+
 </details>
 
 [![CTF challenge](images/ctf.png)](https://ctf.secure-demo.net)<br>
@@ -391,6 +393,7 @@ net2@if4         UP
 tmm              UP             169.254.0.253/24 fc00:f5::1/64 fe80::201:23ff:fe45:6700/64 fe80::298:76ff:fe54:3210/64
 eth0             UNKNOWN        10.233.92.167/32 fe80::cca4:f7ff:fe94:79fb/64 fe80::70c8:50ff:fef6:d6c1/64
 ```  
+
 </details>  
 
 #### 4.3.1 Instantiate VLANs
@@ -426,6 +429,7 @@ failed to call webhook: Post "https://f5-validation-svc.f5-bnk.svc:5000/f5-valid
 tls: failed to verify certificate: x509: certificate has expired or is not yet valid:
 current time 2025-03-24T21:28:44Z is after 2025-02-25T22:49:36Z
 ```
+
 </details>
 
 <details markdown=1>
@@ -460,6 +464,7 @@ spec:
 
 <details markdown=1>
 <summary>Details about the F5SPKVLAN definition</summary>
+
 The F5SPKVLAN Custom Resource (CR) configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP addresses, Maximum Transmission Size (MTU), bonding, and packet hashing algorithms.
 Here’s a breakdown of each section of the YAML:
 
@@ -482,6 +487,7 @@ Here’s a breakdown of each section of the YAML:
 
 ### Purpose of the **SPKVLAN** YAML
 This YAML file configures a VLAN named `internal-vlan`, associating it with interfaces `1.2`, respectively. It also configures the IPv4 and IPv6 self-IP addresses with their respective subnet prefixes. The `tag: 0` configuration allows traffic to remain untagged.
+
 </details>
 
 

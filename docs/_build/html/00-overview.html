@@ -1,0 +1,509 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIG-IP for Kubernetes (BNK) &mdash; BNK Lab Guide  문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/f5-logo-red.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8e72191d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=afa94a99"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="1. Lab Introduction" href="01-intro.html" />
+    <link rel="prev" title="BIG-IP Next for Kubernetes (BNK) Lab Guide" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BNK Lab Guide
+              <img src="_static/f5-logo-white.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">개요</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-guide">Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#big-ip-next-for-kubernetes">BIG-IP Next for Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#big-ip-next-for-kubernetes-software-images">BIG-IP Next for Kubernetes Software Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#labels-and-taints">Labels and taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cert-manager">Cert Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cluster-wide-controller">Cluster Wide Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#storage-class">Storage Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#big-ip-next-for-kubernetes-license">BIG-IP Next for Kubernetes License</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#f5-lifecycle-operator-flo">F5 Lifecycle Operator (FLO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-resource-definitions">Custom Resource Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gateway-api-crd">Gateway API CRD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">BIG-IP Next for Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-does-this-do-what-it-does">How does this do what it does?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">실습 가이드</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html">1. Lab Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#overview">1.1 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#prerequisites-for-labs">1.2 Prerequisites for labs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#start-the-udf">1.2.1 Start the UDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#udf-environment">1.2.2 UDF Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#capture-the-flag">1.2.3 Capture the Flag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#lab-environment-configuration">1.3 Lab Environment Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#log-into-udf-host-jumphost">1.3.1 Log into UDF Host Jumphost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-scripted-option">1.3.2 Configure the Environment - scripted option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-detailed-option">1.3.3 Configure the Environment - detailed option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html">2.Kubernetes Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#configure-kubernetes">2.1 Configure Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-kubernetes-infrastructure">2.1.1 Verify Kubernetes infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-multus-configuration">2.1.2 Verify Multus configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#node-labels-and-taints">Node Labels and Taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#nfs">NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#certificate-manager">Certificate Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html">3. Configure DPU Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#dpu-deployment">3.1 DPU Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#configure-dpu-connectivity">3.1.1 Configure DPU connectivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#create-network-attachments">3.1.2 Create network-attachments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html">4. Deploy BNK [v2.2.0]</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#deployment">4.1 Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-flo">4.1.1 Deploy FLO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-bnk">4.1.2 Deploy BNK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-cneinstance">Instantiate the CNEinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-gateway-api-gatewayclass-cr">Instantiate the Gateway API GatewayClass CR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#licencing">4.2 Licencing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#production-and-development-licences">4.2.1 Production and Development Licences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#create-vlan">4.3 Create vlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#purpose-of-the-spkvlan-yaml">Purpose of the <strong>SPKVLAN</strong> YAML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html">5. Configure L4 Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#ingress-overview">5.1 Ingress overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#deploy-app-in-red-namespace">5.2 Deploy app in red namespace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-namespace-red-to-be-used-by-the-application">5.2.1 Create namespace “red” to be used by the application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#instantiate-the-red-application">5.2.2 Instantiate the red application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-gateway-to-listen-for-172-16-201-100-80">5.2.3 Create Gateway to listen for 172.16.201.100:80</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#detailed-breakdown">Detailed Breakdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#test-with-traffic-from-client">5.2.4 Test with traffic from client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#tcpdump-tmm-pod-debug-container">Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#use-bdt-cli-route-to-view-route-changes-related-to-application-pods">Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watch-f5-cne-controller-logs-during-application-scale">Watch f5-cne-controller logs during application scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watching-stats-using-large-amount-of-requests">Watching stats using large amount of requests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html">6. Configure HTTP Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#http-ingress">6.1 HTTP Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#id1">6.1.1 Configure HTTP Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-http-ingress">6.1.2 Test HTTP Ingress</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#https-ingress">6.2 HTTPS Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#configure-https-ingress">6.2.1 Configure HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-https-ingress">6.2.2 Test HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#irules">6.3 iRules</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html#id2"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html">7. Configure Egress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#egress-overview">7.1 Egress Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#main-egress-lab-configuration-objects">Main egress lab configuration Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#configuration">7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#create-snatpool">7.2.1 Create snatpool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#deploy-egress">7.2.2 Deploy Egress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#examine-routing-for-application-in-the-red-namespace">7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#testing-egress">7.2.4 Testing egress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08-routing.html">8. Dynamic Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#configure-ebgp">8.1 Configure eBGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#inspecting-bnk-configuration">8.2 Inspecting BNK configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#testing">8.3 Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="08-routing.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html">9. Configure Firewall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#deploy-firewall">9.1 Deploy Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#udf-capacity-work-around">9.1.1 UDF Capacity Work-around</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#test-firewall-policy">9.2 Test Firewall Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic">9.3 East-West (Inter-Namespace) Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic-with-network-policies">9.4 East-West (Inter-Namespace) Traffic with Network policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#removing-firewall">9.5 Removing Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html">10. Analytics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#deploy-prometheus-and-grafana">10.1 Deploy Prometheus and Grafana</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#explore-big-ip-next-telemetry-through-prometheus-and-grafana">10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-troubleshooting.html">Trouble-shooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-troubleshooting.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-1-logs.html">11.1 Logs and Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-1-logs.html#logs">11.1.1 Logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#systemd-logs">Systemd logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#kubernetes-events">11.1.2 Kubernetes Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#configuration-files">11.1.3 Configuration files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-2-qkview.html">11.2 QKview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#request-a-qkview">11.2.1 Request a QKView</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#getting-bnk-logs">11.1.3 Getting BNK Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12-tools.html">12. Additional Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-cne-tools">12.1 Install CNE-Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-cne-tools">12.1.1 Explore CNE-Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-bnk-board">12.2 Install BNK Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#add-udf-access-method">12.2.1 Add UDF Access Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-bnk-board">12.2.2 Explore BNK Board</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ANNEX</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-00-index.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-00-index.html#annex">ANNEX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ANNEX-00-index.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html">ANNEX: Deploying Workloads on TMM nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#pre-requistes">Pre-requistes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#configuration">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-ingress">Test Ingress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-egress">Test Egress</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html">ANNEX: iRules in 2.0.0-GA-EHF-1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BNK Lab Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">BIG-IP for Kubernetes (BNK)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/00-overview.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="big-ip-for-kubernetes-bnk">
+<h1>BIG-IP for Kubernetes (BNK)<a class="headerlink" href="#big-ip-for-kubernetes-bnk" title="Link to this heading"></a></h1>
+<section id="configuration-guide">
+<h2>Configuration Guide<a class="headerlink" href="#configuration-guide" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="01-intro.html"><span class="std std-doc">Lab Introduction</span></a></p></li>
+<li><p><a class="reference internal" href="02-kubernetes.html"><span class="std std-doc">Kubernetes configuration</span></a></p></li>
+<li><p><a class="reference internal" href="03-dpu.html"><span class="std std-doc">DPU configuration</span></a></p></li>
+<li><p><a class="reference internal" href="04-bnk.html"><span class="std std-doc">BNK deployment</span></a></p></li>
+<li><p><a class="reference internal" href="05-ingress.html"><span class="std std-doc">L4 Ingress</span></a></p></li>
+<li><p><a class="reference internal" href="06-http-ingress.html"><span class="std std-doc">HTTP Ingress</span></a></p></li>
+<li><p><a class="reference internal" href="07-egress.html"><span class="std std-doc">Egress</span></a></p></li>
+<li><p><a class="reference internal" href="08-routing.html"><span class="std std-doc">BGP Routing</span></a></p></li>
+<li><p><a class="reference internal" href="09-firewall.html"><span class="std std-doc">Firewall</span></a></p></li>
+<li><p><a class="reference internal" href="10-analytics.html"><span class="std std-doc">Analytics</span></a></p></li>
+<li><p><a class="reference internal" href="11-troubleshooting.html"><span class="std std-doc">Trouble-shooting</span></a></p></li>
+<li><p><a class="reference internal" href="12-tools.html"><span class="std std-doc">Additional Tools</span></a><br>
+<a class="reference internal" href="ANNEX-00-index.html"><span class="std std-doc">ANNEX: Specific configurations</span></a><br></p></li>
+</ol>
+</section>
+<section id="reference">
+<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>BNK in CloudDocs(<em>Recommended</em>): <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/">BNK on Nvidia BlueField-3 DPU Documentation</a></p>
+<ul>
+<li><p><strong>Great docs!</strong> This is the best place to get official details about BNK.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="big-ip-next-for-kubernetes">
+<h2>BIG-IP Next for Kubernetes<a class="headerlink" href="#big-ip-next-for-kubernetes" title="Link to this heading"></a></h2>
+<p>BIG-IP Next for Kubernetes (BNK) runs TMM in a containerized environment. The predecessors to BNK are CNF and SPK. Currently, we have 3 code-bases: SPK, CNF, and BNK. They plan to merge into one common code-base known as BIG-IP Next for Kubernetes (BNK).</p>
+<p>Through DPU installation Offloading networking tasks to the DPU conserves CPU resources in the cluster for applications and GPU-related workloads. Only the data-plane (TMM) runs on the DPU cards - the Control Plane functions still run on other CPU/x86 nodes.</p>
+<p>*Note this section: Links and quotes are from F5 BNK official documentation on CloudDocs: <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/">BNK on Nvidia BlueField-3 DPU Documentation</a></p>
+<section id="big-ip-next-for-kubernetes-software-images">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/preparing-to-install/software-images.html">BIG-IP Next for Kubernetes Software Images</a><a class="headerlink" href="#big-ip-next-for-kubernetes-software-images" title="Link to this heading"></a></h3>
+<p>The Big-IP Next for Kubernetes manifest file, Helm charts, Docker images, and other utilities are available via the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.2.0-GA/far.html">Artifacts via F5 Artifact Registry (FAR)</a>. For more information, see Artifacts via F5 Artifact Registry (FAR). The following table provides a description of the software images included in this software release.</p>
+</section>
+<hr class="docutils" />
+<section id="labels-and-taints">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/preparing-to-install/node-label.html?highlight=configure%20node%20label%20tmm">Labels and taints</a><a class="headerlink" href="#labels-and-taints" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>During the installation of BIG-IP Next for Kubernetes, the data plane components will be installed on cluster nodes that carry the ‘f5-tmm’ label. To ensure the successful installation of data plane components on one or more NVIDIA BlueField-3 DPU cluster nodes, we need to identify the desired nodes and ensure that they have the ‘f5-tmm’ label applied.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="cert-manager">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/preparing-to-install/cert-manager.html?highlight=cert%20manager">Cert Manager</a><a class="headerlink" href="#cert-manager" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>Cert Manager generates certificates and keys to enable Zero-trust encrypted communication between pod workloads in Kubernetes. For this setup, we recommend an open-source version of Cert Manager optimized for the ARM architecture.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="cluster-wide-controller">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/preparing-to-install/cwc-certificate.html?highlight=cluster%20wide%20controller">Cluster Wide Controller</a><a class="headerlink" href="#cluster-wide-controller" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>The BIG-IP Next for Kubernetes Cluster Wide Controller (CWC) enables BIG-IP Next for Kubernetes software licensing and billing capabilities. Once the BIG-IP Next for Kubernetes software is installed and licensed, the CWC collects and reports software usage telemetry statistics based on the number of BIG-IP Next for Kubernetes CRs used by the licensed BIG-IP Next for Kubernetes Controller instances in the cluster. BIG-IP Next for Kubernetes uses F5’s flexible consumption software licensing model, billing only for the BIG-IP Next for Kubernetes features used. Users can now install all F5 Use Case Custom Resource Definitions (CRDs) by following the instructions in the Install F5 Use Case Custom Resource Definitions section.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="storage-class">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/preparing-to-install/bnk-storage-class.html?highlight=storage%20class">Storage Class</a><a class="headerlink" href="#storage-class" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>F5 recommends creating a <a class="reference external" href="https://kubernetes.io/docs/concepts/storage/storage-classes/">Kubernetes Storage Class</a> using Network File System (NFS) with ReadWriteMany (RWX) access mode. This recommendation exists because TMMs and Observer pods, which collect and aggregate metrics across all TMM pods, always run on separate nodes. Due to this distributed architecture, using local storage is not practical.</p>
+<p>The <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-f5-lifecycle-operator.html">F5 Lifecycle Operator (FLO)</a> automatically defines the Persistent Volume Claim (PVC) with RWX access and its associated naming, after which Kubernetes dynamically creates the Persistent Volume (PV) using the available storage classes. These persistent volumes ensure important data such as core dumps, stats, and other essential files are consistently available—even across pod reboots or node restarts.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="big-ip-next-for-kubernetes-license">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/bnk-activate-license.html?highlight=license">BIG-IP Next for Kubernetes License</a><a class="headerlink" href="#big-ip-next-for-kubernetes-license" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>The BIG-IP Next for Kubernetes software requires a valid license to process the application traffic using <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-custom-resources.html">BIG-IP Next for Kubernetes CRs</a>. Once the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-cluster-license.html#spk-cwc-deploy.md">BIG-IP Next for Kubernetes CWC</a> obtains a valid license, it begins collecting and reporting monthly usage summary of the BIG-IP Next for Kubernetes CRDs and telemetry statistics for the cluster. BIG-IP Next for Kubernetes uses F5’s flexible consumption software licensing model, billing only for the BIG-IP Next for Kubernetes features used.</p>
+<p>Note: BIG-IP Next for Kubernetes Licensing applies to the cluster level, and is performed after installing BIG-IP Next for Kubernetes.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="f5-lifecycle-operator-flo">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/installing/bnk-f5-lifecycle-operator.html?highlight=flo">F5 Lifecycle Operator (FLO)</a><a class="headerlink" href="#f5-lifecycle-operator-flo" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>F5 Lifecycle Operator (FLO) is a life cycle management operator that manages BNK pods and deployments as Kubernetes resources. By leveraging the <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html">BnkGatewayClass custom resource (CR)</a>, FLO seamlessly deploys these resources to the desired state, including component versions and configurations such as TMM, TODA, BGP, and the OpenTelemetry collector.</p>
+<p>FLO streamlines the installation, upgrading, and uninstallation processes for BNK, requiring minimal user input. Upon application of the BnkGatewayClass CR, FLO effectively deploys all necessary BNK pods by instantiating a CR for each component, such as CWC, F5 Ingress, DSSM, and TMM. Furthermore, FLO continuously monitors the BnkGatewayClass CR, automatically redeploying any modified configurations to ensure optimal performance.</p>
+<p>Before applying the BnkGatewayClass CR, ensure that you deploy the Gateway API CRDs and BNK CRDs. This guarantees the readiness of BNK to monitor any customer-deployed use case CRs post-installation. It should be noted that CRDs are cluster-scoped resources and can be deployed either before or after the installation of FLO.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="custom-resource-definitions">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/installing/spk-custom-resources.html?highlight=custom%20resource%20definitions">Custom Resource Definitions</a><a class="headerlink" href="#custom-resource-definitions" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>The F5 BIG-IP Next for Kubernetes Custom Resource Definitions (CRDs) extend the Kubernetes API, enabling the Traffic Management Microkernel (TMM) to be set up using Custom Resources (CRs). F5 BNK CRDs are cluster-scoped and available to all namespaces. <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-install-f5crds.html">List of F5 BNK use-case CRD helm charts and supported versions</a></p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="gateway-api-crd">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/installing/bnk-gateway-api.html?highlight=gateway%20api">Gateway API CRD</a><a class="headerlink" href="#gateway-api-crd" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>The BNK supports the <a class="reference external" href="https://gateway-api.sigs.k8s.io/">Kubernetes GateWay API</a> open source standards and utilize its route resources such as HTTPRoute and GRPCRoute to configure BNK to route Ingress traffic. GatewayClass users must set up BNK controller (f5-cne-controller) in GatewayClass. This will make BNK controller recognize the GatewayClass and set up the TMM accordingly, see <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-install-gatewayapi-crds.html#">Gateway</a>.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="id1">
+<h3><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/latest/installing-bnk-dpu-using-f5-lifecycle-operator/">BIG-IP Next for Kubernetes</a><a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>The BIG-IP Next for Kubernetes is deployed through the application of the BnkGatewayClass CR, which allows users to specify the desired state of the BIG-IP Next for Kubernetes cluster. The F5 Lifecycle Operator (FLO) utilizes this BnkGatewayClass CR as an input file to instantiate the BIG-IP Next for Kubernetes component CRs, which deploy the necessary BIG-IP Next for Kubernetes pods with predefined configurations. At the same time, the IPAM Operator utilizes the IPAM Controller CR, created by FLO, as an input file to deploy the IPAM Controller. For information on the bnkgatewayclass spec parameters featured in this example, or for a comprehensive list of available parameters that a user can use to define the desired state of BIG-IP Next for Kubernetes, see <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html">bnkgatewayclass CRD parameters</a>.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="how-does-this-do-what-it-does">
+<h3>How does this do what it does?<a class="headerlink" href="#how-does-this-do-what-it-does" title="Link to this heading"></a></h3>
+<p>A simplified version of how BNK works is that when you instantiate the BnkGatewayClass custom resource (CR), among other objects, it will spin up F5-TMM pods that are part of a daemon set, and an F5-CNE-Controller pod. In the example of an Ingress setup, the f5-cne-controller (pod) will recognize the GatewayClass.  Creating a new Gateway object will prompt the f5-cne-controller to update the TMM configuration to process the traffic the configured gateway accepts, routing it to the application pod. In other words, you create a gateway in a namespace. The f5-cne-controller will register the change and configure TMM to handle the connection.</p>
+<p>We will cover both ingress and egress in the labs.</p>
+<hr class="docutils" />
+<p> 
+ </p>
+<section id="navigation">
+<h4>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"></a></h4>
+<p>Next: 1. <a class="reference internal" href="01-intro.html"><span class="std std-doc">Introduction</span></a><br />
+Lab Guide <a class="reference internal" href="#"><span class="std std-doc">Table of Contents</span></a></p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="BIG-IP Next for Kubernetes (BNK) Lab Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="01-intro.html" class="btn btn-neutral float-right" title="1. Lab Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, F5 Korea.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

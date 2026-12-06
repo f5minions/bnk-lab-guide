@@ -1,0 +1,724 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11.2 QKview &mdash; BNK Lab Guide  문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/f5-logo-red.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8e72191d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=afa94a99"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="12. Additional Tools" href="12-tools.html" />
+    <link rel="prev" title="11.1 Logs and Configuration" href="11-1-logs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BNK Lab Guide
+              <img src="_static/f5-logo-white.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">개요</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="00-overview.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#configuration-guide">Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes">BIG-IP Next for Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-software-images">BIG-IP Next for Kubernetes Software Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#labels-and-taints">Labels and taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cert-manager">Cert Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cluster-wide-controller">Cluster Wide Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#storage-class">Storage Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-license">BIG-IP Next for Kubernetes License</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#f5-lifecycle-operator-flo">F5 Lifecycle Operator (FLO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#custom-resource-definitions">Custom Resource Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#gateway-api-crd">Gateway API CRD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#id1">BIG-IP Next for Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#how-does-this-do-what-it-does">How does this do what it does?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">실습 가이드</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html">1. Lab Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#overview">1.1 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#prerequisites-for-labs">1.2 Prerequisites for labs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#start-the-udf">1.2.1 Start the UDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#udf-environment">1.2.2 UDF Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#capture-the-flag">1.2.3 Capture the Flag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#lab-environment-configuration">1.3 Lab Environment Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#log-into-udf-host-jumphost">1.3.1 Log into UDF Host Jumphost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-scripted-option">1.3.2 Configure the Environment - scripted option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-detailed-option">1.3.3 Configure the Environment - detailed option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html">2.Kubernetes Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#configure-kubernetes">2.1 Configure Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-kubernetes-infrastructure">2.1.1 Verify Kubernetes infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-multus-configuration">2.1.2 Verify Multus configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#node-labels-and-taints">Node Labels and Taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#nfs">NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#certificate-manager">Certificate Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html">3. Configure DPU Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#dpu-deployment">3.1 DPU Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#configure-dpu-connectivity">3.1.1 Configure DPU connectivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#create-network-attachments">3.1.2 Create network-attachments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html">4. Deploy BNK [v2.2.0]</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#deployment">4.1 Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-flo">4.1.1 Deploy FLO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-bnk">4.1.2 Deploy BNK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-cneinstance">Instantiate the CNEinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-gateway-api-gatewayclass-cr">Instantiate the Gateway API GatewayClass CR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#licencing">4.2 Licencing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#production-and-development-licences">4.2.1 Production and Development Licences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#create-vlan">4.3 Create vlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#purpose-of-the-spkvlan-yaml">Purpose of the <strong>SPKVLAN</strong> YAML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html">5. Configure L4 Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#ingress-overview">5.1 Ingress overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#deploy-app-in-red-namespace">5.2 Deploy app in red namespace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-namespace-red-to-be-used-by-the-application">5.2.1 Create namespace “red” to be used by the application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#instantiate-the-red-application">5.2.2 Instantiate the red application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-gateway-to-listen-for-172-16-201-100-80">5.2.3 Create Gateway to listen for 172.16.201.100:80</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#detailed-breakdown">Detailed Breakdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#test-with-traffic-from-client">5.2.4 Test with traffic from client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#tcpdump-tmm-pod-debug-container">Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#use-bdt-cli-route-to-view-route-changes-related-to-application-pods">Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watch-f5-cne-controller-logs-during-application-scale">Watch f5-cne-controller logs during application scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watching-stats-using-large-amount-of-requests">Watching stats using large amount of requests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html">6. Configure HTTP Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#http-ingress">6.1 HTTP Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#id1">6.1.1 Configure HTTP Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-http-ingress">6.1.2 Test HTTP Ingress</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#https-ingress">6.2 HTTPS Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#configure-https-ingress">6.2.1 Configure HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-https-ingress">6.2.2 Test HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#irules">6.3 iRules</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html#id2"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html">7. Configure Egress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#egress-overview">7.1 Egress Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#main-egress-lab-configuration-objects">Main egress lab configuration Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#configuration">7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#create-snatpool">7.2.1 Create snatpool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#deploy-egress">7.2.2 Deploy Egress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#examine-routing-for-application-in-the-red-namespace">7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#testing-egress">7.2.4 Testing egress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08-routing.html">8. Dynamic Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#configure-ebgp">8.1 Configure eBGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#inspecting-bnk-configuration">8.2 Inspecting BNK configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#testing">8.3 Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="08-routing.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html">9. Configure Firewall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#deploy-firewall">9.1 Deploy Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#udf-capacity-work-around">9.1.1 UDF Capacity Work-around</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#test-firewall-policy">9.2 Test Firewall Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic">9.3 East-West (Inter-Namespace) Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic-with-network-policies">9.4 East-West (Inter-Namespace) Traffic with Network policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#removing-firewall">9.5 Removing Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html">10. Analytics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#deploy-prometheus-and-grafana">10.1 Deploy Prometheus and Grafana</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#explore-big-ip-next-telemetry-through-prometheus-and-grafana">10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-troubleshooting.html">Trouble-shooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-troubleshooting.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-1-logs.html">11.1 Logs and Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-1-logs.html#logs">11.1.1 Logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#systemd-logs">Systemd logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#kubernetes-events">11.1.2 Kubernetes Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#configuration-files">11.1.3 Configuration files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11.2 QKview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#request-a-qkview">11.2.1 Request a QKView</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getting-bnk-logs">11.1.3 Getting BNK Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12-tools.html">12. Additional Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-cne-tools">12.1 Install CNE-Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-cne-tools">12.1.1 Explore CNE-Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-bnk-board">12.2 Install BNK Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#add-udf-access-method">12.2.1 Add UDF Access Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-bnk-board">12.2.2 Explore BNK Board</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ANNEX</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-00-index.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-00-index.html#annex">ANNEX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ANNEX-00-index.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html">ANNEX: Deploying Workloads on TMM nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#pre-requistes">Pre-requistes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#configuration">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-ingress">Test Ingress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-egress">Test Egress</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html">ANNEX: iRules in 2.0.0-GA-EHF-1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BNK Lab Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">11.2 QKview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/11-2-qkview.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="qkview">
+<span id="112-qkview"></span><h1>11.2 QKview<a class="headerlink" href="#qkview" title="Link to this heading"></a></h1>
+<p>We will cover how to enable QKView functionality, generate a QKview request, collect the output and
+delete the QKView tarball from the kubernetes storage when done.</p>
+<p><strong>qkview</strong> is a diagnostic API developed by F5 Networks. It is primarily used in conjunction with
+BIG-IP systems but it has been ported over to the Kubernetes based solutions that F5 is creating.
+The implementation is different and the feature set is not always lined up with the traditional
+implementation but it is still used to collect a snapshot of the target in question.</p>
+<p>The QKView API is on the <strong>f5-spk-cwc</strong> pod so we will be making API calls to this service when
+we are working with QKView.</p>
+<p><img alt="QKView API" src="_images/qkview.png" /></p>
+<ul class="simple">
+<li><p>The API is exposed via a <strong>NodePort</strong></p></li>
+<li><p>The endpoint <strong>f5-spk-cwc.f5-utils</strong> is used.</p>
+<ul>
+<li><p>An entry is added to <code class="docutils literal notranslate"><span class="pre">/etc/hosts</span></code> so that endpoint resolves to one of the k8s nodes.</p></li>
+</ul>
+</li>
+</ul>
+<section id="request-a-qkview">
+<span id="1121-request-a-qkview"></span><h2>11.2.1 Request a QKView<a class="headerlink" href="#request-a-qkview" title="Link to this heading"></a></h2>
+<p>We can collect QKView by using the API. We will be using <code class="docutils literal notranslate"><span class="pre">curl</span></code> in the example here.</p>
+<p>We will be referencing the <a class="reference external" href="https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html">QKView</a>
+API for the steps below.</p>
+<p>We are also able to collect logs from BNK container or pods. In order to do this, you must be sure
+to enable telemetry located in BNKGatewayClass. A snippet of the config is shown below.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.f5.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BNKGatewayClass</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">telemetry</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">loggingSubsystem</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">metricSubsystem</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>This wil result in two things:</p>
+<ol class="arabic simple">
+<li><p>A <strong>fluentbit</strong> container running in each BNK pod</p></li>
+<li><p>A <strong>toda-fluentd</strong> pod running in the <strong>f5-utils</strong> namespace.</p></li>
+</ol>
+<p>Now, let’s go ahead and bring up this BNK environment from the <strong>Jumphost</strong>. The remaining
+portions of this lab is completed on the the <strong>Jumphost</strong>.</p>
+<p>Wait until BNK Pods are up and <em>Running</em>. And we can start the QKView process.</p>
+<ol class="arabic">
+<li><p>We will be using certificates generated during the CWC steps where you ran the <code class="docutils literal notranslate"><span class="pre">gen_cert.sh</span></code> script.
+This was already completed in your UDF environment so we do not need to redo this.
+In this lab, we’ve moved the certificates of interest to <code class="docutils literal notranslate"><span class="pre">/home/ubuntu/udf-cne/bnk-2.0.0-ga/</span></code>. If you need
+to get them for your own system, navigate to the directory where you ran that script.
+The certificates required are:</p>
+<ul class="simple">
+<li><p>Client Certificate: api-server-secrets/ssl/client/certs/client_certificate.pem</p></li>
+<li><p>Client Key: api-server-secrets/ssl/client/secrets/client_key.pem</p></li>
+<li><p>CA Certificate: api-server-secrets/ssl/ca/certs/ca_certificate.pem</p></li>
+</ul>
+</li>
+<li><p>Get your <strong>Admin Token</strong> by running the following command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cwc-auth-token<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.data.token}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ADMIN_TOKEN</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>cwc-auth-token<span class="w"> </span>-n<span class="w"> </span>f5-utils<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.data.token}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Now lets do a sanity check by running the following API call to CWC, On <strong>Jumphost</strong>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://f5-spk-cwc.f5-utils:30881/status<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</pre></div>
+</div>
+<p><strong>NOTE:</strong> If you encounter an error, wait about a minute and try again. The API might not be
+ready yet.</p>
+ <details markdown=1><summary>Example output</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$<span class="w"> </span>curl<span class="w"> </span>--cert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w">  </span>https://f5-spk-cwc.f5-utils:30881/status<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+<span class="o">{</span>
+<span class="w">  </span><span class="s2">"Status"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"ClusterDetails"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"Name"</span>:<span class="w"> </span><span class="s2">"My Cluster"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"LicenseDetails"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"DigitalAssetID"</span>:<span class="w"> </span><span class="s2">"9967008a-e8c2-4517-a447-bfad36e6c5b8"</span>,
+<span class="w">      </span><span class="s2">"EntitlementType"</span>:<span class="w"> </span><span class="s2">"paid"</span>,
+<span class="w">      </span><span class="s2">"LicenseExpiryDate"</span>:<span class="w"> </span><span class="s2">"2025-05-12T00:00:00Z"</span>,
+<span class="w">      </span><span class="s2">"LicenseExpiryInDays"</span>:<span class="w"> </span><span class="s2">"21"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"LicenseStatus"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"State"</span>:<span class="w"> </span><span class="s2">"Verification Complete"</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="w">  </span><span class="o">}</span>,
+<span class="w">  </span><span class="s2">"TelemetryStatus"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"NextReport"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"StartDate"</span>:<span class="w"> </span><span class="s2">"2025-04-17 16:16:29 +0000 UTC"</span>,
+<span class="w">      </span><span class="s2">"EndDate"</span>:<span class="w"> </span><span class="s2">"2025-04-30 16:16:29 +0000 UTC"</span>,
+<span class="w">      </span><span class="s2">"State"</span>:<span class="w"> </span><span class="s2">"Telemetry In Progress"</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="w">  </span><span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</details>
+<ol class="arabic">
+<li><p>Now lets go ahead and create a QKView via the API.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://f5-spk-cwc.f5-utils:30881/v1/qkview
+</pre></div>
+</div>
+<p>Your output should look like the following:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$<span class="w"> </span>curl<span class="w"> </span>--cert<span class="w">  </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://f5-spk-cwc.f5-utils:30881/v1/qkview
+<span class="o">{</span><span class="s2">"id"</span>:<span class="s2">"b011c5e2-c911-4d90-b487-63cb98e69b38"</span>,<span class="w"> </span><span class="s2">"filename"</span>:<span class="s2">"b011c5e2-c911-4d90-b487-63cb98e69b38"</span><span class="o">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Manually save the <em>id</em> to a variable for later use.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">qkview_id</span><span class="o">=</span>&lt;ID_VALUE&gt;
+</pre></div>
+</div>
+</li>
+<li><p>You can get status details by using the <strong>id</strong> from the response. If there are any failures when
+collecting the <strong>qkview</strong>, you will see those messages in the response.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://f5-spk-cwc.f5-utils:30881/v1/qkview/<span class="si">${</span><span class="nv">qkview_id</span><span class="si">}</span>/status<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</pre></div>
+</div>
+ <details markdown=1><summary>Example output</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">  </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>,
+<span class="w">  </span><span class="s2">"nested"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"/var/qkview/b011c5e2-c911-4d90-b487-63cb98e69b38/cluster-info.tar.gz"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"b011c5e2-c911-4d90-b487-63cb98e69b38"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"hostname"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"kube-info"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>,
+<span class="w">      </span><span class="s2">"nested"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"kube: /v1, Resource=events"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"kube: /v1, Resource=nodes"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"kube: /v1, Resource=pods"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"kube: apiextensions.k8s.io/v1, Resource=customresourcedefinitions"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"kube: k8s.f5.com/v1, Resource=bnkgatewayclasses"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"kube: metrics.k8s.io/v1beta1, Resource=pods"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">      </span><span class="o">}</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"pods"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>,
+<span class="w">      </span><span class="s2">"nested"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"f5-cne-controller-6cb9d99dd6-5f6kp-f5-cne-controller-bnkgatewayclass-sample-default.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-cne-controller-6cb9d99dd6-5f6kp-f5-lic-helper.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-cne-controller-6cb9d99dd6-5f6kp-f5-tmm-pod-manager.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-observer-0-f5-observer.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-observer-operator-58749f8d4f-ndvv8-f5-observer-operator.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-observer-receiver-0-f5-observer-receiver.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-tmm-2g7s5-debug.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-tmm-2g7s5-f5-tmm.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"f5-tmm-2g7s5-f5-toda-tmstats.default"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">      </span><span class="o">}</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"tarball: /var/qkview/b011c5e2-c911-4d90-b487-63cb98e69b38/b011c5e2-c911-4d90-b487-63cb98e69b38.tar.gz"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"validations"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>,
+<span class="w">      </span><span class="s2">"nested"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"logql/validator: {app=\"qkview\"} | logfmt | vlan=\"vla ..."</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"logql/validator: {app=\"qkview\"} |~ \"info\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/filename: \"b011c5e2-c911-4d90-b487-63cb98e69b38\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/namespace"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/pattern: \"*\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/pattern: \"f5-cne-*\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/pattern: \"f5-tmm*\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/pattern: \"f5-tmm*/*\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"validation/uniquefile: \"b011c5e2-c911-4d90-b487-63cb98e69b38\""</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">          </span><span class="s2">"status"</span>:<span class="w"> </span><span class="s2">"Completed"</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">      </span><span class="o">}</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="w">  </span><span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</details>
+<ol class="arabic">
+<li><p>We can now download this qkview.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/certs/client_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--key<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/client/secrets/client_key.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cacert<span class="w"> </span>/home/ubuntu/udf-cne/bnk-2.0.0-ga/api-server-secrets/ssl/ca/certs/ca_certificate.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$ADMIN_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://f5-spk-cwc.f5-utils:30881/v1/qkview/<span class="si">${</span><span class="nv">qkview_id</span><span class="si">}</span>/download<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>qkview.tgz
+</pre></div>
+</div>
+</li>
+<li><p>Once it is downloaded, you can go ahead and untar the file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xvf<span class="w"> </span>qkview.tgz
+</pre></div>
+</div>
+<p>From here, you will see yaml information of all the pod.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>qkview/filesystem/kube/v1/Event/&lt;K8S_NAMESPACE&gt;/<span class="w"> </span><span class="c1"># Contains yaml configuration at all k8s Events</span>
+ls<span class="w"> </span>qkview/filesystem/kube/v1/Pod/&lt;K8S_NAMESPACE&gt;<span class="w">    </span><span class="c1"># Contains yaml configuration</span>
+ls<span class="w"> </span>qkview/subpackages/<span class="w">                              </span><span class="c1"># Contains yaml configurations component's package as a tarball</span>
+ls<span class="w"> </span>qkview/manifest.json<span class="w">                             </span><span class="c1"># The BNK manifest used for deployment</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<section id="getting-bnk-logs">
+<span id="1113-getting-bnk-logs"></span><h3>11.1.3 Getting BNK Logs<a class="headerlink" href="#getting-bnk-logs" title="Link to this heading"></a></h3>
+<p>Logs from BNK Pods will be located in the toda-fluentd subpackage. We will now untar this subpackage
+to find those logs.</p>
+<ol class="arabic">
+<li><p>Let’s start by navigating to qkview/subpackages</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>qkview/subpackages
+</pre></div>
+</div>
+</li>
+<li><p>You will notice the <strong>f5-toda-fluentd-xxxxxxxxxx-xxxxx-f5-fluentd.f5-utils.tar.gz</strong> package. We
+will untar this file.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-xvf<span class="w"> </span>f5-toda-fluentd-799ff854c4-bggrn-f5-fluentd.f5-utils.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p>The location where you will see logs from the BNK pods are located at <code class="docutils literal notranslate"><span class="pre">qkview/filesystem/var/log/f5</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span>qkview/filesystem/var/log/f5/
+</pre></div>
+</div>
+ <details markdown=1>
+ <summary>Example output</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf/uc-files/uc3-qkview/lab/qkview/subpackages$<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>qkview/filesystem/var/log/f5/
+total<span class="w"> </span><span class="m">76</span>
+drwxrwxr-x<span class="w"> </span><span class="m">19</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>.
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>..
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-cne-controller
+drwxrwxr-x<span class="w">  </span><span class="m">4</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-coremond
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-crdconversion
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-db-0
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-db-1
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-db-2
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-sentinel-0
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-sentinel-1
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-dssm-sentinel-2
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-ipam-ctlr-798f96448-4ccj4
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-observer-0
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-observer-operator
+drwxrwxr-x<span class="w">  </span><span class="m">2</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-observer-receiver-0
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-rabbit
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-spk-cwc
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>f5-tmm
+drwxrwxr-x<span class="w">  </span><span class="m">3</span><span class="w"> </span>ubuntu<span class="w"> </span>ubuntu<span class="w"> </span><span class="m">4096</span><span class="w"> </span>Apr<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">07</span>:28<span class="w"> </span>flo-f5-lifecycle-operator
+</pre></div>
+</div>
+</li>
+</ol>
+</details>
+<ol class="arabic simple">
+<li><p>Within each of the folders are log files. You can use your tool of choice, such as <code class="docutils literal notranslate"><span class="pre">less</span></code>, to
+view the logs.</p></li>
+</ol>
+</section>
+</section>
+<section id="resources">
+<h2>Resources<a class="headerlink" href="#resources" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-qkview-ihealth.html">Clouddocs: BNK QKView</a><br />
+<a class="reference external" href="https://clouddocs.f5.com/products/bigip-next/mgmt-api/latest/ApiReferences/bigip_public_api_ref/r_spk_qkview.html">QKView API</a></p>
+<section id="navigation">
+<h3>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"></a></h3>
+<p>Up: 10. <a class="reference internal" href="11-troubleshooting.html"><span class="std std-doc">Troubleshooting</span></a><br />
+Lab Guide <a class="reference internal" href="00-overview.html"><span class="std std-doc">Table of Contents</span></a></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="11-1-logs.html" class="btn btn-neutral float-left" title="11.1 Logs and Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="12-tools.html" class="btn btn-neutral float-right" title="12. Additional Tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, F5 Korea.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

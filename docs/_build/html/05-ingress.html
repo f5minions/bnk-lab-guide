@@ -1,0 +1,977 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Configure L4 Ingress &mdash; BNK Lab Guide  문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/f5-logo-red.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8e72191d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=afa94a99"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="6. Configure HTTP Ingress" href="06-http-ingress.html" />
+    <link rel="prev" title="4. Deploy BNK [v2.2.0]" href="04-bnk.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BNK Lab Guide
+              <img src="_static/f5-logo-white.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">개요</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="00-overview.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#configuration-guide">Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes">BIG-IP Next for Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-software-images">BIG-IP Next for Kubernetes Software Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#labels-and-taints">Labels and taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cert-manager">Cert Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cluster-wide-controller">Cluster Wide Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#storage-class">Storage Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-license">BIG-IP Next for Kubernetes License</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#f5-lifecycle-operator-flo">F5 Lifecycle Operator (FLO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#custom-resource-definitions">Custom Resource Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#gateway-api-crd">Gateway API CRD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#id1">BIG-IP Next for Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#how-does-this-do-what-it-does">How does this do what it does?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">실습 가이드</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html">1. Lab Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#overview">1.1 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#prerequisites-for-labs">1.2 Prerequisites for labs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#start-the-udf">1.2.1 Start the UDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#udf-environment">1.2.2 UDF Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#capture-the-flag">1.2.3 Capture the Flag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#lab-environment-configuration">1.3 Lab Environment Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#log-into-udf-host-jumphost">1.3.1 Log into UDF Host Jumphost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-scripted-option">1.3.2 Configure the Environment - scripted option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-detailed-option">1.3.3 Configure the Environment - detailed option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html">2.Kubernetes Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#configure-kubernetes">2.1 Configure Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-kubernetes-infrastructure">2.1.1 Verify Kubernetes infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-multus-configuration">2.1.2 Verify Multus configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#node-labels-and-taints">Node Labels and Taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#nfs">NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#certificate-manager">Certificate Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html">3. Configure DPU Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#dpu-deployment">3.1 DPU Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#configure-dpu-connectivity">3.1.1 Configure DPU connectivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#create-network-attachments">3.1.2 Create network-attachments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html">4. Deploy BNK [v2.2.0]</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#deployment">4.1 Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-flo">4.1.1 Deploy FLO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-bnk">4.1.2 Deploy BNK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-cneinstance">Instantiate the CNEinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-gateway-api-gatewayclass-cr">Instantiate the Gateway API GatewayClass CR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#licencing">4.2 Licencing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#production-and-development-licences">4.2.1 Production and Development Licences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#create-vlan">4.3 Create vlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#purpose-of-the-spkvlan-yaml">Purpose of the <strong>SPKVLAN</strong> YAML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Configure L4 Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ingress-overview">5.1 Ingress overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deploy-app-in-red-namespace">5.2 Deploy app in red namespace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-namespace-red-to-be-used-by-the-application">5.2.1 Create namespace “red” to be used by the application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#instantiate-the-red-application">5.2.2 Instantiate the red application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-gateway-to-listen-for-172-16-201-100-80">5.2.3 Create Gateway to listen for 172.16.201.100:80</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#detailed-breakdown">Detailed Breakdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-with-traffic-from-client">5.2.4 Test with traffic from client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tcpdump-tmm-pod-debug-container">Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-bdt-cli-route-to-view-route-changes-related-to-application-pods">Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#watch-f5-cne-controller-logs-during-application-scale">Watch f5-cne-controller logs during application scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#watching-stats-using-large-amount-of-requests">Watching stats using large amount of requests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html">6. Configure HTTP Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#http-ingress">6.1 HTTP Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#id1">6.1.1 Configure HTTP Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-http-ingress">6.1.2 Test HTTP Ingress</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#https-ingress">6.2 HTTPS Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#configure-https-ingress">6.2.1 Configure HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-https-ingress">6.2.2 Test HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#irules">6.3 iRules</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html#id2"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html">7. Configure Egress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#egress-overview">7.1 Egress Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#main-egress-lab-configuration-objects">Main egress lab configuration Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#configuration">7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#create-snatpool">7.2.1 Create snatpool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#deploy-egress">7.2.2 Deploy Egress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#examine-routing-for-application-in-the-red-namespace">7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#testing-egress">7.2.4 Testing egress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="07-egress.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="07-egress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-egress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08-routing.html">8. Dynamic Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#configure-ebgp">8.1 Configure eBGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#inspecting-bnk-configuration">8.2 Inspecting BNK configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#testing">8.3 Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="08-routing.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html">9. Configure Firewall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#deploy-firewall">9.1 Deploy Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#udf-capacity-work-around">9.1.1 UDF Capacity Work-around</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#test-firewall-policy">9.2 Test Firewall Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic">9.3 East-West (Inter-Namespace) Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic-with-network-policies">9.4 East-West (Inter-Namespace) Traffic with Network policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#removing-firewall">9.5 Removing Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html">10. Analytics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#deploy-prometheus-and-grafana">10.1 Deploy Prometheus and Grafana</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#explore-big-ip-next-telemetry-through-prometheus-and-grafana">10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-troubleshooting.html">Trouble-shooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-troubleshooting.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-1-logs.html">11.1 Logs and Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-1-logs.html#logs">11.1.1 Logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#systemd-logs">Systemd logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#kubernetes-events">11.1.2 Kubernetes Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#configuration-files">11.1.3 Configuration files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-2-qkview.html">11.2 QKview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#request-a-qkview">11.2.1 Request a QKView</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#getting-bnk-logs">11.1.3 Getting BNK Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12-tools.html">12. Additional Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-cne-tools">12.1 Install CNE-Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-cne-tools">12.1.1 Explore CNE-Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-bnk-board">12.2 Install BNK Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#add-udf-access-method">12.2.1 Add UDF Access Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-bnk-board">12.2.2 Explore BNK Board</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ANNEX</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-00-index.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-00-index.html#annex">ANNEX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ANNEX-00-index.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html">ANNEX: Deploying Workloads on TMM nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#pre-requistes">Pre-requistes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#configuration">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-ingress">Test Ingress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-egress">Test Egress</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html">ANNEX: iRules in 2.0.0-GA-EHF-1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BNK Lab Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">5. Configure L4 Ingress</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/05-ingress.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configure-l4-ingress">
+<span id="5-configure-l4-ingress"></span><h1>5. Configure L4 Ingress<a class="headerlink" href="#configure-l4-ingress" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="00-overview.html"><span class="std std-doc">Home page</span></a></p>
+<details markdown="1">
+<summary>Table of Contents</summary>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="01-intro.html"><span class="std std-doc">Lab Introduction</span></a><br></p></li>
+<li><p><a class="reference internal" href="02-kubernetes.html"><span class="std std-doc">Kubernetes configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="03-dpu.html"><span class="std std-doc">DPU configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="04-bnk.html"><span class="std std-doc">BNK deployment</span></a><br></p></li>
+<li><p><a class="reference internal" href="#"><span class="std std-doc">L4 Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="06-http-ingress.html"><span class="std std-doc">HTTP Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="07-egress.html"><span class="std std-doc">Egress</span></a><br></p></li>
+<li><p><a class="reference internal" href="08-routing.html"><span class="std std-doc">BGP Routing</span></a><br></p></li>
+<li><p><a class="reference internal" href="09-firewall.html"><span class="std std-doc">Firewall</span></a><br></p></li>
+<li><p><a class="reference internal" href="10-analytics.html"><span class="std std-doc">Analytics</span></a><br></p></li>
+<li><p><a class="reference internal" href="11-troubleshooting.html"><span class="std std-doc">Trouble-shooting</span></a><br></p></li>
+<li><p><a class="reference internal" href="12-tools.html"><span class="std std-doc">Additional Tools</span></a><br></p></li>
+</ol>
+</details>
+<p><a class="reference external" href="https://ctf.secure-demo.net"><img alt="CTF challenge" src="_images/ctf.png" /></a><br>
+<strong>Challenges in this section: Challenge 4, 5</strong></p>
+<section id="ingress-overview">
+<span id="51-ingress-overview"></span><h2>5.1 Ingress overview<a class="headerlink" href="#ingress-overview" title="Link to this heading"></a></h2>
+<p>We will deploy and apply a <strong>Layer 4 Gateway</strong> to the <strong>red</strong> namespace and expose it to external connections outside the K8s cluster.</p>
+<p>We will configure a GatewayClass, Gateway, and L4Route to enable ingress from a client external to the cluster. A tmm listener will be automatically created to listen for connections on the <code class="docutils literal notranslate"><span class="pre">external</span></code> interface based on the Gateway and L4Route configuration.</p>
+</section>
+<section id="deploy-app-in-red-namespace">
+<span id="52-deploy-app-in-red-namespace"></span><h2>5.2 Deploy app in red namespace<a class="headerlink" href="#deploy-app-in-red-namespace" title="Link to this heading"></a></h2>
+<p>We will deploy an Nginx web application in the <strong>red</strong> namespace and a port 80 service to make it available within the cluster.
+This is the app you will access from a client outside the cluster to test.</p>
+<section id="create-namespace-red-to-be-used-by-the-application">
+<span id="521-create-namespace-red-to-be-used-by-the-application"></span><h3>5.2.1 Create namespace “red” to be used by the application<a class="headerlink" href="#create-namespace-red-to-be-used-by-the-application" title="Link to this heading"></a></h3>
+<p>On Jumphost:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>create<span class="w"> </span>ns<span class="w"> </span>red
+</pre></div>
+</div>
+</section>
+<section id="instantiate-the-red-application">
+<span id="522-instantiate-the-red-application"></span><h3>5.2.2 Instantiate the red application<a class="headerlink" href="#instantiate-the-red-application" title="Link to this heading"></a></h3>
+<p>Use the red-app.yaml to deploy the application into the red ns.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>test-app.yaml<span class="w"> </span>-n<span class="w"> </span>red
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>red-app-conf.yaml
+</pre></div>
+</div>
+<p>The <strong>red app</strong> Deployment creates pods with an nginx container providing a website.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Client1 –&gt;</p></th>
+<th class="head"><p>Listener –&gt;</p></th>
+<th class="head"><p>tmm –&gt;</p></th>
+<th class="head"><p>Pod IP in red NS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>10.1.30.101</p></td>
+<td><p>172.16.201.100:80</p></td>
+<td><p>10.2.201.201</p></td>
+<td><p>10.233.118.185</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Pod IP will vary, you can find yours by running <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">-n</span> <span class="pre">red</span> <span class="pre">get</span> <span class="pre">pods</span> <span class="pre">-o</span> <span class="pre">wide</span></code>.</p>
+<details markdown=1>
+<summary>Expand: Example Application YAML definition</summary>
+<p><strong>Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deployment</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx-deployment</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nodeSelector</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">kubernetes.io/hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node2</span>
+<span class="w">      </span><span class="nt">containers</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:latest</span>
+<span class="w">        </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">containerPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">        </span><span class="nt">imagePullPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IfNotPresent</span>
+<span class="w">        </span><span class="nt">volumeMounts</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">html-config-volume</span>
+<span class="w">          </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/share/nginx/html/index.html</span>
+<span class="w">          </span><span class="nt">subPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.html</span>
+<span class="w">      </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">html-config-volume</span>
+<span class="w">        </span><span class="nt">configMap</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red-app-config</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx-app-svc</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">    </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+</pre></div>
+</div>
+</details>
+<p> 
+ </p>
+</section>
+<section id="create-gateway-to-listen-for-172-16-201-100-80">
+<span id="523-create-gateway-to-listen-for-1721620110080"></span><h3>5.2.3 Create Gateway to listen for 172.16.201.100:80<a class="headerlink" href="#create-gateway-to-listen-for-172-16-201-100-80" title="Link to this heading"></a></h3>
+<p>Creating a Gateway and L4Route in the red namespace will trigger the creation of a Listener in the tmm configuration.</p>
+<p>See TMM showing no Virtual Servers before the Gateway and L4Route are deployed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>pod<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>f5-tmm<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[*].metadata.name}'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w">   </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"===== </span><span class="nv">$pod</span><span class="s2"> ====="</span><span class="p">;</span><span class="w">   </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$pod</span><span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Deploy the External VLAN and the Gateway:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>red-vlan.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>red-app-gateway.yaml
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Expand: red-app-gateway.yaml</summary>
+<p><strong>Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GatewayClass</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-gateway-class</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">controllerName</span><span class="p">:</span><span class="w"> </span><span class="s">"f5.com/default-f5-cne-controller"</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"F5</span><span class="nv"> </span><span class="s">BIG-IP</span><span class="nv"> </span><span class="s">Kubernetes</span><span class="nv"> </span><span class="s">Gateway"</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Gateway</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-l4route-tcp-gateway</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">addresses</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"IPAddress"</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.100</span>
+<span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-gateway-class</span>
+<span class="w">  </span><span class="nt">listeners</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">    </span><span class="nt">allowedRoutes</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">kinds</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L4Route</span>
+<span class="w">        </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.k8s.f5net.com</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.k8s.f5net.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L4Route</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">l4-tcp-app</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">  </span><span class="nt">parentRefs</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-l4route-tcp-gateway</span>
+<span class="w">    </span><span class="nt">sectionName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">backendRefs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx-app-svc</span>
+<span class="w">      </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</pre></div>
+</div>
+</details>
+<p>In this lab, we manually specify specify the external IP used by the Gateway. It is also possible to use the BNK IPAM functionality to perform this allocation dyanmically.</p>
+<details markdown=1>
+<summary>Expand: Details about the Gateway/L4Route YAML definitions</summary>
+<section id="components-in-gateway-yaml">
+<h4>Components in Gateway YAML<a class="headerlink" href="#components-in-gateway-yaml" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Resource</strong></p></th>
+<th class="head"><p><strong>Property</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>GatewayClass</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f5-gateway-class</span></code>: The name of the GatewayClass resource.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red</span></code>: The namespace (optional; GatewayClass is cluster-wide).</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">controllerName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f5.com/default-f5-cne-controller</span></code>: Specifies the controller for this GatewayClass.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>“F5 BIG-IP Kubernetes Gateway”: Clarifies its role or purpose.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Gateway</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">my-l4route-tcp-gateway</span></code>: Name of the Gateway instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red</span></code>: The namespace for the Gateway.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">addresses</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">172.16.201.100</span></code>: IP address used for the gateway traffic endpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gatewayClassName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f5-gateway-class</span></code>: Links the Gateway to the specified GatewayClass.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">listeners</span></code></p></td>
+<td><p>Listens on <code class="docutils literal notranslate"><span class="pre">TCP</span></code>, port <code class="docutils literal notranslate"><span class="pre">80</span></code>, and allows route types of <code class="docutils literal notranslate"><span class="pre">L4Route</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>L4Route</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">l4-tcp-app</span></code>: Name of the L4Route resource.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red</span></code>: The namespace for the L4Route.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TCP</span></code>: Protocol used for the L4Route.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">parentRefs</span></code></p></td>
+<td><p>Refers to <code class="docutils literal notranslate"><span class="pre">my-l4route-tcp-gateway</span></code> (specifically the <code class="docutils literal notranslate"><span class="pre">nginx</span></code> section).</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rules.backendRefs.name</span></code></p></td>
+<td><p>Links traffic to <code class="docutils literal notranslate"><span class="pre">nginx-app-svc</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rules.backendRefs.port</span></code></p></td>
+<td><p>Specifies the backend service’s port as <code class="docutils literal notranslate"><span class="pre">80</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<details markdown=1>
+<summary>Expand: More red-app-gateway.yaml details</summary>
+<p><strong>Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.</strong></p>
+</section>
+</section>
+<section id="detailed-breakdown">
+<h3>Detailed Breakdown<a class="headerlink" href="#detailed-breakdown" title="Link to this heading"></a></h3>
+<section id="gatewayclass">
+<h4>1. <strong>GatewayClass</strong><a class="headerlink" href="#gatewayclass" title="Link to this heading"></a></h4>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GatewayClass</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-gateway-class</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">controllerName</span><span class="p">:</span><span class="w"> </span><span class="s">"f5.com/default-f5-cne-controller"</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"F5</span><span class="nv"> </span><span class="s">BIG-IP</span><span class="nv"> </span><span class="s">Kubernetes</span><span class="nv"> </span><span class="s">Gateway"</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Purpose</strong>: Defines the <strong>GatewayClass</strong>, which provides a templated abstraction for Gateways, linking them to a specific controller (here, the F5 BIG-IP Gateway Controller).</p></li>
+<li><p><strong>Fields</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: Unique name for the GatewayClass (<code class="docutils literal notranslate"><span class="pre">f5-gateway-class</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code>: Specified as <code class="docutils literal notranslate"><span class="pre">red</span></code> (though technically optional because GatewayClass is cluster-scoped).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">controllerName</span></code>: Declares the F5 controller managing this GatewayClass. Here, it must be <code class="docutils literal notranslate"><span class="pre">f5.com/default-f5-cne-controller</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">description</span></code>: A human-readable note about the GatewayClass.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="gateway">
+<h4>2. <strong>Gateway</strong><a class="headerlink" href="#gateway" title="Link to this heading"></a></h4>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Gateway</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-l4route-tcp-gateway</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">addresses</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"IPAddress"</span>
+<span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.100</span>
+<span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f5-gateway-class</span>
+<span class="w">  </span><span class="nt">listeners</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">    </span><span class="nt">allowedRoutes</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">kinds</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L4Route</span>
+<span class="w">        </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.k8s.f5net.com</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Purpose</strong>: Represents a specific Gateway instance, which handles external traffic and routes it based on the given GatewayClass.</p></li>
+<li><p><strong>Fields</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: <code class="docutils literal notranslate"><span class="pre">my-l4route-tcp-gateway</span></code>: Identifies the Gateway.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code>: <code class="docutils literal notranslate"><span class="pre">red</span></code>: Ensures the resource is in the appropriate namespace.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">addresses</span></code>: Assigns the external IP <code class="docutils literal notranslate"><span class="pre">172.16.201.100</span></code> for client connections.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gatewayClassName</span></code>: Links the Gateway to the <code class="docutils literal notranslate"><span class="pre">f5-gateway-class</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">listeners</span></code>: Listens for <code class="docutils literal notranslate"><span class="pre">TCP</span></code> traffic on port <code class="docutils literal notranslate"><span class="pre">80</span></code> with the name <code class="docutils literal notranslate"><span class="pre">nginx</span></code> and allows routing of <code class="docutils literal notranslate"><span class="pre">L4Route</span></code> objects.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="l4route">
+<h4>3. <strong>L4Route</strong><a class="headerlink" href="#l4route" title="Link to this heading"></a></h4>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.k8s.f5net.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">L4Route</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">l4-tcp-app</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">  </span><span class="nt">parentRefs</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-l4route-tcp-gateway</span>
+<span class="w">    </span><span class="nt">sectionName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">backendRefs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx-app-svc</span>
+<span class="w">      </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Purpose</strong>: Defines <strong>L4 routing rules</strong> for handling TCP traffic and forwarding it to backend services.</p></li>
+<li><p><strong>Fields</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: <code class="docutils literal notranslate"><span class="pre">l4-tcp-app</span></code>: Name of the L4Route resource.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace</span></code>: <code class="docutils literal notranslate"><span class="pre">red</span></code>: Operates within the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">protocol</span></code>: <code class="docutils literal notranslate"><span class="pre">TCP</span></code>: Specifies the protocol as TCP.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">parentRefs</span></code>: References the Gateway <code class="docutils literal notranslate"><span class="pre">my-l4route-tcp-gateway</span></code> under the <code class="docutils literal notranslate"><span class="pre">nginx</span></code> listener.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rules</span></code>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">backendRefs</span></code>: Specifies the backend service (<code class="docutils literal notranslate"><span class="pre">nginx-app-svc</span></code>) in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace and directs traffic to port <code class="docutils literal notranslate"><span class="pre">80</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="summary">
+<h3>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h3>
+<p>This YAML defines a complete configuration for routing external TCP traffic to an internal Kubernetes service (<code class="docutils literal notranslate"><span class="pre">nginx-app-svc</span></code>) using the F5BNK as the gateway. The setup includes a <code class="docutils literal notranslate"><span class="pre">GatewayClass</span></code> for the F5 controller, a specific <code class="docutils literal notranslate"><span class="pre">Gateway</span></code> bound to an external IP and configured for TCP traffic on port 80, and a <code class="docutils literal notranslate"><span class="pre">L4Route</span></code> to match rules for forwarding traffic to the backend service. The resources are all scoped within the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace.</p>
+</details>
+</details>
+<p>Have a look at the Virtual Server created by running a non-interactive shell in the debug utility to run tmctl:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonset/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Expand: Example output showing Listener name</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonset/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name
+name
+-------------------------------------------------
+red-my-l4route-tcp-gateway-172.16.201.100-nginx-vs
+</pre></div>
+</div>
+</details>  
+<p> 
+ </p>
+</section>
+<section id="test-with-traffic-from-client">
+<span id="524-test-with-traffic-from-client"></span><h3>5.2.4 Test with traffic from client<a class="headerlink" href="#test-with-traffic-from-client" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>IP</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Client1</p></td>
+<td><p>10.1.30.101</p></td>
+</tr>
+<tr class="row-odd"><td><p>Listener</p></td>
+<td><p>172.16.201.100:80</p></td>
+</tr>
+<tr class="row-even"><td><p>red-vlan</p></td>
+<td><p>10.2.201.201  (self-IP)</p></td>
+</tr>
+<tr class="row-odd"><td><p>internal-vlan</p></td>
+<td><p>10.1.20.201  (self-IP)</p></td>
+</tr>
+<tr class="row-even"><td><p>App pod</p></td>
+<td><p>10.233.xxx.xxx  - <em>This will be unique in your lab</em></p></td>
+</tr>
+</tbody>
+</table>
+<p>To test this setup we can log into <strong>Client</strong> host in UDF and make some requests to the application.</p>
+<p><strong>Note:</strong> the command below runs the command on the Client direct from the Jumphost to avoid running multiple windows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>client<span class="w"> </span>curl<span class="w"> </span>red.demo.net
+</pre></div>
+</div>
+<p>to get the flag</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>client<span class="w"> </span>curl<span class="w"> </span>red.demo.net/flag
+</pre></div>
+</div>
+<p><strong>Verify that the HTTP response shows that the source IP is 10.1.20.x.</strong> If the <em>source</em> address is 10.233.x.x, this indicates the request is routed
+via the CNI and not directly from TMM to the pod. In this case, verify the <strong>internal vlan</strong> is correctly applied. Refer to section 4.3.1 if needed.</p>
+<p>DNS entries have been configured in /etc/hosts on the client. You can verify the IP addesses if required:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>client<span class="w"> </span>dig<span class="w"> </span>red.demo.net
+</pre></div>
+</div>
+<p>We can use this <strong>tmctl</strong> non-interactive command to exec into the debug utility and run <strong>tmctl</strong> to see tmm Virtual Server stats increment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>pod<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>f5-tmm<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[*].metadata.name}'</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w">   </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"===== </span><span class="nv">$pod</span><span class="s2"> ====="</span><span class="p">;</span><span class="w">   </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$pod</span><span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name,clientside.max_conns,clientside.tot_conns<span class="w"> </span>-w<span class="w"> </span><span class="m">160</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="tcpdump-tmm-pod-debug-container">
+<h3>Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container<a class="headerlink" href="#tcpdump-tmm-pod-debug-container" title="Link to this heading"></a></h3>
+<p>In the tmm debug container:</p>
+<ul class="simple">
+<li><p>a capture on the <code class="docutils literal notranslate"><span class="pre">external</span></code> interface will see client side of request</p></li>
+<li><p>a capture on <code class="docutils literal notranslate"><span class="pre">internal</span></code> interface will see server-side</p></li>
+<li><p>a capture on 0.0 will see both</p></li>
+</ul>
+<section id="generate-traffic-by-making-requests-from-client1">
+<h4>Generate traffic by making requests from <strong>Client1</strong>:<a class="headerlink" href="#generate-traffic-by-making-requests-from-client1" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>client<span class="w"> </span>curl<span class="w"> </span>-Ls<span class="w"> </span>red.demo.net
+</pre></div>
+</div>
+<p>From the <code class="docutils literal notranslate"><span class="pre">debug</span></code> container in the f5-tmm pod, you can watch packets using tcpdump. You can enter
+the debug container from f5-tmm. As we’ve two tmms you’ll have to check which one is showing the packets.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>daemonset/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w">  </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>bash
+</pre></div>
+</div>
+</section>
+<section id="see-captures-on-both-client-and-server-side">
+<h4>See captures on both client and server side<a class="headerlink" href="#see-captures-on-both-client-and-server-side" title="Link to this heading"></a></h4>
+<p>Once you are in the debug container, you can run the <code class="docutils literal notranslate"><span class="pre">tcpdump</span></code> commands.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>-s0<span class="w"> </span>-ni<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+</pre></div>
+</div>
+</section>
+<section id="client-side-capture">
+<h4>Client-side capture<a class="headerlink" href="#client-side-capture" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>-s0<span class="w"> </span>-ni<span class="w"> </span>external<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+</pre></div>
+</div>
+</section>
+<section id="server-side-capture">
+<h4>Server-side capture:<a class="headerlink" href="#server-side-capture" title="Link to this heading"></a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>-s0<span class="w"> </span>-ni<span class="w"> </span>internal<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+</pre></div>
+</div>
+<section id="capture-with-hostname-resolsolution">
+<h5>Capture with hostname resolsolution<a class="headerlink" href="#capture-with-hostname-resolsolution" title="Link to this heading"></a></h5>
+<p>Interested inseeing a capture with hostname resolution enabled in tcpdump? You can see the K8s dns names.
+This is the same server-side as above but without the <code class="docutils literal notranslate"><span class="pre">-n</span></code> option.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>-s0<span class="w"> </span>-i<span class="w">  </span><span class="m">0</span>.0<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="use-bdt-cli-route-to-view-route-changes-related-to-application-pods">
+<span id="use-bdt_cli-route-to-view-route-changes-related-to-application-pods"></span><h3>Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods<a class="headerlink" href="#use-bdt-cli-route-to-view-route-changes-related-to-application-pods" title="Link to this heading"></a></h3>
+<p>First, let get the IP address the the application pod:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>red<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.items[*].status.podIP}"</span>
+</pre></div>
+</div>
+<p>Then, have a look at the current routes by running <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> on TMM:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>bdt_cli<span class="w"> </span>route
+</pre></div>
+</div>
+<p>If the application is scaled there will be an entry for each new IP resulting from the pods.</p>
+<p><em>Scale deployment:</em><br />
+Lets scale the deployment ad see the new entries coresponding to the new pod IP addresses:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">scale</span> <span class="n">deployment</span> <span class="n">nginx</span><span class="o">-</span><span class="n">deployment</span> <span class="o">--</span><span class="n">replicas</span> <span class="mi">12</span>
+</pre></div>
+</div>
+<p>Look at route entries</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>bdt_cli<span class="w"> </span>route
+</pre></div>
+</div>
+<p>Lets scale the deployment back to one pod.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">scale</span> <span class="n">deployment</span> <span class="n">nginx</span><span class="o">-</span><span class="n">deployment</span> <span class="o">--</span><span class="n">replicas</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="watch-f5-cne-controller-logs-during-application-scale">
+<h3>Watch f5-cne-controller logs during application scale<a class="headerlink" href="#watch-f5-cne-controller-logs-during-application-scale" title="Link to this heading"></a></h3>
+<p>In this section, open two sessions to the <strong>Jumphost</strong>. One to follow the <em>f5-cne-controller</em>* logs and the other to run kubectl commands.</p>
+<p>In session one, watch the logs for the <strong>f5-cne-controller</strong> pod:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="n">logs</span> <span class="o">-</span><span class="n">f</span> <span class="n">deployments</span><span class="o">/</span><span class="n">f5</span><span class="o">-</span><span class="n">cne</span><span class="o">-</span><span class="n">controller</span> <span class="o">-</span><span class="n">n</span> <span class="n">f5</span><span class="o">-</span><span class="n">bnk</span>
+
+</pre></div>
+</div>
+<p>In session two, get the current pod IP for the red application so you can look for it later in the logs</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">get</span> <span class="n">pods</span> <span class="o">-</span><span class="n">o</span> <span class="n">wide</span>
+</pre></div>
+</div>
+<p>Now scale the deployment by setting <code class="docutils literal notranslate"><span class="pre">--replicas</span> <span class="pre">0</span></code> to terminate the one pod in the application</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">scale</span> <span class="n">deployment</span> <span class="n">nginx</span><span class="o">-</span><span class="n">deployment</span> <span class="o">--</span><span class="n">replicas</span> <span class="mi">0</span> 
+</pre></div>
+</div>
+<p>Go back to the <strong>Jumphost</strong> session one, and observe what is logged relating to the IP address of the pod that got removed when scaling to zero.</p>
+<details markdown=1>
+<summary>Example removing 10.233.118.154</summary>
+<p>The first message related to the IP of the removed pod is a error message:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-13 18:06:02.108"</span><span class="o">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"error"</span><span class="o">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Error getting vtep IP: Vxlan manager could not get VtepMac for 10.233.118.154's node."</span><span class="o">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="o">|</span><span class="s2">"pod"</span><span class="o">=</span><span class="s2">"f5-cne-controller-7d896cff88-btwp2"</span><span class="o">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"f5-controller"</span><span class="o">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+
+</pre></div>
+</div>
+</details>  
+<p>Scale up and see new logs:
+On <strong>Jumphost</strong> session Two:</p>
+<p>In one session follow the logs and in the other session scale the deployment to one:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">scale</span> <span class="n">deployment</span> <span class="n">nginx</span><span class="o">-</span><span class="n">deployment</span> <span class="o">--</span><span class="n">replicas</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>Get the IP of the new pod:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="o">-</span><span class="n">n</span> <span class="n">red</span> <span class="n">get</span> <span class="n">pods</span> <span class="o">-</span><span class="n">o</span> <span class="n">wide</span>
+</pre></div>
+</div>
+<p>Look a new related log entries:
+On <strong>Jumphost</strong>:</p>
+<p>Set variable and grep the f5-cne logs:</p>
+<p>Manually set variable for IP address:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pod_ip</span><span class="o">=&lt;</span><span class="n">pod_ip</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Find IP in the logs:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="n">logs</span> <span class="n">deployments</span><span class="o">/</span><span class="n">f5</span><span class="o">-</span><span class="n">cne</span><span class="o">-</span><span class="n">controller</span> <span class="o">-</span><span class="n">n</span> <span class="n">f5</span><span class="o">-</span><span class="n">bnk</span> <span class="o">|</span> <span class="n">grep</span> <span class="s2">"$pod_ip"</span>
+
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example adding 10.233.118.156</summary>
+<p>The first message related to the IP of the removed pod is a error message, same as removing the pod:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"ts"</span><span class="o">=</span><span class="s2">"2025-04-13 19:09:16.336"</span><span class="o">|</span><span class="s2">"l"</span><span class="o">=</span><span class="s2">"error"</span><span class="o">|</span><span class="s2">"m"</span><span class="o">=</span><span class="s2">"Error getting vtep IP: Vxlan manager could not get VtepMac for 10.233.118.156's node."</span><span class="o">|</span><span class="s2">"lt"</span><span class="o">=</span><span class="s2">"A"</span><span class="o">|</span><span class="s2">"pod"</span><span class="o">=</span><span class="s2">"f5-cne-controller-7d896cff88-btwp2"</span><span class="o">|</span><span class="s2">"ct"</span><span class="o">=</span><span class="s2">"f5-controller"</span><span class="o">|</span><span class="s2">"v"</span><span class="o">=</span><span class="s2">"1.0"</span>
+</pre></div>
+</div>
+</details>  
+</section>
+<section id="watching-stats-using-large-amount-of-requests">
+<h3>Watching stats using large amount of requests<a class="headerlink" href="#watching-stats-using-large-amount-of-requests" title="Link to this heading"></a></h3>
+<p>We can send a large amount of requests using <a class="reference external" href="https://httpd.apache.org/docs/2.4/programs/ab.html"><code class="docutils literal notranslate"><span class="pre">ab</span></code></a> on <strong>Client</strong>.</p>
+<p>*<strong>Send a larger amount of requests:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>client<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>apache2-utils
+ssh<span class="w"> </span>client<span class="w"> </span>ab<span class="w"> </span>-n<span class="w"> </span><span class="m">99999</span><span class="w"> </span>-c<span class="w"> </span><span class="m">300</span><span class="w"> </span>http://red.demo.net/
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example: tmctl -d blade virtual_server_stat -s name,clientside.tot_conns,serverside.tot_conns -w 100</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w">  </span>daemonset/f5-tmm<span class="w">  </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name,clientside.max_conns,clientside.tot_conns,serverside.tot_conns<span class="w"> </span>-w<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+</details>
+</section>
+</section>
+<hr class="docutils" />
+<section id="appendix">
+<h2>Appendix:<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="reference-to-yaml-files-used">
+<h3>Reference to YAML files used<a class="headerlink" href="#reference-to-yaml-files-used" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-vlan.yaml">red-vlan.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/test-app.yaml">test-app.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-conf.yaml">red-app-conf.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app-gateway.yaml">red-app-gateway.yaml</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="id1">
+<h1><a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="navigation">
+<h2>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"></a></h2>
+<p>Next: 6. <a class="reference internal" href="06-http-ingress.html"><span class="std std-doc">HTTP Ingress</span></a><br />
+Lab Guide <a class="reference internal" href="00-overview.html"><span class="std std-doc">Table of Contents</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="04-bnk.html" class="btn btn-neutral float-left" title="4. Deploy BNK [v2.2.0]" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="06-http-ingress.html" class="btn btn-neutral float-right" title="6. Configure HTTP Ingress" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, F5 Korea.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
