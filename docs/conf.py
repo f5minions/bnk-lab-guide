@@ -34,24 +34,25 @@ html_theme_options = {
 }
 
 # ---- PDF (LaTeX) 출력: 한글 ----
-# Read the Docs 서버에서는 Noto 폰트, 내 Windows PC에서는 맑은 고딕을 사용
-CJK_FONT = "Noto Sans CJK KR" if os.environ.get("READTHEDOCS") else "Malgun Gothic"
-CJK_MONO = "Noto Sans Mono CJK KR" if os.environ.get("READTHEDOCS") else "Malgun Gothic"
+# 한국어는 단어 사이를 띄어 쓰므로 xeCJK 없이 fontspec + 한글 폰트만으로 조판할 수 있습니다.
+# Read the Docs 서버: Noto Sans CJK KR(fonts-noto-cjk) / 내 Windows PC: 맑은 고딕
+ON_RTD = os.environ.get("READTHEDOCS") == "True"
+KO_FONT = "Noto Sans CJK KR" if ON_RTD else "Malgun Gothic"
+KO_MONO = "Noto Sans Mono CJK KR" if ON_RTD else "Malgun Gothic"
 
-latex_engine = "xelatex"          # 한글(유니코드) 처리를 위해 XeLaTeX 사용
+latex_engine = "xelatex"
 latex_use_xindy = False
 latex_elements = {
     "papersize": "a4paper",
     "pointsize": "10pt",
-    "polyglossia": "",            # 언어 패키지를 끄고 xeCJK가 한글을 처리하도록 함
+    "polyglossia": "",
     "babel": "",
     "fontpkg": rf"""
-\usepackage{{xeCJK}}
-\setCJKmainfont{{{CJK_FONT}}}
-\setCJKsansfont{{{CJK_FONT}}}
-\setCJKmonofont{{{CJK_MONO}}}
-\xeCJKsetup{{CJKspace=true}}
+\setmainfont{{{KO_FONT}}}
+\setsansfont{{{KO_FONT}}}
+\setmonofont{{{KO_MONO}}}[Scale=0.9]
 """,
+    "sphinxsetup": "verbatimwrapslines=true, verbatimforcewraps=true",
 }
 
 latex_documents = [
