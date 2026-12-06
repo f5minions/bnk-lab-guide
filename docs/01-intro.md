@@ -4,6 +4,7 @@
 
 <details markdown="1">
 <summary>Table of Contents</summary>
+
 1. [Lab Introduction](01-intro.md)<br>  
 2. [Kubernetes configuration](02-kubernetes.md)<br>  
 3. [DPU configuration](03-dpu.md)<br>  
@@ -16,6 +17,7 @@
 10. [Analytics](10-analytics.md)<br>  
 11. [Trouble-shooting](11-troubleshooting.md)<br>
 12. [Additional Tools](12-tools.md)<br>
+
 </details>
 
 ## 1.1 Overview
@@ -57,6 +59,7 @@ If you encounter an error saying, **"You don't have deployment resources availab
 - Provide a list of user emails.
 - It helps if these users have signed in at least once at [https://udf.f5.com](https://udf.f5.com) using the "F5 Employees / Contractors" button.
 - If users haven't signed in ahead of time and need more resources, they can click on this chat bubble to request them.
+
 </details>
 
 
@@ -106,6 +109,7 @@ https://ctf.secure-demo.net
 In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
 >***Note:*** You have to add your public key to your UDF profile to SSH into UDF
 >For instructions on SSH from localhost to host in UDF see:  [UDF Accessing a component via SSH](https://help.udf.f5.com/en/articles/3347769-accessing-a-component-via-ssh)
+
 </details>
 
 <details markdown=1>
@@ -120,6 +124,7 @@ In your deployment enter **Components**(tab) > **Access**(dropdown) > **SSH**.
    1. On UDF interface:
       - Click the user account icon (top-right corner).
       - Navigate to `Preferences > "+ CREATE SSH KEY"`.
+
 </details>
 
 2. SSH into the **Jumphost** using the UDF interface.
@@ -166,17 +171,20 @@ bash ~/udf-cne/bnk-2.0.0-ga/scripts/deploy/014-deploy-host-conf.sh
 Details of each script is below - view the scripts in ~/my-bnk/scripts/deploy if required.
 
 <details markdown=1><summary>011-deploy-jumphost-conf.sh</summary>
+
 - pulls secrets (f5 repo key, JWT token, TLS certs) from a private GitLab repo, using the JumpHost SSH key for Authentication. These secrets must be created if using these configurations outside of UDF.
 - adds some aliases to the Jumphost. These are not required for the lab but may be useful when using this UDF deployment for additional testing.
 
 </details>
 
 <details markdown=1><summary>012-deploy-client-conf.sh</summary>
+
 - Configures Networking on Client instance
 
 </details>
 
 <details markdown=1><summary>013-deploy-router-conf.sh</summary>
+
 * Configures static routes on the Access Router<br>
 * Traffic for the "red" namespace (i.e. 172.16.201.0/24) will use self-ip 10.2.201.201 as the next-hop. Typically, this is the TMM in "DPU 1" (i.e. Node 4)<br>
 * Traffic for the "blue" namespace (i.e. 172.16.202.0/24) will use self-ip 10.2.202.202 as the next-hop. Typically, this is the TMM in "DPU 5" (i.e. Node 5)<br>
@@ -187,6 +195,7 @@ Details of each script is below - view the scripts in ~/my-bnk/scripts/deploy if
 </details>
 
 <details markdown=1><summary>014-deploy-host-conf.sh</summary>
+
 - Configures NFS (Network File System) on Node 1 to be used for storage by BNK.
 
 </details>

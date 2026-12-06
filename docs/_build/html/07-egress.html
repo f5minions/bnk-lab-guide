@@ -1,0 +1,876 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Configure Egress &mdash; BNK Lab Guide  문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/f5-logo-red.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8e72191d"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=afa94a99"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="8. Dynamic Routing" href="08-routing.html" />
+    <link rel="prev" title="6. Configure HTTP Ingress" href="06-http-ingress.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            BNK Lab Guide
+              <img src="_static/f5-logo-white.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">개요</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="00-overview.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#configuration-guide">Configuration Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#reference">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes">BIG-IP Next for Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-software-images">BIG-IP Next for Kubernetes Software Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#labels-and-taints">Labels and taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cert-manager">Cert Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#cluster-wide-controller">Cluster Wide Controller</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#storage-class">Storage Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#big-ip-next-for-kubernetes-license">BIG-IP Next for Kubernetes License</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#f5-lifecycle-operator-flo">F5 Lifecycle Operator (FLO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#custom-resource-definitions">Custom Resource Definitions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#gateway-api-crd">Gateway API CRD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#id1">BIG-IP Next for Kubernetes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00-overview.html#how-does-this-do-what-it-does">How does this do what it does?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">실습 가이드</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html">1. Lab Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#overview">1.1 Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#prerequisites-for-labs">1.2 Prerequisites for labs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#start-the-udf">1.2.1 Start the UDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#udf-environment">1.2.2 UDF Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#capture-the-flag">1.2.3 Capture the Flag</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#lab-environment-configuration">1.3 Lab Environment Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#log-into-udf-host-jumphost">1.3.1 Log into UDF Host Jumphost</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-scripted-option">1.3.2 Configure the Environment - scripted option</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01-intro.html#configure-the-environment-detailed-option">1.3.3 Configure the Environment - detailed option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="01-intro.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-intro.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html">2.Kubernetes Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#configure-kubernetes">2.1 Configure Kubernetes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-kubernetes-infrastructure">2.1.1 Verify Kubernetes infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#verify-multus-configuration">2.1.2 Verify Multus configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#node-labels-and-taints">Node Labels and Taints</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#nfs">NFS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#certificate-manager">Certificate Manager</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="02-kubernetes.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="02-kubernetes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-kubernetes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html">3. Configure DPU Networking</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#dpu-deployment">3.1 DPU Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#configure-dpu-connectivity">3.1.1 Configure DPU connectivity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#create-network-attachments">3.1.2 Create network-attachments</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="03-dpu.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="03-dpu.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-dpu.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html">4. Deploy BNK [v2.2.0]</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#deployment">4.1 Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-flo">4.1.1 Deploy FLO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#deploy-bnk">4.1.2 Deploy BNK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#follow-flo-f5-lifecycle-operator-logs-before-bnkgatewayclass-instantiation">Follow flo-f5-lifecycle-operator logs before BNKGatewayClass instantiation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-cneinstance">Instantiate the CNEinstance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#instantiate-the-gateway-api-gatewayclass-cr">Instantiate the Gateway API GatewayClass CR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#licencing">4.2 Licencing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#production-and-development-licences">4.2.1 Production and Development Licences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#create-vlan">4.3 Create vlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#purpose-of-the-spkvlan-yaml">Purpose of the <strong>SPKVLAN</strong> YAML</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="04-bnk.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="04-bnk.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-bnk.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html">5. Configure L4 Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#ingress-overview">5.1 Ingress overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#deploy-app-in-red-namespace">5.2 Deploy app in red namespace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-namespace-red-to-be-used-by-the-application">5.2.1 Create namespace “red” to be used by the application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#instantiate-the-red-application">5.2.2 Instantiate the red application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#create-gateway-to-listen-for-172-16-201-100-80">5.2.3 Create Gateway to listen for 172.16.201.100:80</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#detailed-breakdown">Detailed Breakdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#summary">Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#test-with-traffic-from-client">5.2.4 Test with traffic from client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#tcpdump-tmm-pod-debug-container">Tcpdump TMM pod <code class="docutils literal notranslate"><span class="pre">debug</span></code> container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#use-bdt-cli-route-to-view-route-changes-related-to-application-pods">Use <code class="docutils literal notranslate"><span class="pre">bdt_cli</span> <span class="pre">route</span></code> to view route changes related to application pods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watch-f5-cne-controller-logs-during-application-scale">Watch f5-cne-controller logs during application scale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#watching-stats-using-large-amount-of-requests">Watching stats using large amount of requests</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="05-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="05-ingress.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html">6. Configure HTTP Ingress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#http-ingress">6.1 HTTP Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#id1">6.1.1 Configure HTTP Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-http-ingress">6.1.2 Test HTTP Ingress</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#https-ingress">6.2 HTTPS Ingress</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#configure-https-ingress">6.2.1 Configure HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#test-https-ingress">6.2.2 Test HTTPS Ingress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#irules">6.3 iRules</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="06-http-ingress.html#reference-to-yaml-files-used">Reference to YAML files used</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="06-http-ingress.html#id2"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="06-http-ingress.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Configure Egress</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#egress-overview">7.1 Egress Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main-egress-lab-configuration-objects">Main egress lab configuration Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">7.2. Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-snatpool">7.2.1 Create snatpool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deploy-egress">7.2.2 Deploy Egress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#examine-routing-for-application-in-the-red-namespace">7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-egress">7.2.4 Testing egress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="08-routing.html">8. Dynamic Routing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#configure-ebgp">8.1 Configure eBGP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#inspecting-bnk-configuration">8.2 Inspecting BNK configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#testing">8.3 Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-routing.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="08-routing.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html">9. Configure Firewall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#deploy-firewall">9.1 Deploy Firewall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#udf-capacity-work-around">9.1.1 UDF Capacity Work-around</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#test-firewall-policy">9.2 Test Firewall Policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic">9.3 East-West (Inter-Namespace) Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#east-west-inter-namespace-traffic-with-network-policies">9.4 East-West (Inter-Namespace) Traffic with Network policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#removing-firewall">9.5 Removing Firewall</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="09-firewall.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="09-firewall.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-firewall.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html">10. Analytics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#deploy-prometheus-and-grafana">10.1 Deploy Prometheus and Grafana</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#explore-big-ip-next-telemetry-through-prometheus-and-grafana">10.2 Explore BIG-IP Next telemetry through Prometheus and Grafana</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="10-analytics.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="10-analytics.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-troubleshooting.html">Trouble-shooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-troubleshooting.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-1-logs.html">11.1 Logs and Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-1-logs.html#logs">11.1.1 Logs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#systemd-logs">Systemd logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#kubernetes-events">11.1.2 Kubernetes Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11-1-logs.html#configuration-files">11.1.3 Configuration files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="11-2-qkview.html">11.2 QKview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#request-a-qkview">11.2.1 Request a QKView</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#getting-bnk-logs">11.1.3 Getting BNK Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11-2-qkview.html#resources">Resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="11-2-qkview.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="12-tools.html">12. Additional Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-cne-tools">12.1 Install CNE-Tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-cne-tools">12.1.1 Explore CNE-Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#install-bnk-board">12.2 Install BNK Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#add-udf-access-method">12.2.1 Add UDF Access Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#explore-bnk-board">12.2.2 Explore BNK Board</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="12-tools.html#appendix">Appendix:</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="12-tools.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ANNEX</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-00-index.html">BIG-IP for Kubernetes (BNK)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-00-index.html#annex">ANNEX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ANNEX-00-index.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html">ANNEX: Deploying Workloads on TMM nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#pre-requistes">Pre-requistes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#configuration">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-ingress">Test Ingress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#test-egress">Test Egress</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#reference-to-files-used-in-this-section">Reference to files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-051-tmm-same-nodes.html#navigation">Navigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html">ANNEX: iRules in 2.0.0-GA-EHF-1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#appendix">Appendix:</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#reference-to-yaml-files-used-in-this-section">Reference to YAML files used in this section</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ANNEX-061-irules.html#id1"></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ANNEX-061-irules.html#navigation">Navigation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">BNK Lab Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">7. Configure Egress</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/07-egress.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configure-egress">
+<span id="7-configure-egress"></span><h1>7. Configure Egress<a class="headerlink" href="#configure-egress" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="00-overview.html"><span class="std std-doc">Home page</span></a></p>
+<details markdown="1">
+<summary>Table of Contents</summary>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="01-intro.html"><span class="std std-doc">Lab Introduction</span></a><br></p></li>
+<li><p><a class="reference internal" href="02-kubernetes.html"><span class="std std-doc">Kubernetes configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="03-dpu.html"><span class="std std-doc">DPU configuration</span></a><br></p></li>
+<li><p><a class="reference internal" href="04-bnk.html"><span class="std std-doc">BNK deployment</span></a><br></p></li>
+<li><p><a class="reference internal" href="05-ingress.html"><span class="std std-doc">L4 Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="06-http-ingress.html"><span class="std std-doc">HTTP Ingress</span></a><br></p></li>
+<li><p><a class="reference internal" href="#"><span class="std std-doc">Egress</span></a><br></p></li>
+<li><p><a class="reference internal" href="08-routing.html"><span class="std std-doc">BGP Routing</span></a><br></p></li>
+<li><p><a class="reference internal" href="09-firewall.html"><span class="std std-doc">Firewall</span></a><br></p></li>
+<li><p><a class="reference internal" href="10-analytics.html"><span class="std std-doc">Analytics</span></a><br></p></li>
+<li><p><a class="reference internal" href="11-troubleshooting.html"><span class="std std-doc">Trouble-shooting</span></a><br></p></li>
+<li><p><a class="reference internal" href="12-tools.html"><span class="std std-doc">Additional Tools</span></a><br></p></li>
+</ol>
+</details>
+<p><a class="reference external" href="https://ctf.secure-demo.net"><img alt="CTF challenge" src="_images/ctf.png" /></a><br>
+<strong>Challenges in this section: Challenge 9</strong></p>
+<section id="egress-overview">
+<span id="71-egress-overview"></span><h2>7.1 Egress Overview<a class="headerlink" href="#egress-overview" title="Link to this heading"></a></h2>
+<p>In this lab, we will demonstrate an F5SPKEgress configuration that will allow a host inside the Kubernetes cluster to initiate connections to hosts outside of the cluster with VXLAN.</p>
+<p><img alt="BNK Egress High-Level" src="_images/egress_from_red_namespace_demo_overview.png" /></p>
+<p>This egress service is achieved by setting up a VXLAN tunnel between the Kubernetes worker node on which the application is running and the DPU node on which TMM is running.</p>
+<p>When a host internal to the Kubernetes cluster initiates a connection with a destination outside of the cluster, routing rules are configured by the f5-spk-csrc pod on the worker node, that routes traffic to the TMM self-ip on the DPU node. The TCP packet destined for a host outside the cluster is encapsulated in a UDP packet and sent via the VXLAN tunnel to the DPU node. The worker node unwraps the UDP packet to get the TCP packet within and processes the TCP packet.</p>
+<p>The following BNK components need to be in place to support the egress lab:</p>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/sriov-plugin.html?highlight=multus#multus-network-attachment-definition"><strong>NetworkAttachmentDefinition:</strong></a> Attach external and internal networks to pods.</p></li>
+<li><p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/bnk-gatewayclass-parameters.html"><strong>BNKGatewayClass:</strong></a> Deploys BNK.</p></li>
+<li><p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-vlan-crd.html"><strong>SPKVlan:</strong></a> Configures the Traffic Management Microkernel (TMM) network interface settings: VLAN tags, Self IP, MTU, bonding, and packet hashing algorithms.</p></li>
+</ol>
+<p>Confirm the <strong>internal</strong> vlan exist on <strong>f5-tmm</strong>.</p>
+<p>On Jumphost:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="n">exec</span> <span class="n">daemonsets</span><span class="o">/</span><span class="n">f5</span><span class="o">-</span><span class="n">tmm</span> <span class="o">-</span><span class="n">c</span> <span class="n">debug</span> <span class="o">-</span><span class="n">n</span> <span class="n">f5</span><span class="o">-</span><span class="n">bnk</span> <span class="o">--</span> <span class="n">ip</span> <span class="o">-</span><span class="n">br</span> <span class="n">a</span>
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example: Showing vlan added interfaces on TMM</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+.<span class="w"> </span>.<span class="w"> </span>.
+external<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.10.201/24<span class="w"> </span><span class="m">2001</span>::192:168:10:201/112<span class="w"> </span>fe80::9007:bcff:fe11:d5b6/64<span class="w"> </span>fe80::aca5:b1ff:fe68:8d15/64<span class="w"> </span>
+internal<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.1.20.201/24<span class="w"> </span><span class="m">2001</span>::10:1:20:201/112<span class="w"> </span>fe80::5c4a:9aff:feb1:88da/64<span class="w"> </span>fe80::2410:3dff:fe1b:2068/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>
+<p><strong>NOTE:</strong> If the VLANs do not exist, check logs from the <strong>f5-cne-controller</strong> deployment. It is likely because of a license issue.</p>
+<section id="main-egress-lab-configuration-objects">
+<h3>Main egress lab configuration Objects<a class="headerlink" href="#main-egress-lab-configuration-objects" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-app.yaml"><strong>Application</strong></a>: Nginx pod in the red namespace acts as a client to test outbound connectivity from within the cluster.</p></li>
+<li><p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-snatpool-crd.html"><strong>F5SPKSnatpool</strong></a>: Pool of SNAT IPs for translating source IPs of outgoing traffic.</p></li>
+<li><p><a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html?highlight=f5spkegress#vxlan-with-f5spkegress-cr"><strong>F5SPKEgress</strong></a>: Configuration for VXLAN and enabling outbound traffic routing through the VXLAN tunnel and f5-tmm pod.</p></li>
+<li><p><strong>Test</strong>: Use <code class="docutils literal notranslate"><span class="pre">curl</span></code> from the Nginx pod to verify traffic flow through the VXLAN tunnel and SNAT a host <code class="docutils literal notranslate"><span class="pre">10.2.30.101:80</span></code> outside of the cluster.</p></li>
+</ol>
+<hr class="docutils" />
+<p> 
+ </p>
+<blockquote>
+<div><p>NOTE: Egress traffic must be in different /16 to management. Therefore, 10.2.30.101/24 is added as an additional interface on the client.</p>
+</div></blockquote>
+</section>
+<section id="configuration">
+<span id="72-configuration"></span><h3>7.2. Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<p>Note: YAML files for this are located on Jumphost at <code class="docutils literal notranslate"><span class="pre">/home/ubuntu/udf-cne/bnk-2.0.0-ga</span></code></p>
+</section>
+<section id="create-snatpool">
+<span id="721-create-snatpool"></span><h3>7.2.1 Create snatpool<a class="headerlink" href="#create-snatpool" title="Link to this heading"></a></h3>
+<p>Here, we will create a snatpool referenced by the <strong>F5SPKEgress</strong> object created in the
+next step. We have multiple DPU nodes running <strong>f5-tmm</strong> pods, so we need at least one, or more
+SNAT addresses for each <strong>f5-tmm</strong> pod.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>red-snat.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>client-route.yaml<span class="w"> </span>-n<span class="w"> </span>f5-bnk
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Expand: The contents of `red-snat.yaml`:</summary>  
+<p><strong>Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"k8s.f5net.com/v1"</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">F5SPKSnatpool</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"red-snat"</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"red-snat"</span>
+<span class="w">  </span><span class="nt">addressList</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.211</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.222</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.223</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.201.224</span>
+</pre></div>
+</div>
+<p>Note that in the default deployment, multiple address <strong>lists</strong> are required to support multiple TMMs.</p>
+</details>  
+<details markdown=1>
+<summary>Expand: Details of the `spec` section from the **F5SPKSnatpool** definition:</summary>  
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Field</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Example Value</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Defines the name of the SNAT pool within the F5 BIG-IP system.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red-snat</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">addressList</span></code></p></td>
+<td><p>Lists the SNAT pool addresses (IP addresses) that can be used.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">IPv4</span> <span class="pre">Address</span></code></p></td>
+<td><p>Specifies an IPv4 address as part of the SNAT pool.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.2.10.221</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">IPv6</span> <span class="pre">Address</span></code></p></td>
+<td><p>Specifies an IPv6 address as part of the SNAT pool.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2001::10.2.10.221</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="deploy-egress">
+<span id="722-deploy-egress"></span><h3>7.2.2 Deploy Egress<a class="headerlink" href="#deploy-egress" title="Link to this heading"></a></h3>
+<p>Now we will create an <a class="reference external" href="https://clouddocs.f5.com/bigip-next-for-kubernetes/2.0.0-GA/spk-egress-crd.html">F5SPKEgress</a>.
+The F5SPKEgress Custom Resource (CR) enables egress connectivity for internal Pods requiring access
+to external networks. The VXLAN information is also configured in this CR. The F5SPKEgress
+definition will use Source Network Address Translation (SNAT) referencing the pool, named
+<code class="docutils literal notranslate"><span class="pre">red-snat</span></code>, which was configured in the previous step.</p>
+<p><strong>ACTION:</strong>
+Use the <code class="docutils literal notranslate"><span class="pre">egress.yaml</span></code> file to create the <strong>F5SPKEgress</strong> object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">kubectl</span> <span class="n">apply</span> <span class="o">-</span><span class="n">f</span> <span class="n">egress</span><span class="o">.</span><span class="n">yaml</span> <span class="o">-</span><span class="n">n</span> <span class="n">f5</span><span class="o">-</span><span class="n">bnk</span>
+</pre></div>
+</div>
+<p><strong>It may take a few minutes for the egress routing to be configured. If this does not happen, delete and re-apply the egress CR to ensure BNK is correctly configured</strong></p>
+<details markdown="1">
+<summary>Expand: The contents of `egress.yaml`:</summary>    
+<p><strong>Note: this configuration is a typical example, please refer to the files in ~/udf-cne/bnk-2.0.0-ga on the Jumphost or https://gitlab.com/etlawby/udf-cne/-/tree/main/bnk-2.0.0-ga for the configuration in use.</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.f5net.com/v3</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">F5SPKEgress</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red-egress</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dualStackEnabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">snatType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SRC_TRANS_SNATPOOL</span>
+<span class="w">  </span><span class="nt">egressSnatpool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red-snat</span>
+<span class="w">  </span><span class="nt">pseudoCNIConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">namespaces</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">red</span>
+<span class="w">    </span><span class="c1"># Routing default pod interface eth0.</span>
+<span class="w">    </span><span class="c1"># Assumes pod does not have additional interfaces configured.</span>
+<span class="w">    </span><span class="nt">appPodInterface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eth0</span>
+<span class="w">    </span><span class="nt">vxlan</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">create</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">tmmInterfaceName</span><span class="p">:</span><span class="w"> </span><span class="s">"internal-vlan"</span>
+<span class="w">      </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>Expand: Details of the **spec** section in the egress.yaml:</summary>  
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Field</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Example Value</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dualStackEnabled</span></code></p></td>
+<td><p>Indicates whether dual-stack networking (support for both IPv4 and IPv6) is enabled.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">snatType</span></code></p></td>
+<td><p>Specifies the SNAT type being used.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SRC_TRANS_SNATPOOL</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">egressSnatpool</span></code></p></td>
+<td><p>Name of the SNAT pool used for egress traffic.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red-snat</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig</span></code></p></td>
+<td><p>Configuration for pseudo-CNI (Container Network Interface).</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig.namespaces</span></code></p></td>
+<td><p>List of namespaces part of this configuration.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">red</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig.appPodInterface</span></code></p></td>
+<td><p>The default pod interface used for routing (assumed to be eth0 unless additional interfaces exist).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eth0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig.vxlan.create</span></code></p></td>
+<td><p>Determines if a VXLAN tunnel be created.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig.vxlan.tmmInterfaceName</span></code></p></td>
+<td><p>Specifies the TMM VLAN interface on which the VXLAN is to be created.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">internal</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pseudoCNIConfig.vxlan.key</span></code></p></td>
+<td><p>Specifies the Virtual Network Identifier (VNI) to be used for the VXLAN tunnel.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</details>
+<section id="functionality-and-usage">
+<h4><strong>Functionality and Usage:</strong><a class="headerlink" href="#functionality-and-usage" title="Link to this heading"></a></h4>
+<p>This definition is designed to:</p>
+<ol class="arabic simple">
+<li><p>Enable egress traffic.</p></li>
+<li><p>Facilitate communication between Kubernetes worker and DPU nodes using an overlay network decided by BNK if not defined.</p></li>
+<li><p>Associate specific tmm interface (<code class="docutils literal notranslate"><span class="pre">internal</span></code>) with the VXLAN configuration.</p></li>
+<li><p>Provide overlay connectivity for both IPv4 and IPv6 via self-IPs and peer endpoints.</p></li>
+<li><p>Maintain segmentation consistency with VNI <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
+</ol>
+<details markdown=1>
+<summary>Expand: TMM network before vxlan is configured</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a<span class="w"> </span>
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128<span class="w"> </span>
+gre0@NONE<span class="w">        </span>DOWN<span class="w">           </span>
+gretap0@NONE<span class="w">     </span>DOWN<span class="w">           </span>
+erspan0@NONE<span class="w">     </span>DOWN<span class="w">           </span>
+xeth0@if21<span class="w">       </span>UP<span class="w">             </span>
+net1@if3<span class="w">         </span>UP<span class="w">             </span>
+net2@if12<span class="w">        </span>UP<span class="w">             </span>
+tmm<span class="w">              </span>UP<span class="w">             </span><span class="m">169</span>.254.0.253/24<span class="w"> </span>fc00:f5::1/64<span class="w"> </span>fe80::201:23ff:fe45:6700/64<span class="w"> </span>fe80::298:76ff:fe54:3210/64<span class="w"> </span>
+eth0<span class="w">             </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.74.66/32<span class="w"> </span>fe80::e4fb:73ff:fec0:e7fa/64<span class="w"> </span>fe80::8461:d8ff:fe97:16e1/64<span class="w"> </span>
+internal-vlan<span class="w">    </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.1.20.202/24<span class="w"> </span>fe80::10c1:cdff:feea:467b/64<span class="w"> </span>fe80::a8bd:17ff:fed1:aa1c/64<span class="w"> </span>
+red-vlan<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.201.202/24<span class="w"> </span>fe80::bc68:8eff:fe78:ceb8/64<span class="w"> </span>fe80::5822:6eff:febe:bbe2/64<span class="w"> </span>
+net1.201@net1<span class="w">    </span>DOWN<span class="w">           </span>
+blue-vlan<span class="w">        </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.202.202/24<span class="w"> </span>fe80::bc68:8eff:fe78:ceb8/64<span class="w"> </span>fe80::4062:70ff:fe00:a35c/64<span class="w"> </span>
+net1.202@net1<span class="w">    </span>DOWN<span class="w">           </span>
+</pre></div>
+</div>
+</details>  
+<details markdown=1>
+<summary>Expand: TMM network after vxlan is configured </summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:~/udf-cne/bnk-2.0.0-ga$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a<span class="w"> </span>
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128<span class="w"> </span>
+gre0@NONE<span class="w">        </span>DOWN<span class="w">           </span>
+gretap0@NONE<span class="w">     </span>DOWN<span class="w">           </span>
+erspan0@NONE<span class="w">     </span>DOWN<span class="w">           </span>
+xeth0@if21<span class="w">       </span>UP<span class="w">             </span>
+net1@if3<span class="w">         </span>UP<span class="w">             </span>
+net2@if12<span class="w">        </span>UP<span class="w">             </span>
+tmm<span class="w">              </span>UP<span class="w">             </span><span class="m">169</span>.254.0.253/24<span class="w"> </span>fc00:f5::1/64<span class="w"> </span>fe80::201:23ff:fe45:6700/64<span class="w"> </span>fe80::298:76ff:fe54:3210/64<span class="w"> </span>
+eth0<span class="w">             </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.74.66/32<span class="w"> </span>fe80::e4fb:73ff:fec0:e7fa/64<span class="w"> </span>fe80::8461:d8ff:fe97:16e1/64<span class="w"> </span>
+internal-vlan<span class="w">    </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.1.20.202/24<span class="w"> </span>fe80::10c1:cdff:feea:467b/64<span class="w"> </span>fe80::a8bd:17ff:fed1:aa1c/64<span class="w"> </span>
+red-vlan<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.201.202/24<span class="w"> </span>fe80::bc68:8eff:fe78:ceb8/64<span class="w"> </span>fe80::5822:6eff:febe:bbe2/64<span class="w"> </span>
+net1.201@net1<span class="w">    </span>DOWN<span class="w">           </span>
+blue-vlan<span class="w">        </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.202.202/24<span class="w"> </span>fe80::bc68:8eff:fe78:ceb8/64<span class="w"> </span>fe80::4062:70ff:fe00:a35c/64<span class="w"> </span>
+net1.202@net1<span class="w">    </span>DOWN<span class="w">           </span>
+vxlan100<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.0.0.2/17<span class="w"> </span>fd00::2/113<span class="w"> </span>fe80::2cf5:aff:fe00:2/64<span class="w"> </span>fe80::7c3f:4aff:fecb:593/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>Expand: The node2 node network before vxlan is configured</summary>   
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@node2:/etc/netplan#<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128<span class="w"> </span>
+ens5<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.1.7/24<span class="w"> </span>metric<span class="w"> </span><span class="m">100</span><span class="w"> </span>fe80::5054:ff:fedb:1e4d/64<span class="w"> </span>
+ens6<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.10.7/24<span class="w"> </span>fe80::5054:ff:fe8e:ad45/64<span class="w"> </span>
+ens7<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.20.7/24<span class="w"> </span>fe80::5054:ff:fe97:eb0b/64<span class="w"> </span>
+ens8<span class="w">             </span>DOWN<span class="w">           </span>
+nodelocaldns<span class="w">     </span>DOWN<span class="w">           </span><span class="m">169</span>.254.25.10/32<span class="w"> </span>
+vxlan.calico<span class="w">     </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.118.128/32<span class="w"> </span>fe80::6480:85ff:fedf:2b56/64<span class="w"> </span>
+calicb858d127a9@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calibdb4810a695@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali70b814fc8a5@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali54339c87f7f@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali46d059639c1@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calibb3aa23c18f@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali0753d262ba0@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali4c838afb5a5@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali172f88fd0be@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calib0d5d063ef0@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali23b09b96817@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>Expand: The node2 node network after vxlan</summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@node2:/etc/netplan#<span class="w"> </span>ip<span class="w"> </span>-br<span class="w"> </span>a
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128<span class="w"> </span>
+ens5<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.1.7/24<span class="w"> </span>metric<span class="w"> </span><span class="m">100</span><span class="w"> </span>fe80::5054:ff:fedb:1e4d/64<span class="w"> </span>
+ens6<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.10.7/24<span class="w"> </span>fe80::5054:ff:fe8e:ad45/64<span class="w"> </span>
+ens7<span class="w">             </span>UP<span class="w">             </span><span class="m">10</span>.1.20.7/24<span class="w"> </span>fe80::5054:ff:fe97:eb0b/64<span class="w"> </span>
+ens8<span class="w">             </span>DOWN<span class="w">           </span>
+nodelocaldns<span class="w">     </span>DOWN<span class="w">           </span><span class="m">169</span>.254.25.10/32<span class="w"> </span>
+vxlan.calico<span class="w">     </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.118.128/32<span class="w"> </span>fe80::6480:85ff:fedf:2b56/64<span class="w"> </span>
+calicb858d127a9@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calibdb4810a695@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali70b814fc8a5@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali54339c87f7f@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali46d059639c1@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calibb3aa23c18f@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali0753d262ba0@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali4c838afb5a5@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali172f88fd0be@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+calib0d5d063ef0@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+cali23b09b96817@if2<span class="w"> </span>UP<span class="w">             </span>fe80::ecee:eeff:feee:eeee/64<span class="w"> </span>
+vxlan100<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.0.64.0/32<span class="w"> </span>fd00::4000/128<span class="w"> </span>fe80::2f5:aff:fe00:4000/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>
+<details markdown=1>
+<summary>Expand: TMM Virtual Servers after **F5SPKEgress** configured</summary>  
+<p>Now, there are two listeners. One for IPv4 and one for IPv6 (if configured)</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ubuntu@jumphost:$<span class="w"> </span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name
+/tmctl<span class="w"> </span>-d<span class="w"> </span>blade<span class="w"> </span>virtual_server_stat<span class="w"> </span>-s<span class="w"> </span>name
+name<span class="w">                          </span>
+------------------------------
+f5-bnk-red-egress-egress-ipv4
+</pre></div>
+</div>
+</details>
+</section>
+</section>
+<section id="examine-routing-for-application-in-the-red-namespace">
+<span id="723-examine-routing-for-application-in-the-red-namespace"></span><h3>7.2.3 Examine routing for application in the <code class="docutils literal notranslate"><span class="pre">red</span></code> namespace<a class="headerlink" href="#examine-routing-for-application-in-the-red-namespace" title="Link to this heading"></a></h3>
+<p>Now that we have egress configured, <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">rules</span></code> will be set on the application node for each application pod in the red namespace to direct egress traffic to be handled by the tmm on the DPU node.</p>
+<p>Let’s have a look at the <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">rule</span></code> on the application worker node (node 2) before we create the application:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">node2</span> <span class="n">ip</span> <span class="n">rule</span> <span class="n">show</span>
+</pre></div>
+</div>
+<p>Let’s now explore the new IP rules and rule table on node <strong>after</strong> the application and
+service is deployed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@node2:/#<span class="w"> </span>ip<span class="w"> </span>rule<span class="w"> </span>show
+<span class="m">0</span>:<span class="w">      </span>from<span class="w"> </span>all<span class="w"> </span>lookup<span class="w"> </span><span class="nb">local</span>
+<span class="m">32254</span>:<span class="w">  </span>from<span class="w"> </span>all<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.233.64.0/18<span class="w"> </span>lookup<span class="w"> </span>main
+<span class="m">32254</span>:<span class="w">  </span>from<span class="w"> </span>all<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.233.0.0/18<span class="w"> </span>lookup<span class="w"> </span>main
+<span class="m">32254</span>:<span class="w">  </span>from<span class="w"> </span>all<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.1.0.0/16<span class="w"> </span>lookup<span class="w"> </span>main
+<span class="m">32254</span>:<span class="w">  </span>from<span class="w"> </span><span class="m">10</span>.233.64.0/18<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.233.64.0/18<span class="w"> </span>lookup<span class="w"> </span>main
+<span class="m">32276</span>:<span class="w">  </span>from<span class="w"> </span><span class="m">10</span>.233.118.129<span class="w"> </span>lookup<span class="w"> </span>default_default-red-egress_vxlan100_ipv4_278
+<span class="m">32766</span>:<span class="w">  </span>from<span class="w"> </span>all<span class="w"> </span>lookup<span class="w"> </span>main
+<span class="m">32767</span>:<span class="w">  </span>from<span class="w"> </span>all<span class="w"> </span>lookup<span class="w"> </span>default
+</pre></div>
+</div>
+<p>Let’s take a look at the four <code class="docutils literal notranslate"><span class="pre">32254</span></code> rules. The rules defined here are ignored from being
+processed by <strong>f5-tmm</strong>. Entries 1 and 2 entries are configured from <strong>BNKGatewayClass</strong> in
+the <code class="docutils literal notranslate"><span class="pre">pseudoCNI</span></code> section via the <code class="docutils literal notranslate"><span class="pre">EXCLUDE_CIDR</span></code> environment variable. The fourth one is for the
+default CNI network. So these are okay because we expect them here.</p>
+<p><strong>IMPORTANT:</strong> Notice the third <code class="docutils literal notranslate"><span class="pre">32254</span></code> entry which shows a large /16 network. The CSRC daemonset
+tries to also exclude the mgmt node traffic from being processed by <strong>f5-tmm</strong>. It is unable to
+find the netmask so it will always use <code class="docutils literal notranslate"><span class="pre">/16</span></code>. Our node mgmt network is <code class="docutils literal notranslate"><span class="pre">10.1.1.0/24</span></code>. And since it
+can not find the netmask, it uses <code class="docutils literal notranslate"><span class="pre">10.1.0.0/16</span></code> as an entry. This became a problem if your
+<strong>external</strong> SelfIP falls under the 10.1.0.0/16 entry. That was the case for us in this lab and
+that is the reason why we had to use a completely different network. (Note: this behaviour is fixed with BZ 2122957)
+<strong>Notice the new entry <code class="docutils literal notranslate"><span class="pre">32276:</span>&#160; <span class="pre">from</span> <span class="pre">10.233.118.154</span> <span class="pre">lookup</span> <span class="pre">default_red_ipv4_276</span></code>.</strong></p>
+<p>We can look deeper into the new table:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@node2:/#<span class="w"> </span>cat<span class="w"> </span>/etc/iproute2/rt_tables
+<span class="c1">#</span>
+<span class="c1"># reserved values</span>
+<span class="c1">#</span>
+<span class="m">255</span><span class="w">     </span><span class="nb">local</span>
+<span class="m">254</span><span class="w">     </span>main
+<span class="m">253</span><span class="w">     </span>default
+<span class="m">0</span><span class="w">       </span>unspec
+<span class="c1">#</span>
+<span class="c1"># local</span>
+<span class="c1">#</span>
+<span class="c1">#1      inr.ruhep</span>
+<span class="m">276</span><span class="w">	</span>default_default-red-egress_vxlan100_ipv4_276
+<span class="m">277</span><span class="w">	</span>default_default-red-egress_vxlan100_ipv6_277
+
+root@node2:/#<span class="w"> </span>ip<span class="w"> </span>rule<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span><span class="m">276</span>
+<span class="m">32276</span>:<span class="w">	</span>from<span class="w"> </span><span class="m">10</span>.233.118.129<span class="w"> </span>lookup<span class="w"> </span>default_default-red-egress_vxlan100_ipv4_278
+
+root@node2:/#<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>table<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.233.118.129<span class="w"> </span>lookup<span class="w"> </span>default_default-red-egress_vxlan100_ipv4_278<span class="w"> </span><span class="c1"># Show route table of new rule</span>
+default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.0.1<span class="w"> </span>dev<span class="w"> </span>vxlan100<span class="w"> </span>metric<span class="w"> </span><span class="m">1234</span><span class="w"> </span>
+<span class="m">10</span>.0.0.1<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.0.1<span class="w"> </span>dev<span class="w"> </span>vxlan100
+</pre></div>
+</div>
+</section>
+</section>
+<section id="testing-egress">
+<span id="724-testing-egress"></span><h2>7.2.4 Testing egress<a class="headerlink" href="#testing-egress" title="Link to this heading"></a></h2>
+<p>Log in to the red application pod, nginx-tcp container:</p>
+<p>On Jumphost:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>red<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>deployments/nginx-deployment<span class="w"> </span>-c<span class="w"> </span>nginx<span class="w"> </span>--<span class="w"> </span>bash
+</pre></div>
+</div>
+<p>Make an egress request to a web server outside of the cluster which is running on the client instance in the <strong>external</strong> subnet (10.2.30.0/24)</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span><span class="m">10</span>.2.30.101
+</pre></div>
+</div>
+<p>To look for this traffic, go into the f5-tmm debug container and run a <code class="docutils literal notranslate"><span class="pre">tcpdump</span></code> on the <code class="docutils literal notranslate"><span class="pre">0.0</span></code>
+interface to see captures from all interfaces.</p>
+<p>On Jumphost go into the <strong>debug</strong> container:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>daemonsets/f5-tmm<span class="w"> </span>-c<span class="w"> </span>debug<span class="w"> </span>-n<span class="w"> </span>f5-bnk<span class="w"> </span>--<span class="w"> </span>bash
+</pre></div>
+</div>
+<details markdown=1>
+<summary>Example: vxlan100 interface</summary>  
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-br<span class="w"> </span>a
+lo<span class="w">               </span>UNKNOWN<span class="w">        </span><span class="m">127</span>.0.0.1/8<span class="w"> </span>::1/128<span class="w"> </span>
+xeth0@if14<span class="w">       </span>UP<span class="w">             </span>
+net1@if3<span class="w">         </span>UP<span class="w">             </span>
+net2@if4<span class="w">         </span>UP<span class="w">             </span>
+tmm<span class="w">              </span>UP<span class="w">             </span><span class="m">169</span>.254.0.253/24<span class="w"> </span>fc00:f5::1/64<span class="w"> </span>fe80::201:23ff:fe45:6700/64<span class="w"> </span>fe80::298:76ff:fe54:3210/64<span class="w"> </span>
+eth0<span class="w">             </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.233.92.147/32<span class="w"> </span>fe80::24e3:ddff:fe3c:af3/64<span class="w"> </span>fe80::3c6d:94ff:fe56:3d15/64<span class="w"> </span>
+external<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.2.10.201/24<span class="w"> </span><span class="m">2001</span>::10:1:10:201/112<span class="w"> </span>fe80::6096:d2ff:fe6b:4683/64<span class="w"> </span>fe80::e429:3eff:fef4:6ca9/64<span class="w"> </span>
+internal<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.1.20.201/24<span class="w"> </span><span class="m">2001</span>::10:1:20:201/112<span class="w"> </span>fe80::a08d:12ff:fea5:f9b/64<span class="w"> </span>fe80::54ce:fcff:fe03:2067/64<span class="w"> </span>
+vxlan100<span class="w">         </span>UNKNOWN<span class="w">        </span><span class="m">10</span>.0.0.1/17<span class="w"> </span>fd00::1/113<span class="w"> </span>fe80::2cf5:aff:fe00:1/64<span class="w"> </span>fe80::d8bd:7fff:fe64:12e2/64<span class="w"> </span>
+</pre></div>
+</div>
+</details>
+<p>Now, let’s start a capture to see all traffic on port 80.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tcpdump<span class="w"> </span>-s0<span class="w"> </span>-ni<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+</pre></div>
+</div>
+<p>The above gives a lot of traffic. Here are three VLAN-only captures:
+Here are captures on the three tmm VLANs that show traffic flowing through tmm:</p>
+<p>Below show the <code class="docutils literal notranslate"><span class="pre">tcpdump</span></code> output on the <strong>vxlan100</strong> interface.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/tcpdump<span class="w"> </span>-s0<span class="w"> </span>-qni<span class="w"> </span>vxlan100<span class="w"> </span>port<span class="w"> </span><span class="m">80</span><span class="w"> </span>
+tcpdump:<span class="w"> </span>verbose<span class="w"> </span>output<span class="w"> </span>suppressed,<span class="w"> </span>use<span class="w"> </span>-v<span class="o">[</span>v<span class="o">]</span>...<span class="w"> </span><span class="k">for</span><span class="w"> </span>full<span class="w"> </span>protocol<span class="w"> </span>decode
+listening<span class="w"> </span>on<span class="w"> </span>red,<span class="w"> </span>link-type<span class="w"> </span>EN10MB<span class="w"> </span><span class="o">(</span>Ethernet<span class="o">)</span>,<span class="w"> </span>snapshot<span class="w"> </span>length<span class="w"> </span><span class="m">65535</span><span class="w"> </span>bytes
+<span class="m">22</span>:58:27.997902<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span><span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:27.999936<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.2.30.101.80<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.0.64.1.43110:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span>out<span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.003067<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.003108<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">76</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.005193<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.2.30.101.80<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.0.64.1.43110:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span>out<span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.005234<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.2.30.101.80<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.0.64.1.43110:<span class="w"> </span>tcp<span class="w"> </span><span class="m">252</span><span class="w"> </span>out<span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.007316<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.007359<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.009375<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.2.30.101.80<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.0.64.1.43110:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span>out<span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+<span class="m">22</span>:58:28.011540<span class="w"> </span>IP<span class="w"> </span><span class="m">10</span>.0.64.1.43110<span class="w"> </span>&gt;<span class="w"> </span><span class="m">10</span>.2.30.101.80:<span class="w"> </span>tcp<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>slot1/tmm0<span class="w"> </span><span class="nv">lis</span><span class="o">=</span>default-red-egress-egress-ipv4<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">10</span>.1.20.7<span class="w"> </span><span class="nv">trunk</span><span class="o">=</span>
+</pre></div>
+</div>
+<p>Below show the <code class="docutils literal notranslate"><span class="pre">tcpdump</span></code> output on the <strong>internal</strong> interface.</p>
+<p><strong>Note:</strong> Here, I removed the port 80 filters from the capture:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/tcpdump<span class="w"> </span>-s0<span class="w"> </span>-qni<span class="w"> </span>internal-vlan
+..
+</pre></div>
+</div>
+<p>Below show the <code class="docutils literal notranslate"><span class="pre">tcpdump</span></code> output on the <strong>external</strong> interface.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/tcpdump<span class="w"> </span>-s0<span class="w"> </span>-qni<span class="w"> </span>external<span class="w"> </span>port<span class="w"> </span><span class="m">80</span>
+tcpdump:<span class="w"> </span>verbose<span class="w"> </span>output<span class="w"> </span>suppressed,<span class="w"> </span>use<span class="w"> </span>-v<span class="o">[</span>v<span class="o">]</span>...<span class="w"> </span><span class="k">for</span><span class="w"> </span>full<span class="w"> </span>protocol<span class="w"> </span>decode
+...
+</pre></div>
+</div>
+<p>In my app Nginx pod, I also have a <a class="reference external" href="https://github.com/nicolaka/netshoot">netshoot</a> container with tools unavailable on the Nginx container in the pod.
+To exec into the netshoot container of the pod specify it in the -c of the exec command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>red<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>deployments/nginx-deployment<span class="w"> </span>-c<span class="w"> </span>netshoot<span class="w"> </span>--<span class="w"> </span>bash
+</pre></div>
+</div>
+<p>Here is a traceroute showing the egress path:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nginx-deployment-5d5c868dcd-z9sw8:~#<span class="w"> </span>traceroute<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span>.2.30.101
+traceroute<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>.2.30.101<span class="w"> </span><span class="o">(</span><span class="m">10</span>.2.30.101<span class="o">)</span>,<span class="w"> </span><span class="m">30</span><span class="w"> </span>hops<span class="w"> </span>max,<span class="w"> </span><span class="m">46</span><span class="w"> </span>byte<span class="w"> </span>packets
+<span class="w"> </span><span class="m">1</span><span class="w">  </span><span class="m">10</span>.1.110.13<span class="w">  </span><span class="m">0</span>.007<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.008<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.004<span class="w"> </span>ms
+<span class="w"> </span><span class="m">2</span><span class="w">  </span><span class="m">10</span>.0.0.1<span class="w">  </span><span class="m">0</span>.195<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.175<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.181<span class="w"> </span>ms
+<span class="w"> </span><span class="m">3</span><span class="w">  </span><span class="m">10</span>.2.30.101<span class="w">  </span><span class="m">0</span>.690<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.301<span class="w"> </span>ms<span class="w">  </span><span class="m">0</span>.288<span class="w"> </span>ms
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>10.1.110.13 is <strong>ens6</strong> on the node2 node ip</p></li>
+<li><p>10.0.0.1 is <strong>vxlan100</strong> interface on <strong>f5-tmm</strong> container</p></li>
+<li><p>10.2.30.101 is the web server outside of the cluster</p></li>
+</ul>
+</section>
+<section id="appendix">
+<h2>Appendix:<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="reference-to-yaml-files-used-in-this-section">
+<h3>Reference to YAML files used in this section<a class="headerlink" href="#reference-to-yaml-files-used-in-this-section" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/egress.yaml">egress.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/red-snat.yaml">red-snat.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/client-route.yaml">client-route.yaml</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/etlawby/udf-cne/-/raw/main/bnk-2.0.0-ga/csrc.yaml">csrc.yaml</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="id1">
+<h1><a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="navigation">
+<h2>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"></a></h2>
+<p>Next: 8. <a class="reference internal" href="08-routing.html"><span class="std std-doc">BGP Routing</span></a><br />
+Lab Guide <a class="reference internal" href="00-overview.html"><span class="std std-doc">Table of Contents</span></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="06-http-ingress.html" class="btn btn-neutral float-left" title="6. Configure HTTP Ingress" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="08-routing.html" class="btn btn-neutral float-right" title="8. Dynamic Routing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, F5 Korea.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
